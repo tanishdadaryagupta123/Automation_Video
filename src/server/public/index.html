@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fact-to-Video Review</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --line: #2a313c;
+    --text: #e6edf3;
+    --muted: #8b97a6;
+    --accent: #58a6ff;
+    --pass: #3fb950;
+    --warn: #d29922;
+    --fail: #f85149;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 5;
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .card h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line);
+  }
+  .card .body { padding: 14px; }
+
+  .run { padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .run:last-child { border-bottom: 0; }
+  .run:hover { background: var(--panel-2); }
+  .run.active { background: var(--panel-2); border-left: 3px solid var(--accent); }
+  .run .topic { font-weight: 500; }
+  .run .meta { color: var(--muted); font-size: 12px; margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); }
+  .pill.approved { color: var(--pass); border-color: #1f6f32; }
+  .pill.rejected { color: var(--fail); border-color: #8c2b26; }
+  .pill.pending  { color: var(--muted); }
+  .pill.READY_TO_PUBLISH { color: var(--pass); border-color: #1f6f32; }
+  .pill.NEEDS_REVISION { color: var(--fail); border-color: #8c2b26; }
+
+  .stage-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .stage { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #222a36; color: var(--muted); }
+  .stage.done { background: #14301d; color: var(--pass); }
+  .stage.failed { background: #3a1a1a; color: var(--fail); }
+
+  .split { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 1200px) { .split { grid-template-columns: 1fr; } }
+
+  video { width: 100%; border-radius: 8px; background: #000; display: block; }
+
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr:last-child td { border-bottom: 0; }
+
+  .check { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .check:last-child { border-bottom: 0; }
+  .check .dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; flex: none; }
+  .dot.pass { background: var(--pass); } .dot.warn { background: var(--warn); } .dot.fail { background: var(--fail); }
+  .check .label { font-weight: 500; }
+  .check .detail { color: var(--muted); font-size: 12px; }
+
+  .line { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .line:last-child { border-bottom: 0; }
+  .line .role { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+  .line .text { margin: 2px 0; }
+  .line .brief { color: var(--muted); font-size: 12px; font-style: italic; }
+  .line .srcs { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  /* Quoted scripture is copied through untouched; make that visible at a glance. */
+  .line.quoted { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .line.quoted .text { font-size: 15px; }
+  .quotedtag { color: var(--accent); }
+  .verdict { font-size: 11px; padding: 0 6px; border-radius: 4px; }
+  .verdict.verified { color: var(--pass); } .verdict.uncertain { color: var(--warn); } .verdict.unsupported { color: var(--fail); }
+
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .scene img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 6px; display: block; background: #000; }
+  .scene .cap { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .scene .lic { font-size: 10px; color: #6c7684; overflow-wrap: anywhere; }
+  .scene.mismatch img { outline: 2px solid var(--warn); outline-offset: 1px; }
+  .scene .warnmsg { color: var(--warn); cursor: help; }
+
+  .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  button {
+    font: inherit; padding: 7px 14px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: #1f6f32; border-color: #2ea043; }
+  button.danger { background: #7d2622; border-color: #b4322c; }
+  button:disabled { opacity: .5; cursor: default; }
+
+  a { color: var(--accent); }
+  .empty { color: var(--muted); padding: 28px 14px; text-align: center; }
+  code { background: #11161d; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fact-to-Video Review</h1>
+  <span class="sub" id="subtitle">loading…</span>
+</header>
+
+<div class="layout">
+  <div class="card">
+    <h2>Runs</h2>
+    <div id="runs"><div class="empty">loading…</div></div>
+  </div>
+  <div id="detail"><div class="card"><div class="empty">Select a run.</div></div></div>
+</div>
+
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+const fmtTime = (s) => (s == null ? "—" : `${Number(s).toFixed(1)}s`);
+
+let runs = [];
+let currentId = null;
+
+async function loadRuns() {
+  runs = await (await fetch("/api/runs")).json();
+  const el = document.getElementById("runs");
+  document.getElementById("subtitle").textContent =
+    `${runs.length} run${runs.length === 1 ? "" : "s"}`;
+
+  if (!runs.length) {
+    el.innerHTML = `<div class="empty">No runs yet.<br><code>npm run make -- --topic "..."</code></div>`;
+    return;
+  }
+
+  el.innerHTML = runs.map((r) => `
+    <div class="run${r.runId === currentId ? " active" : ""}" data-id="${esc(r.runId)}">
+      <div class="topic">${esc(r.topic)}</div>
+      <div class="meta">
+        <span class="pill ${esc(r.approval)}">${esc(r.approval)}</span>
+        <span>${esc(r.runId.slice(0, 15))}</span>
+      </div>
+      <div class="stage-row">
+        ${Object.entries(r.stages).map(([n, s]) => `<span class="stage ${esc(s)}">${esc(n)}</span>`).join("")}
+      </div>
+    </div>`).join("");
+
+  for (const node of el.querySelectorAll(".run")) {
+    node.addEventListener("click", () => selectRun(node.dataset.id));
+  }
+}
+
+async function selectRun(id) {
+  currentId = id;
+  await loadRuns();
+  const res = await fetch(`/api/runs/${encodeURIComponent(id)}`);
+  if (!res.ok) {
+    document.getElementById("detail").innerHTML =
+      `<div class="card"><div class="empty">Could not load this run.</div></div>`;
+    return;
+  }
+  render(await res.json());
+}
+
+function render(data) {
+  const { manifest, stages } = data;
+  const { render: rend, qc, script, factcheck, visuals, scenes, voice, research, captions } = stages;
+  const base = `/files/${encodeURIComponent(manifest.runId)}`;
+
+  const verdictByLine = Object.fromEntries((factcheck?.verdicts ?? []).map((v) => [v.lineId, v]));
+  // Per-scene vision verdicts, so a mismatched shot is flagged on the thumbnail
+  // itself rather than only in the QC list.
+  const visualByScene = Object.fromEntries(
+    (qc?.checks ?? [])
+      .filter((c) => c.id.startsWith("visual.scene."))
+      .map((c) => [c.id.replace("visual.scene.", ""), c]),
+  );
+  const sourceById = Object.fromEntries((research?.sources ?? []).map((s) => [s.id, s]));
+  const assetByScene = Object.fromEntries((visuals?.assets ?? []).map((a) => [a.sceneIndex, a]));
+
+  const failedStages = Object.entries(manifest.stages).filter(([, r]) => r.status === "failed");
+
+  document.getElementById("detail").innerHTML = `
+    ${failedStages.length ? `
+      <div class="card" style="margin-bottom:18px;border-color:#8c2b26">
+        <h2>Failed stages</h2>
+        <div class="body">${failedStages.map(([n, r]) =>
+          `<div><strong>${esc(n)}</strong><div class="detail" style="color:var(--muted)">${esc(r.error ?? "")}</div></div>`).join("")}</div>
+      </div>` : ""}
+
+    <div class="split">
+      <div>
+        <div class="card">
+          <h2>Video</h2>
+          <div class="body">
+            ${rend
+              ? `<video controls preload="metadata" poster="${base}/thumbnail.jpg" src="${base}/${esc(rend.file)}"></video>
+                 <table style="margin-top:10px">
+                   <tr><th>Duration</th><td>${fmtTime(rend.durationSeconds)}</td></tr>
+                   <tr><th>Format</th><td>${rend.width}×${rend.height} @ ${rend.fps}fps</td></tr>
+                   <tr><th>Voice</th><td>${esc(voice?.voice ?? "—")} (${esc(voice?.provider ?? "—")})</td></tr>
+                   <tr><th>Music</th><td>${esc(rend.musicTrack ?? "none")}</td></tr>
+                   <tr><th>Captions</th><td>${captions?.chunks?.length ?? 0} chunks</td></tr>
+                 </table>`
+              : `<div class="empty">Not rendered yet.</div>`}
+
+            <div class="actions">
+              <button class="primary" id="approve" ${manifest.approval === "approved" ? "disabled" : ""}>Approve</button>
+              <button class="danger" id="reject" ${manifest.approval === "rejected" ? "disabled" : ""}>Reject</button>
+              <span class="pill ${esc(manifest.approval)}" style="align-self:center">${esc(manifest.approval)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h2>Quality control ${qc ? `<span class="pill ${esc(qc.status)}">${esc(qc.status)}</span>` : ""}</h2>
+          <div class="body">
+            ${qc
+              ? qc.checks.map((c) => `
+                  <div class="check">
+                    <div class="dot ${esc(c.status)}"></div>
+                    <div><div class="label">${esc(c.label)}</div><div class="detail">${esc(c.detail)}</div></div>
+                  </div>`).join("")
+              : `<div class="empty">QC has not run.</div>`}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Script ${script ? `— ${esc(script.title)}` : ""}</h2>
+          <div class="body">
+            ${script
+              ? script.lines.map((l) => {
+                  const v = verdictByLine[l.id];
+                  return `
+                    <div class="line${l.quoted ? " quoted" : ""}">
+                      <div class="role">${esc(l.role)}${
+                        l.quoted ? ` · <span class="quotedtag">quoted verbatim</span>` : ""
+                      }${v ? ` · <span class="verdict ${esc(v.status)}">${esc(v.status)} ${v.confidence}%</span>` : ""}</div>
+                      <div class="text">${esc(l.text)}</div>
+                      <div class="brief">visual: ${esc(l.visualBrief)}</div>
+                      ${l.sourceIds?.length
+                        ? `<div class="srcs">${l.quoted ? "from" : "sources"}: ${l.sourceIds.map((id) => {
+                            const s = sourceById[id];
+                            return s?.url
+                              ? `<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(id)}</a>`
+                              : esc(id);
+                          }).join(", ")}</div>`
+                        : (l.factual ? `<div class="srcs" style="color:var(--fail)">no source cited</div>` : "")}
+                    </div>`;
+                }).join("")
+              : `<div class="empty">No script yet.</div>`}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h2>Scenes &amp; image credits</h2>
+          <div class="body">
+            ${scenes?.scenes?.length
+              ? `<div class="scenes">${scenes.scenes.map((s) => {
+                  const a = assetByScene[s.index];
+                  const vis = visualByScene[String(s.index)];
+                  const mismatch = vis && vis.status !== "pass";
+                  return `
+                    <div class="scene${mismatch ? " mismatch" : ""}">
+                      ${a ? `<img loading="lazy" src="${base}/${esc(a.file)}" alt="scene ${s.index}">` : ""}
+                      <div class="cap">#${s.index} · ${fmtTime(s.duration)} · ${esc(s.camera)}</div>
+                      ${s.onScreenText ? `<div class="cap">“${esc(s.onScreenText)}”</div>` : ""}
+                      <div class="lic">${a ? `${esc(a.candidate.source)} · ${esc(a.candidate.license)}` : "no image"}</div>
+                      ${mismatch ? `<div class="lic warnmsg" title="${esc(vis.detail)}">⚠ may not match narration</div>` : ""}
+                      ${a?.candidate?.pageUrl ? `<div class="lic"><a href="${esc(a.candidate.pageUrl)}" target="_blank" rel="noreferrer">source</a></div>` : ""}
+                    </div>`;
+                }).join("")}</div>`
+              : `<div class="empty">No scenes yet.</div>`}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h2>Sources</h2>
+          <div class="body">
+            ${research?.sources?.length
+              ? `<table><tr><th>Id</th><th>Tier</th><th>Source</th></tr>
+                 ${research.sources.map((s) => `
+                   <tr>
+                     <td>${esc(s.id)}</td>
+                     <td>${s.tier}</td>
+                     <td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)}</a>` : esc(s.title)}
+                       <div style="color:var(--muted);font-size:12px">${esc(s.excerpt.slice(0, 160))}…</div></td>
+                   </tr>`).join("")}
+                 </table>`
+              : `<div class="empty">No sources.</div>`}
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  const decide = async (decision) => {
+    await fetch(`/api/runs/${encodeURIComponent(manifest.runId)}/approval`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ decision }),
+    });
+    selectRun(manifest.runId);
+  };
+  document.getElementById("approve")?.addEventListener("click", () => decide("approved"));
+  document.getElementById("reject")?.addEventListener("click", () => decide("rejected"));
+}
+
+loadRuns().then(() => {
+  if (runs.length) selectRun(runs[0].runId);
+});
+</script>
+</body>
+</html>

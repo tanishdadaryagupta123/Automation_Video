@@ -1,0 +1,16 @@
+node_modules/
+vendor/
+runs/
+data/app.db
+data/app.db-*
+data/cache/
+data/music/*
+!data/music/.gitkeep
+!data/music/CREDITS.md
+!data/music/README.md
+.env
+*.log
+.venv/
+
+# Curated media library: large, and rebuildable with scripts/curate-devotional.mjs
+data/devotional/*/

@@ -1,0 +1,316 @@
+import { join, relative, extname } from "node:path";
+import { copyFile, rm } from "node:fs/promises";
+import type {
+  MediaCandidate,
+  SceneAsset,
+  SceneResult,
+  ScriptResult,
+  VisualsResult,
+} from "../../types.js";
+import type { Providers } from "../../providers/index.js";
+import { keywordsFromBrief } from "../../providers/media/types.js";
+import { paths } from "../../config.js";
+import { ensureDir, exists } from "../../util/fs.js";
+import { shortId } from "../../util/hash.js";
+import { visualAssignmentSchema } from "../schemas.js";
+import type { Bag, StageContext, StageDef } from "../runner.js";
+
+/**
+ * A candidate at or above this is treated as a real match; below it, the search
+ * keeps broadening before settling.
+ */
+const GOOD_ENOUGH = 0.45;
+
+/** Candidates offered to the model per scene. More is mostly noise. */
+const SHORTLIST = 6;
+
+interface SceneCandidates {
+  sceneIndex: number;
+  spoken: string;
+  brief: string;
+  candidates: MediaCandidate[];
+}
+
+/**
+ * Chooses and downloads one image per scene.
+ *
+ * Runs in three phases rather than scene-by-scene: shortlist candidates for
+ * every scene, let the model assign them against what is actually being said,
+ * then download. Choosing per scene in isolation cannot avoid putting the same
+ * picture twice, and cannot weigh "which of these six best fits this line".
+ */
+export function visualsStage(providers: Providers): StageDef<VisualsResult> {
+  return {
+    name: "visuals",
+    file: "08-visuals.json",
+    deps: ["scenes", "script"],
+    configKeys: ["media", "imageStyle", "llm"],
+    version: 2,
+
+    async run(ctx: StageContext, bag: Bag): Promise<VisualsResult> {
+      const { scenes } = bag["scenes"] as SceneResult;
+      const script = bag["script"] as ScriptResult;
+
+      const assetsDir = ctx.path("08-assets");
+      // Clear first: a re-run may pick a file with a different extension, which
+      // would otherwise leave the previous image orphaned in the run directory.
+      await rm(assetsDir, { recursive: true, force: true });
+      await ensureDir(assetsDir);
+      await ensureDir(paths.cache);
+
+      const lineById = new Map(script.lines.map((l) => [l.id, l]));
+
+      // --- phase 1: shortlist ------------------------------------------
+      const shortlists: SceneCandidates[] = [];
+
+      for (const scene of scenes) {
+        const candidates = await shortlistFor(providers, ctx, scene, script);
+        shortlists.push({
+          sceneIndex: scene.index,
+          spoken: lineById.get(scene.lineIds[0] ?? "")?.text ?? script.title,
+          brief: scene.visualBrief,
+          candidates,
+        });
+      }
+
+      // --- phase 2: assign ---------------------------------------------
+      const chosen = await assignByMeaning(providers, ctx, shortlists);
+
+      // --- phase 3: fetch ----------------------------------------------
+      const assets: SceneAsset[] = [];
+      const rejected: Record<number, MediaCandidate[]> = {};
+
+      for (const entry of shortlists) {
+        const preferred = chosen.get(entry.sceneIndex);
+        const ordered = [
+          ...(preferred ? [preferred] : []),
+          ...entry.candidates.filter((c) => c.id !== preferred?.id),
+        ];
+
+        if (!ordered.length) {
+          throw new Error(
+            `scene ${entry.sceneIndex}: no usable image for "${entry.brief.slice(0, 60)}". ` +
+              "Try a more concrete visual brief, or run with --providers mock.",
+          );
+        }
+
+        const asset = await fetchFirstUsable(providers, ctx, entry.sceneIndex, assetsDir, ordered);
+        rejected[entry.sceneIndex] = entry.candidates
+          .filter((c) => c.id !== asset.candidate.id)
+          .slice(0, 6);
+        assets.push(asset);
+      }
+
+      const bySource = new Map<string, number>();
+      for (const a of assets) {
+        const key = a.candidate.source.split("/")[0]!;
+        bySource.set(key, (bySource.get(key) ?? 0) + 1);
+      }
+      ctx.log.info(
+        `${assets.length} images: ` + [...bySource].map(([k, v]) => `${v} ${k}`).join(", "),
+      );
+
+      return { provider: providers.media.name, assets, rejected };
+    },
+  };
+}
+
+/** Collect candidates for one scene, broadening the query until something fits. */
+async function shortlistFor(
+  providers: Providers,
+  ctx: StageContext,
+  scene: SceneResult["scenes"][number],
+  script: ScriptResult,
+): Promise<MediaCandidate[]> {
+  const queries = buildQueries(scene.visualBrief, script.title);
+  const seen = new Map<string, MediaCandidate>();
+
+  for (const keywords of queries) {
+    const found = await providers.media
+      .search({ brief: scene.visualBrief, keywords, limit: SHORTLIST, variant: scene.index })
+      .catch((err: unknown) => {
+        ctx.log.warn(`scene ${scene.index} search failed: ${describe(err)}`);
+        return [] as MediaCandidate[];
+      });
+
+    for (const c of found) if (!seen.has(c.id)) seen.set(c.id, c);
+
+    // Stop broadening once there is something genuinely relevant to offer.
+    if (found.some((c) => c.score >= GOOD_ENOUGH)) break;
+  }
+
+  return [...seen.values()].sort((a, b) => b.score - a.score).slice(0, SHORTLIST);
+}
+
+/**
+ * Ask the model which shortlisted artwork belongs under each line.
+ *
+ * Falls back to the highest-scoring candidate when there is no model or the
+ * call fails, so this improves the result without ever being load-bearing.
+ */
+async function assignByMeaning(
+  providers: Providers,
+  ctx: StageContext,
+  shortlists: SceneCandidates[],
+): Promise<Map<number, MediaCandidate>> {
+  const chosen = new Map<number, MediaCandidate>();
+  const byId = new Map(shortlists.flatMap((s) => s.candidates.map((c) => [c.id, c] as const)));
+
+  const decidable = shortlists.filter((s) => s.candidates.length > 1);
+
+  if (!decidable.length) {
+    for (const s of shortlists) if (s.candidates[0]) chosen.set(s.sceneIndex, s.candidates[0]);
+    return chosen;
+  }
+
+  const block = decidable
+    .map(
+      (s) =>
+        `SCENE ${s.sceneIndex}\n` +
+        `  narration: "${s.spoken}"\n` +
+        `  wanted: ${s.brief}\n` +
+        s.candidates.map((c) => `  - ${c.id} :: ${c.title}`).join("\n"),
+    )
+    .join("\n\n");
+
+  const prompt = `Assign one artwork to each scene.
+
+${block}
+
+Rules:
+- Choose the artwork that depicts what the narration is ACTUALLY SAYING at that
+  moment, not merely the same character. A picture of a deity performing a
+  specific deed does not fit a line that is a prayer or a general description.
+- Prefer an artwork whose described scene matches the sense of the line.
+- Do not use the same candidateId for two scenes.
+- "candidateId" must be copied exactly from the list offered for that scene.
+
+Return JSON: {"assignments":[{"sceneIndex":0,"candidateId":"...","reason":"..."}]}`;
+
+  try {
+    const payload = await providers.llm.json({
+      system:
+        "You are a picture editor choosing artwork for a narrated short video. " +
+        "You match images to the meaning of the spoken line.",
+      prompt,
+      schema: visualAssignmentSchema,
+      label: "visual-assign",
+    });
+
+    const used = new Set<string>();
+    for (const a of payload.assignments) {
+      const candidate = byId.get(a.candidateId);
+      const scene = shortlists.find((s) => s.sceneIndex === a.sceneIndex);
+      // Only honour a pick that was actually offered for that scene.
+      if (!candidate || !scene?.candidates.some((c) => c.id === a.candidateId)) continue;
+      if (used.has(a.candidateId)) continue;
+      used.add(a.candidateId);
+      chosen.set(a.sceneIndex, candidate);
+    }
+
+    ctx.log.info(`matched ${chosen.size}/${shortlists.length} scenes to artwork by meaning`);
+  } catch (err) {
+    ctx.log.warn(`could not match artwork by meaning, using ranking: ${describe(err)}`);
+  }
+
+  // Anything the model skipped keeps the best-ranked candidate not already used.
+  const used = new Set([...chosen.values()].map((c) => c.id));
+  for (const s of shortlists) {
+    if (chosen.has(s.sceneIndex)) continue;
+    const pick = s.candidates.find((c) => !used.has(c.id)) ?? s.candidates[0];
+    if (pick) {
+      used.add(pick.id);
+      chosen.set(s.sceneIndex, pick);
+    }
+  }
+
+  return chosen;
+}
+
+/**
+ * Download the first candidate that works.
+ *
+ * A single rate-limited or dead URL must not throw away a run that has already
+ * paid for script, voice and alignment.
+ */
+async function fetchFirstUsable(
+  providers: Providers,
+  ctx: StageContext,
+  sceneIndex: number,
+  assetsDir: string,
+  ordered: MediaCandidate[],
+): Promise<SceneAsset> {
+  const failures: string[] = [];
+
+  for (const candidate of ordered.slice(0, 5)) {
+    const ext = pickExtension(candidate.url);
+    const cached = join(paths.cache, `${shortId(candidate.url)}${ext}`);
+
+    try {
+      if (!(await exists(cached))) {
+        await providers.media.download(candidate, cached);
+      }
+      // Copy into the run so a run directory is self-contained and the review
+      // page can serve it without reaching outside.
+      const local = join(assetsDir, `scene-${String(sceneIndex).padStart(2, "0")}${ext}`);
+      await copyFile(cached, local);
+
+      ctx.log.debug(
+        `scene ${sceneIndex}: ${candidate.source} ${candidate.width}x${candidate.height} ` +
+          `[${candidate.license}] ${candidate.title.slice(0, 50)}`,
+      );
+
+      return {
+        sceneIndex,
+        file: relative(ctx.runDir, local).split("\\").join("/"),
+        candidate,
+      };
+    } catch (err) {
+      failures.push(`${candidate.id}: ${describe(err)}`);
+      ctx.log.warn(
+        `scene ${sceneIndex}: ${candidate.id} unavailable (${describe(err).slice(0, 80)}), trying next`,
+      );
+    }
+  }
+
+  throw new Error(
+    `scene ${sceneIndex}: every candidate failed to download\n  ${failures.join("\n  ")}`,
+  );
+}
+
+/**
+ * Progressively broader keyword sets. The first is the full brief; later ones
+ * drop to the most distinctive terms, then to the video's subject, so a scene
+ * always finds something rather than failing the run.
+ */
+function buildQueries(brief: string, title: string): string[][] {
+  // Four keywords is about the limit before these archives start returning
+  // tangential results for an over-specified query.
+  const full = keywordsFromBrief(brief, 4);
+  const queries: string[][] = [];
+
+  if (full.length) queries.push(full);
+  if (full.length > 2) queries.push(full.slice(0, 2));
+  if (full.length > 1) queries.push(full.slice(0, 1));
+
+  const titleWords = keywordsFromBrief(title, 3);
+  if (titleWords.length) queries.push(titleWords);
+
+  // Deduplicate identical keyword sets so we do not repeat a failed search.
+  const seen = new Set<string>();
+  return queries.filter((q) => {
+    const key = q.join(" ");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function pickExtension(url: string): string {
+  const ext = extname(url.split("?")[0] ?? "").toLowerCase();
+  return /^\.(jpe?g|png|webp)$/.test(ext) ? ext : ".jpg";
+}
+
+function describe(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
+}

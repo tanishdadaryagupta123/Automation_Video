@@ -1,0 +1,246 @@
+import { copyFile, readFile } from "node:fs/promises";
+import { dirname, join, extname } from "node:path";
+import { paths } from "../../config.js";
+import { ensureDir, exists } from "../../util/fs.js";
+import { logger } from "../../util/log.js";
+import type { MediaCandidate } from "../../types.js";
+import { scoreCandidate, type MediaProvider, type MediaSearchRequest } from "./types.js";
+
+const log = logger("media:library");
+
+const CATALOGUE_FILE = join(paths.data, "devotional", "catalogue.json");
+
+interface CatalogueEntry {
+  id: string;
+  subject: string;
+  title: string;
+  url: string;
+  pageUrl: string;
+  creator: string;
+  licence: string;
+  width: number;
+  height: number;
+  /** Declared by the curation query that found this entry. */
+  artform?: ArtForm;
+  /** Repo-relative path, present once the image has been downloaded. */
+  file?: string;
+}
+
+interface Catalogue {
+  generatedAt: string;
+  entries: CatalogueEntry[];
+}
+
+/**
+ * Words that point at a catalogue subject.
+ *
+ * Deliberately a hand-written table rather than a search. Devotional subjects
+ * are a small, known cast, and the alternative -- matching a generated brief
+ * against open-web titles -- returned a Sikh guru for "Ram" and a European
+ * etching for "folded hands".
+ */
+const SUBJECT_ALIASES: Record<string, string[]> = {
+  hanuman: ["hanuman", "anjaneya", "bajrang", "bajrangbali", "maruti", "pavanputra", "pavan"],
+  rama: ["rama", "ram", "raghubar", "raghuvar", "raghuvir", "raghupati", "raghav", "ayodhya"],
+  sita: ["sita", "janaki", "vaidehi"],
+  shiva: ["shiva", "shiv", "mahadev", "nataraja", "shankar", "kailash"],
+  ganesha: ["ganesha", "ganesh", "ganapati", "vinayaka", "gajanana"],
+  krishna: ["krishna", "govinda", "gopal", "madhav", "vasudeva", "radha"],
+  devi: ["lakshmi", "saraswati", "durga", "devi", "parvati", "kali", "goddess"],
+  guru: [
+    "guru", "sage", "rishi", "muni", "ascetic", "hermit", "teacher", "saint",
+    "tulsidas", "valmiki", "disciple", "devotee",
+  ],
+  temple: ["temple", "mandir", "sanctum", "gopuram", "shrine", "ashram", "courtyard", "pillar"],
+  lamp: ["lamp", "diya", "deepam", "aarti", "incense", "offering", "marigold", "flame", "garland"],
+  landscape: [
+    "mountain", "himalaya", "river", "ganga", "ganges", "ghat", "forest", "sky",
+    "dawn", "sunrise", "sunset", "twilight", "cloud", "ocean", "landscape",
+  ],
+};
+
+/** Used when a brief names no recognisable subject, so a scene always has art. */
+const FALLBACK_SUBJECTS = ["temple", "landscape", "lamp"];
+
+/**
+ * How a work was made. Mixing these inside one video is what makes it read as
+ * a slideshow: a modern temple photograph next to an 18th-century miniature
+ * have nothing in common visually, however apt each is on its own.
+ */
+export type ArtForm = "painting" | "sculpture" | "photograph";
+
+const PAINTING_HINTS = [
+  "painting", "lithograph", "oleograph", "print", "miniature", "ravi varma",
+  "watercolour", "watercolor", "manuscript", "folio", "illustration", "drawing",
+  "pahari", "kalamkari", "madhubani", "patachitra", "chitrakathi", "mural", "fresco",
+];
+
+const SCULPTURE_HINTS = ["statue", "bronze", "murti", "idol", "carving", "relief", "sculpture"];
+
+/**
+ * Last-resort classification from the title.
+ *
+ * The catalogue records the form declared by the query that found each entry,
+ * which is what should normally be used: titles are unreliable, and
+ * "Rama, Sita and Lakshmana leaving the palace of Ayodhya" is an 18th-century
+ * miniature that says so nowhere in its name.
+ */
+export function classifyArtForm(title: string): ArtForm {
+  const t = title.toLowerCase();
+  if (PAINTING_HINTS.some((h) => t.includes(h))) return "painting";
+  if (SCULPTURE_HINTS.some((h) => t.includes(h))) return "sculpture";
+  return "photograph";
+}
+
+function artFormOf(entry: CatalogueEntry): ArtForm {
+  return entry.artform ?? classifyArtForm(entry.title);
+}
+
+let cached: Catalogue | null = null;
+
+async function loadCatalogue(): Promise<Catalogue> {
+  if (cached) return cached;
+
+  if (!(await exists(CATALOGUE_FILE))) {
+    throw new Error(
+      `no devotional catalogue at ${CATALOGUE_FILE}\n` +
+        "Build it with: node scripts/curate-devotional.mjs --download",
+    );
+  }
+
+  cached = JSON.parse(await readFile(CATALOGUE_FILE, "utf8")) as Catalogue;
+  return cached;
+}
+
+/**
+ * Serves scene imagery from a curated, pre-vetted local library.
+ *
+ * Everything here was chosen deliberately and is already on disk, so there is
+ * no search to go wrong, no rate limit, no watermark, and no chance of showing
+ * the wrong deity. Resolution is far higher than the free generator manages.
+ */
+export interface LibraryOptions {
+  /**
+   * Preferred visual family. Entries outside it are kept as a last resort, so
+   * a thin subject still gets a picture rather than none.
+   */
+  preferArtForm?: ArtForm;
+}
+
+export function libraryMedia(opts: LibraryOptions = {}): MediaProvider {
+  const preferred = opts.preferArtForm;
+
+  return {
+    name: "library",
+
+    async search(req: MediaSearchRequest): Promise<MediaCandidate[]> {
+      const catalogue = await loadCatalogue();
+      const available = catalogue.entries.filter((e) => e.file);
+
+      if (!available.length) {
+        throw new Error(
+          "the devotional catalogue has no downloaded images.\n" +
+            "Run: node scripts/curate-devotional.mjs --download",
+        );
+      }
+
+      const subjects = matchSubjects(req.brief);
+      const usable = subjects.length ? subjects : FALLBACK_SUBJECTS;
+
+      // Rank by how specifically the subject was named: a brief mentioning
+      // Hanuman should exhaust Hanuman artwork before falling back to a temple.
+      // Keep one visual family across the whole video. On-style entries come
+      // first within every subject, so scenes look like one piece of work
+      // rather than a slideshow of unrelated pictures.
+      const onStyle = (e: CatalogueEntry) => !preferred || artFormOf(e) === preferred;
+      const byStyle = (list: CatalogueEntry[]) => [
+        ...list.filter(onStyle),
+        ...list.filter((e) => !onStyle(e)),
+      ];
+
+      const primary = byStyle(available.filter((e) => e.subject === usable[0]));
+      const rest = usable
+        .slice(1)
+        .flatMap((subject) => byStyle(available.filter((e) => e.subject === subject)));
+
+      // Rotate *within* the on-style primary entries only. Rotating across the
+      // whole concatenated list let a later scene's offset run past the deity
+      // entries into the fallbacks, so a verse about Hanuman got a gopuram.
+      const rotatable = primary.filter(onStyle).length || primary.length;
+      const offset = rotatable ? (req.variant ?? 0) % rotatable : 0;
+      const rotated = [...primary.slice(offset), ...primary.slice(0, offset)];
+
+      const picked = [...rotated, ...rest];
+      if (!picked.length) picked.push(...available);
+
+      log.debug(
+        `"${req.brief.slice(0, 40)}" -> ${usable.join("/")} ` +
+          `(${primary.length} primary, ${rest.length} fallback)`,
+      );
+
+      return picked.slice(0, Math.max(req.limit, 8)).map((entry) => {
+        const base = {
+          id: entry.id,
+          // A local path; download() copies it rather than fetching anything.
+          url: join(paths.root, entry.file!).split("\\").join("/"),
+          pageUrl: entry.pageUrl,
+          title: entry.title,
+          creator: entry.creator,
+          license: entry.licence,
+          licenseUrl: entry.pageUrl,
+          source: `library/${entry.subject}`,
+          width: entry.width,
+          height: entry.height,
+        };
+        // Curated, so relevance is a given; only picture quality separates them.
+        return { ...base, score: Math.max(0.6, scoreCandidate(base)) };
+      });
+    },
+
+    async download(candidate: MediaCandidate, dest: string): Promise<void> {
+      await ensureDir(dirname(dest));
+      if (!(await exists(candidate.url))) {
+        throw new Error(`catalogue image missing from disk: ${candidate.url}`);
+      }
+      await copyFile(candidate.url, dest);
+    },
+  };
+}
+
+/** Subjects named in a brief, most specific first. */
+export function matchSubjects(brief: string): string[] {
+  const text = brief.toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+  const hits: Array<{ subject: string; at: number }> = [];
+
+  for (const [subject, aliases] of Object.entries(SUBJECT_ALIASES)) {
+    let earliest = Infinity;
+    for (const alias of aliases) {
+      // Whole words only, with an optional plural. Substring matching would
+      // find "sita" in "sitar" and "ram" in "Ramadan"; requiring an exact word
+      // would miss "lamps" and "ghats", which briefs use constantly.
+      const at = text.search(new RegExp(`\\b${escapeRegex(alias)}s?\\b`));
+      if (at !== -1) earliest = Math.min(earliest, at);
+    }
+    if (earliest !== Infinity) hits.push({ subject, at: earliest });
+  }
+
+  // Deities before settings: a brief naming both Hanuman and a temple wants
+  // Hanuman, with the temple as the fallback.
+  // Figures before settings: a brief naming both a guru and a temple wants the
+  // guru, with the temple as the fallback.
+  const rank = (s: string) => (["temple", "lamp", "landscape"].includes(s) ? 1 : 0);
+
+  return hits
+    .sort((a, b) => rank(a.subject) - rank(b.subject) || a.at - b.at)
+    .map((h) => h.subject);
+}
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Extension of a catalogue entry, for naming the copy in the run directory. */
+export function entryExtension(url: string): string {
+  const ext = extname(url).toLowerCase();
+  return /^\.(jpe?g|png|webp)$/.test(ext) ? ext : ".jpg";
+}

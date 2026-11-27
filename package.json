@@ -1,0 +1,29 @@
+{
+  "name": "automationvideo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fact-to-video engine: verified facts -> short vertical video. Free/open-source stack, CPU-only.",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:verify": "node scripts/setup.mjs --verify",
+    "make": "tsx src/cli.ts make",
+    "review": "tsx --disable-warning=ExperimentalWarning src/server/index.ts",
+    "runs": "tsx src/cli.ts runs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
