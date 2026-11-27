@@ -59,7 +59,13 @@ const SUBJECT_ALIASES: Record<string, string[]> = {
   ],
 };
 
-/** Used when a brief names no recognisable subject, so a scene always has art. */
+/**
+ * Used when a brief names nothing recognisable and no hint was supplied.
+ *
+ * Deliberately settings, never a generic art pool: a broad "Indian miniature"
+ * fallback also contains secular court portraits and erotic painting, and one
+ * of those under a devotional verse is far worse than a plain temple.
+ */
 const FALLBACK_SUBJECTS = ["temple", "landscape", "lamp"];
 
 /**
@@ -145,29 +151,37 @@ export function libraryMedia(opts: LibraryOptions = {}): MediaProvider {
       }
 
       const subjects = matchSubjects(req.brief);
-      const usable = subjects.length ? subjects : FALLBACK_SUBJECTS;
+
+      // Prefer what the brief names; then the video's own dominant subject;
+      // then settings. Never anything outside the video's cast.
+      const usable = [
+        ...new Set([
+          ...subjects,
+          ...(req.fallbackHint ? [req.fallbackHint] : []),
+          ...FALLBACK_SUBJECTS,
+        ]),
+      ];
 
       // Rank by how specifically the subject was named: a brief mentioning
       // Hanuman should exhaust Hanuman artwork before falling back to a temple.
-      // Keep one visual family across the whole video. On-style entries come
-      // first within every subject, so scenes look like one piece of work
-      // rather than a slideshow of unrelated pictures.
       const onStyle = (e: CatalogueEntry) => !preferred || artFormOf(e) === preferred;
-      const byStyle = (list: CatalogueEntry[]) => [
-        ...list.filter(onStyle),
-        ...list.filter((e) => !onStyle(e)),
-      ];
 
-      const primary = byStyle(available.filter((e) => e.subject === usable[0]));
-      const rest = usable
-        .slice(1)
-        .flatMap((subject) => byStyle(available.filter((e) => e.subject === subject)));
+      // Order by subject specificity first...
+      const bySubject = usable.flatMap((subject) =>
+        available.filter((e) => e.subject === subject),
+      );
 
-      // Rotate *within* the on-style primary entries only. Rotating across the
-      // whole concatenated list let a later scene's offset run past the deity
-      // entries into the fallbacks, so a verse about Hanuman got a gopuram.
-      const rotatable = primary.filter(onStyle).length || primary.length;
-      const offset = rotatable ? (req.variant ?? 0) % rotatable : 0;
+      // ...then partition on style, keeping that subject order within each half.
+      //
+      // Style outranks subject when a style is demanded: a painted miniature of
+      // something generic holds the video together better than a photograph of
+      // exactly the right thing. Off-style entries stay last as a safety net so
+      // a thin subject still yields a picture.
+      const primary = bySubject.filter(onStyle);
+      const rest = bySubject.filter((e) => !onStyle(e));
+
+      // Rotate within the on-style set so scenes sharing a brief differ.
+      const offset = primary.length ? (req.variant ?? 0) % primary.length : 0;
       const rotated = [...primary.slice(offset), ...primary.slice(0, offset)];
 
       const picked = [...rotated, ...rest];

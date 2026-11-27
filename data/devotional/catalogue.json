@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T09:52:42.300Z",
+  "generatedAt": "2026-11-27T10:27:16.497Z",
   "entries": [
     {
       "id": "hanuman:1",
@@ -72,20 +72,6 @@
       "file": "data/devotional/hanuman/hanuman-04.jpg"
     },
     {
-      "id": "hanuman:13",
-      "subject": "hanuman",
-      "title": "Idol of Lord Hanuman at Hanuman Mandir, Thana Chariali, Dibrugarh 02.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Idol_of_Lord_Hanuman_at_Hanuman_Mandir%2C_Thana_Chariali%2C_Dibrugarh_02.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Idol_of_Lord_Hanuman_at_Hanuman_Mandir,_Thana_Chariali,_Dibrugarh_02.jpg",
-      "creator": "AjayDas",
-      "licence": "CC BY-SA 4.0",
-      "width": 3024,
-      "height": 4032,
-      "query": "Hanuman idol temple sculpture",
-      "artform": "sculpture",
-      "file": "data/devotional/hanuman/hanuman-05.jpg"
-    },
-    {
       "id": "hanuman:1",
       "subject": "hanuman",
       "title": "Hanuman slaying demons on each side.jpg",
@@ -97,7 +83,7 @@
       "height": 1803,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-06.jpg"
+      "file": "data/devotional/hanuman/hanuman-05.jpg"
     },
     {
       "id": "hanuman:6",
@@ -111,7 +97,7 @@
       "height": 2133,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-07.jpg"
+      "file": "data/devotional/hanuman/hanuman-06.jpg"
     },
     {
       "id": "hanuman:8",
@@ -125,7 +111,7 @@
       "height": 2818,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-08.jpg"
+      "file": "data/devotional/hanuman/hanuman-07.jpg"
     },
     {
       "id": "hanuman:7",
@@ -139,7 +125,7 @@
       "height": 1673,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-09.jpg"
+      "file": "data/devotional/hanuman/hanuman-08.jpg"
     },
     {
       "id": "hanuman:3",
@@ -151,6 +137,20 @@
       "licence": "CC BY-SA 4.0",
       "width": 2296,
       "height": 1342,
+      "query": "Hanuman Ramayana manuscript painting",
+      "artform": "painting",
+      "file": "data/devotional/hanuman/hanuman-09.jpg"
+    },
+    {
+      "id": "hanuman:2",
+      "subject": "hanuman",
+      "title": "Hanuman allowing himself to be taken before Ravana.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Hanuman_allowing_himself_to_be_taken_before_Ravana.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Hanuman_allowing_himself_to_be_taken_before_Ravana.jpg",
+      "creator": "unknown",
+      "licence": "Public domain",
+      "width": 1371,
+      "height": 792,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
       "file": "data/devotional/hanuman/hanuman-10.jpg"
@@ -268,6 +268,34 @@
       "file": "data/devotional/rama/rama-07.jpg"
     },
     {
+      "id": "rama:3",
+      "subject": "rama",
+      "title": "Rama, Sita and Lakshmana at the hermitage.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Rama%2C_Sita_and_Lakshmana_at_the_hermitage.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rama,_Sita_and_Lakshmana_at_the_hermitage.jpg",
+      "creator": "Unknown (production)",
+      "licence": "Public domain",
+      "width": 973,
+      "height": 1410,
+      "query": "Rama Sita Lakshmana painting",
+      "artform": "painting",
+      "file": "data/devotional/rama/rama-08.jpg"
+    },
+    {
+      "id": "rama:2",
+      "subject": "rama",
+      "title": "Rama, Sita, and Lakshmana at the Hermitage of Bharadvaja Page from a dispersed Ramayana (Story of King Rama), ca. 1780.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Rama%2C_Sita%2C_and_Lakshmana_at_the_Hermitage_of_Bharadvaja_Page_from_a_dispersed_Ramayana_%28Story_of_King_Rama%29%2C_ca._1780.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rama,_Sita,_and_Lakshmana_at_the_Hermitage_of_Bharadvaja_Page_from_a_dispersed_Ramayana_(Story_of_King_Rama),_ca._1780.jpg",
+      "creator": "Kangra workshop",
+      "licence": "Public domain",
+      "width": 3403,
+      "height": 2288,
+      "query": "Rama Sita Lakshmana painting",
+      "artform": "painting",
+      "file": "data/devotional/rama/rama-09.jpg"
+    },
+    {
       "id": "sita:7",
       "subject": "sita",
       "title": "Ravi Varma-Ravana Sita Jathayu.jpg",
@@ -380,6 +408,34 @@
       "file": "data/devotional/sita/sita-07.jpg"
     },
     {
+      "id": "sita:7",
+      "subject": "sita",
+      "title": "Sita abduction.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Sita_abduction.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Sita_abduction.jpg",
+      "creator": "Mewar",
+      "licence": "Public domain",
+      "width": 7958,
+      "height": 4994,
+      "query": "Sita painting Ramayana",
+      "artform": "painting",
+      "file": "data/devotional/sita/sita-08.jpg"
+    },
+    {
+      "id": "sita:9",
+      "subject": "sita",
+      "title": "Rama, Sita, and Lakshmana at the Hermitage of Bharadvaja Page from a dispersed Ramayana (Story of King Rama), ca. 1780.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Rama%2C_Sita%2C_and_Lakshmana_at_the_Hermitage_of_Bharadvaja_Page_from_a_dispersed_Ramayana_%28Story_of_King_Rama%29%2C_ca._1780.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rama,_Sita,_and_Lakshmana_at_the_Hermitage_of_Bharadvaja_Page_from_a_dispersed_Ramayana_(Story_of_King_Rama),_ca._1780.jpg",
+      "creator": "Kangra workshop",
+      "licence": "Public domain",
+      "width": 3403,
+      "height": 2288,
+      "query": "Sita painting Ramayana",
+      "artform": "painting",
+      "file": "data/devotional/sita/sita-09.jpg"
+    },
+    {
       "id": "shiva:1",
       "subject": "shiva",
       "title": "Shiva PARVATI.jpg",
@@ -478,20 +534,6 @@
       "file": "data/devotional/shiva/shiva-06.jpg"
     },
     {
-      "id": "shiva:24",
-      "subject": "shiva",
-      "title": "Nataraja. Bronze statue from 12th Century, CE, Tamil Nadu.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Nataraja._Bronze_statue_from_12th_Century%2C_CE%2C_Tamil_Nadu.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Nataraja._Bronze_statue_from_12th_Century,_CE,_Tamil_Nadu.jpg",
-      "creator": "Aadrit28",
-      "licence": "CC BY-SA 4.0",
-      "width": 2293,
-      "height": 4023,
-      "query": "Nataraja bronze",
-      "artform": "sculpture",
-      "file": "data/devotional/shiva/shiva-07.jpg"
-    },
-    {
       "id": "shiva:2",
       "subject": "shiva",
       "title": "Shiva and his family, Pahari, Late 18th cent..JPG",
@@ -503,7 +545,7 @@
       "height": 1592,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-08.jpg"
+      "file": "data/devotional/shiva/shiva-07.jpg"
     },
     {
       "id": "shiva:1",
@@ -517,7 +559,7 @@
       "height": 1490,
       "query": "Shiva painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-09.jpg"
+      "file": "data/devotional/shiva/shiva-08.jpg"
     },
     {
       "id": "shiva:3",
@@ -531,7 +573,35 @@
       "height": 2550,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
+      "file": "data/devotional/shiva/shiva-09.jpg"
+    },
+    {
+      "id": "shiva:4",
+      "subject": "shiva",
+      "title": "Scuola di pahadi, shiva e parvati sulla pelle di pantera, 1810 ca., 01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Scuola_di_pahadi%2C_shiva_e_parvati_sulla_pelle_di_pantera%2C_1810_ca.%2C_01.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Scuola_di_pahadi,_shiva_e_parvati_sulla_pelle_di_pantera,_1810_ca.,_01.jpg",
+      "creator": "Sailko",
+      "licence": "CC BY 3.0",
+      "width": 3474,
+      "height": 3348,
+      "query": "Shiva Parvati miniature painting",
+      "artform": "painting",
       "file": "data/devotional/shiva/shiva-10.jpg"
+    },
+    {
+      "id": "shiva:5",
+      "subject": "shiva",
+      "title": "Scuola di pahadi, shiva e parvati sulla pelle di pantera, 1810 ca., 02 bue, testa di elefante.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Scuola_di_pahadi%2C_shiva_e_parvati_sulla_pelle_di_pantera%2C_1810_ca.%2C_02_bue%2C_testa_di_elefante.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Scuola_di_pahadi,_shiva_e_parvati_sulla_pelle_di_pantera,_1810_ca.,_02_bue,_testa_di_elefante.jpg",
+      "creator": "Sailko",
+      "licence": "CC BY 3.0",
+      "width": 4698,
+      "height": 3648,
+      "query": "Shiva Parvati miniature painting",
+      "artform": "painting",
+      "file": "data/devotional/shiva/shiva-11.jpg"
     },
     {
       "id": "ganesha:2",
@@ -576,20 +646,6 @@
       "file": "data/devotional/ganesha/ganesha-02.jpg"
     },
     {
-      "id": "ganesha:7",
-      "subject": "ganesha",
-      "title": "Shiva, Parvati en Ganesha Ganesha, AK-MAK-251.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Shiva%2C_Parvati_en_Ganesha_Ganesha%2C_AK-MAK-251.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Shiva,_Parvati_en_Ganesha_Ganesha,_AK-MAK-251.jpg",
-      "creator": "Rijksmuseum",
-      "licence": "CC0",
-      "width": 3868,
-      "height": 4882,
-      "query": "Ganesha bronze sculpture",
-      "artform": "sculpture",
-      "file": "data/devotional/ganesha/ganesha-03.jpg"
-    },
-    {
       "id": "ganesha:1",
       "subject": "ganesha",
       "title": "Den Helder - Ganesh-tempel.jpg",
@@ -601,7 +657,7 @@
       "height": 2592,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-04.jpg"
+      "file": "data/devotional/ganesha/ganesha-03.jpg"
     },
     {
       "id": "ganesha:0",
@@ -615,7 +671,7 @@
       "height": 1614,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-05.jpg"
+      "file": "data/devotional/ganesha/ganesha-04.jpg"
     },
     {
       "id": "krishna:6",
@@ -730,6 +786,34 @@
       "file": "data/devotional/krishna/krishna-07.jpg"
     },
     {
+      "id": "krishna:17",
+      "subject": "krishna",
+      "title": "Krishna demanding butter from gopies on their way to Mathura.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Krishna_demanding_butter_from_gopies_on_their_way_to_Mathura.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Krishna_demanding_butter_from_gopies_on_their_way_to_Mathura.jpg",
+      "creator": "Aadrit28",
+      "licence": "CC BY-SA 4.0",
+      "width": 933,
+      "height": 1694,
+      "query": "Krishna Pahari miniature painting",
+      "artform": "painting",
+      "file": "data/devotional/krishna/krishna-08.jpg"
+    },
+    {
+      "id": "krishna:7",
+      "subject": "krishna",
+      "title": "RadhaKrishna with Ashtasakhi.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/RadhaKrishna_with_Ashtasakhi.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:RadhaKrishna_with_Ashtasakhi.jpg",
+      "creator": "unknown",
+      "licence": "Public domain",
+      "width": 985,
+      "height": 1296,
+      "query": "Krishna painting lithograph",
+      "artform": "painting",
+      "file": "data/devotional/krishna/krishna-09.jpg"
+    },
+    {
       "id": "devi:1",
       "subject": "devi",
       "title": "Lakshmi by Raja Ravi Varma.jpg",
@@ -842,35 +926,35 @@
       "file": "data/devotional/devi/devi-07.jpg"
     },
     {
-      "id": "guru:0",
-      "subject": "guru",
-      "title": "Guru and DiscipleI.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Guru_and_DiscipleI.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Guru_and_DiscipleI.jpg",
-      "creator": "Unknown authorUnknown author",
+      "id": "devi:9",
+      "subject": "devi",
+      "title": "Lakshmi, by Raja Ravi Varma, 1930s, edit.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Lakshmi%2C_by_Raja_Ravi_Varma%2C_1930s%2C_edit.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Lakshmi,_by_Raja_Ravi_Varma,_1930s,_edit.jpg",
+      "creator": "Raja Ravi Varma",
       "licence": "Public domain",
-      "width": 3975,
-      "height": 2775,
-      "query": "guru disciple Indian miniature painting",
+      "width": 7987,
+      "height": 11024,
+      "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/guru/guru-00.jpg"
+      "file": "data/devotional/devi/devi-08.jpg"
+    },
+    {
+      "id": "devi:11",
+      "subject": "devi",
+      "title": "Raja Ravi Varma, Goddess Saraswati.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Raja_Ravi_Varma%2C_Goddess_Saraswati.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Goddess_Saraswati.jpg",
+      "creator": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "width": 7953,
+      "height": 10936,
+      "query": "Raja Ravi Varma Saraswati",
+      "artform": "painting",
+      "file": "data/devotional/devi/devi-09.jpg"
     },
     {
       "id": "temple:0",
-      "subject": "temple",
-      "title": "Miniature Temple - Bronze - Circa 7th-12th Century AD - Jhewari - Chittagong - Bronze Gallery - Indian Museum - Kolkata 2012-12-21 2430.JPG",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Miniature_Temple_-_Bronze_-_Circa_7th-12th_Century_AD_-_Jhewari_-_Chittagong_-_Bronze_Gallery_-_Indian_Museum_-_Kolkata_2012-12-21_2430.JPG",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Miniature_Temple_-_Bronze_-_Circa_7th-12th_Century_AD_-_Jhewari_-_Chittagong_-_Bronze_Gallery_-_Indian_Museum_-_Kolkata_2012-12-21_2430.JPG",
-      "creator": "Biswarup Ganguly",
-      "licence": "CC BY 3.0",
-      "width": 2137,
-      "height": 3906,
-      "query": "Indian temple painting miniature",
-      "artform": "painting",
-      "file": "data/devotional/temple/temple-00.jpg"
-    },
-    {
-      "id": "temple:2",
       "subject": "temple",
       "title": "Sri Mariamman Temple Singapore 3 amk.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Sri_Mariamman_Temple_Singapore_3_amk.jpg",
@@ -881,10 +965,10 @@
       "height": 3792,
       "query": "Hindu temple gopuram photograph",
       "artform": "photograph",
-      "file": "data/devotional/temple/temple-01.jpg"
+      "file": "data/devotional/temple/temple-00.jpg"
     },
     {
-      "id": "temple:10",
+      "id": "temple:8",
       "subject": "temple",
       "title": "Gopuram monumental ornate tower at the entrance of Sri Mariamman Temple with sculptures of Hindu deities Chinatown Singapore.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Gopuram_monumental_ornate_tower_at_the_entrance_of_Sri_Mariamman_Temple_with_sculptures_of_Hindu_deities_Chinatown_Singapore.jpg",
@@ -895,35 +979,7 @@
       "height": 4779,
       "query": "Hindu temple gopuram photograph",
       "artform": "photograph",
-      "file": "data/devotional/temple/temple-02.jpg"
-    },
-    {
-      "id": "temple:12",
-      "subject": "temple",
-      "title": "Govindaraja Perumal Tirupati Gopuram Street.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Govindaraja_Perumal_Tirupati_Gopuram_Street.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Govindaraja_Perumal_Tirupati_Gopuram_Street.jpg",
-      "creator": "Sankar 1995",
-      "licence": "CC BY-SA 4.0",
-      "width": 6000,
-      "height": 8000,
-      "query": "Hindu temple gopuram photograph",
-      "artform": "photograph",
-      "file": "data/devotional/temple/temple-03.jpg"
-    },
-    {
-      "id": "temple:1",
-      "subject": "temple",
-      "title": "Swayambhunath temple - an ancient religious architecture of Nepal.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Swayambhunath_temple_-_an_ancient_religious_architecture_of_Nepal.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Swayambhunath_temple_-_an_ancient_religious_architecture_of_Nepal.jpg",
-      "creator": "Nirmal Dulal",
-      "licence": "CC BY-SA 4.0",
-      "width": 6000,
-      "height": 4000,
-      "query": "Indian temple painting miniature",
-      "artform": "painting",
-      "file": "data/devotional/temple/temple-04.jpg"
+      "file": "data/devotional/temple/temple-01.jpg"
     },
     {
       "id": "lamp:4",
@@ -954,20 +1010,6 @@
       "file": "data/devotional/lamp/lamp-01.jpg"
     },
     {
-      "id": "lamp:8",
-      "subject": "lamp",
-      "title": "Diwali diya.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Diwali_diya.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Diwali_diya.jpg",
-      "creator": "Prakhar Chaudhary",
-      "licence": "CC BY-SA 4.0",
-      "width": 4000,
-      "height": 6000,
-      "query": "diya oil lamp India",
-      "artform": "photograph",
-      "file": "data/devotional/lamp/lamp-02.jpg"
-    },
-    {
       "id": "landscape:0",
       "subject": "landscape",
       "title": "Himalaya Sunrise (4204879305).jpg",
@@ -982,32 +1024,18 @@
       "file": "data/devotional/landscape/landscape-00.jpg"
     },
     {
-      "id": "landscape:6",
+      "id": "landscape:1",
       "subject": "landscape",
-      "title": "Salutations to the Ganges at sunrise, Varanasi.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Salutations_to_the_Ganges_at_sunrise%2C_Varanasi.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Salutations_to_the_Ganges_at_sunrise,_Varanasi.jpg",
-      "creator": "jeminichronicles",
-      "licence": "CC BY-SA 2.0",
-      "width": 3000,
-      "height": 4000,
-      "query": "Ganges river ghat sunrise",
+      "title": "The Sunrise of Kanchenhunga, Himalaya,Sikkim.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Sunrise_of_Kanchenhunga%2C_Himalaya%2CSikkim.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Sunrise_of_Kanchenhunga,_Himalaya,Sikkim.jpg",
+      "creator": "Schowdhuri",
+      "licence": "CC BY-SA 4.0",
+      "width": 2427,
+      "height": 1819,
+      "query": "Himalaya sunrise mountains",
       "artform": "photograph",
       "file": "data/devotional/landscape/landscape-01.jpg"
-    },
-    {
-      "id": "landscape:7",
-      "subject": "landscape",
-      "title": "Morning Aarti of the Ganges at sunrise, Varanasi.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Morning_Aarti_of_the_Ganges_at_sunrise%2C_Varanasi.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Morning_Aarti_of_the_Ganges_at_sunrise,_Varanasi.jpg",
-      "creator": "jeminichronicles",
-      "licence": "CC BY-SA 2.0",
-      "width": 3000,
-      "height": 4000,
-      "query": "Ganges river ghat sunrise",
-      "artform": "photograph",
-      "file": "data/devotional/landscape/landscape-02.jpg"
     }
   ]
 }

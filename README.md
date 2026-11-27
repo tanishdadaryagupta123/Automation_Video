@@ -128,7 +128,22 @@ the script.
 
 ## Visuals
 
-Two providers behind one interface, chosen with `--media`:
+**Devotional videos use painted art.** Any `--mode` other than `explainer`
+defaults to `--media library --imageStyle devotional`, so the curated painted
+set is used without having to remember two flags. Pass either explicitly to
+override.
+
+That decision is deliberate. Free image generation cannot render deities
+acceptably — it produced a Hanuman with no monkey face — and generic archive
+search is worse, having returned a Sikh guru for "Ram" and a 17th-century
+European etching for "folded hands". Curated public-domain painting is the only
+one of the three that is reliably correct, respectful and high resolution.
+
+Three providers behind one interface, chosen with `--media`:
+
+- **`library`** — a curated local set of vetted public-domain devotional
+  artwork (see below). Instant, no rate limit, no watermark, and it cannot show
+  the wrong deity.
 
 - **`pd` (default)** — real photographs from Wikimedia Commons, Openverse and
   NASA. Instant, free, and more credible for science and nature. Candidates are
@@ -140,9 +155,30 @@ Two providers behind one interface, chosen with `--media`:
   exists.
 
 `--imageStyle` picks the look: `cinematic` (photoreal, period-anchored) or
-`devotional` (traditional Indian calendar/poster art). The generator defaults to
-a modern Western photographic look, so the style has to be stated or devotional
-subjects come back as stock photography.
+`devotional` (painted art). With the `library` provider, `devotional` also makes
+it prefer paintings over photographs and sculpture, so one video does not cut
+between a miniature and a modern temple snapshot.
+
+### The curated library
+
+```bash
+node scripts/curate-devotional.mjs            # show what the queries find
+node scripts/curate-devotional.mjs --download # fetch them (~500 MB, idempotent)
+```
+
+The curation *is* the hand-written `SUBJECTS` table in that script: deliberate
+Commons queries, each declaring the art form it returns, with `require` and
+`exclude` word lists. That table is the whole point — generated keyword search
+is what matched "Lord Ram" to "Lord Ward Gallery" and "PAINTING OF LORD BUDDHA".
+
+Images are mapped to scenes by the epithets devotional verse actually uses
+(*Pavanputra* → Hanuman, *Raghubar* → Rama), and a general Indian-miniature set
+acts as a painted last resort so no scene ever falls back to a photograph.
+
+Artwork is then matched to **what the narration is saying at that moment**, not
+merely to the same character, in one batched model call per video. Picking by
+subject alone put "Hanuman carrying a mountain" under a line asking for strength
+and wisdom: right deity, wrong moment.
 
 Motion comes from ffmpeg: a Ken Burns move per scene, with the camera gesture
 alternating so no two consecutive scenes share one. Each scene also carries a

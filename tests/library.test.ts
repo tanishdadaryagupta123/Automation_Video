@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { matchSubjects } from "../src/providers/media/library.js";
 
@@ -51,5 +52,51 @@ describe("matchSubjects", () => {
   it("maps landscape and nature language to the landscape set", () => {
     expect(matchSubjects("the Ganges at sunrise")).toContain("landscape");
     expect(matchSubjects("Himalaya peaks above the clouds")).toContain("landscape");
+  });
+});
+
+/**
+ * Guards on the curated catalogue itself.
+ *
+ * Both of these have actually shipped into a rendered video: paintings of Sikh
+ * Gurus appeared under Hanuman Chalisa verses, and an intimate Radha-Krishna
+ * painting landed under a verse asking for strength and wisdom. Putting another
+ * tradition's figures, or erotic and secular art, into devotional content is a
+ * correctness problem, not a matter of taste, so it is asserted rather than
+ * left to review.
+ */
+describe("devotional catalogue safety", () => {
+  const CATALOGUE = "data/devotional/catalogue.json";
+
+  const entries: Array<{ title: string; subject: string }> = existsSync(CATALOGUE)
+    ? JSON.parse(readFileSync(CATALOGUE, "utf8")).entries
+    : [];
+
+  const titles = () => entries.map((e) => e.title.toLowerCase());
+
+  it.skipIf(entries.length === 0)("contains no other tradition's religious figures", () => {
+    const forbidden = [
+      "nanak", "angad", "arjan", "hargobind", "tegh bahadur", "gobind singh",
+      "sikh", "granth", "khalsa", "buddha", "bodhisattva", "tirthankara",
+      "mahavira", "jesus", "christ",
+    ];
+    const offenders = titles().filter((t) => forbidden.some((f) => t.includes(f)));
+
+    expect(offenders).toEqual([]);
+  });
+
+  it.skipIf(entries.length === 0)("contains no secular court scenes or royal portraits", () => {
+    const forbidden = ["durbar", "darbar", "courtier", "maharana", "nawab", "entertained by"];
+    const offenders = titles().filter((t) => forbidden.some((f) => t.includes(f)));
+
+    expect(offenders).toEqual([]);
+  });
+
+  it.skipIf(entries.length === 0)("has a usable number of paintings for each deity", () => {
+    const deities = ["hanuman", "rama", "sita", "shiva", "krishna", "devi"];
+    for (const deity of deities) {
+      const count = entries.filter((e) => e.subject === deity).length;
+      expect(count, `${deity} artwork`).toBeGreaterThanOrEqual(3);
+    }
   });
 });

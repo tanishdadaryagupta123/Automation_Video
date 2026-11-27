@@ -42,11 +42,38 @@ const MIN_LONG_EDGE = 1100;
  * portraits that otherwise sail through: "Visakham Thirunal Rama Varma of
  * Travancore" is a maharaja, not Rama.
  */
+/**
+ * The ten Sikh Gurus, and Sikh religious vocabulary.
+ *
+ * Pahari and Rajput painting schools produced a great deal of Sikh religious
+ * art, so a search for "Pahari miniature" returns Guru Nanak and Guru Arjan
+ * alongside Hindu subjects. Putting a Sikh Guru on screen during the Hanuman
+ * Chalisa misrepresents both traditions, and it is not something a viewer
+ * should have to catch.
+ */
+const OTHER_TRADITIONS = [
+  "nanak", "angad", "amar das", "ram das", "arjan", "hargobind", "har rai",
+  "har krishan", "tegh bahadur", "gobind singh", "gobind rai",
+  "sikh", "granth", "khalsa", "amritsar", "golden temple", "namdhari", "singh ji",
+  // Other traditions whose iconography is distinct and must not be substituted.
+  "jain", "tirthankara", "mahavira", "buddha", "bodhisattva", "jesus", "christ",
+  "mecca", "quran", "mughal emperor",
+];
+
+/** Secular court scenes: painted in the same schools, but not devotional. */
+const SECULAR_SCENES = [
+  "durbar", "darbar", "courtier", "maharana", "nawab", "nobleman", "hunt",
+  "hunting", "polo", "harem", "zenana", "wedding procession of a prince",
+  "entertained by", "receiving", "in audience",
+];
+
 const GLOBAL_EXCLUDE = [
   "thirunal", "travancore", "maharaja", "maharani", "mysore", "bayi", "rani ",
   "h.h.", "sir ", "highness", "portrait of", "photograph of h", "varma of",
   "stamp", "coin", "banknote", "logo", "poster for", "film", "movie", "cinema",
   "map", "diagram", "chart", "graph", "signature", "book cover",
+  ...OTHER_TRADITIONS,
+  ...SECULAR_SCENES,
 ];
 
 /**
@@ -160,48 +187,60 @@ const SUBJECTS = [
       { q: "Tulsidas Valmiki painting", form: "painting" },
       { q: "ascetic hermit India painting folio", form: "painting" },
     ],
-    require: ["sage", "rishi", "guru", "muni", "ascetic", "hermit", "tulsidas", "valmiki"],
-    // Sikh gurus are a different tradition. Returning one for a Hindu
-    // devotional verse is the exact mistake open search already made once.
-    exclude: [
-      "nanak", "gobind", "granth", "sikh", "khalsa", "amritsar", "singh",
-      "ram singh", "namdhari",
-    ],
+    // Deliberately does NOT accept a bare "guru": in Indian painting that word
+    // overwhelmingly returns Sikh Gurus. Only Hindu sage vocabulary qualifies.
+    require: ["sage", "rishi", "muni", "ascetic", "hermit", "sadhu", "tulsidas", "valmiki"],
+    exclude: ["guru nanak", "guru arjan", "guru angad", "guru gobind"],
   },
   {
     id: "temple",
-    label: "Temple architecture",
+    label: "Temple and palace, painted",
     queries: [
-      { q: "Indian temple painting miniature", form: "painting" },
+      { q: "Indian miniature painting temple shrine", form: "painting" },
+      { q: "Kangra painting palace courtyard", form: "painting" },
+      { q: "Mewar painting palace architecture", form: "painting" },
       { q: "Hindu temple gopuram photograph", form: "photograph" },
-      { q: "Indian temple sanctum interior", form: "photograph" },
     ],
-    require: ["temple", "gopuram", "mandir"],
+    require: ["temple", "gopuram", "mandir", "shrine", "palace", "courtyard"],
     exclude: ["ruins excavation", "model", "map"],
   },
   {
     id: "lamp",
-    label: "Oil lamps and offerings",
+    label: "Lamps, offerings and worship, painted",
     queries: [
-      { q: "aarti lamp painting miniature", form: "painting" },
+      { q: "Indian miniature painting puja worship offering", form: "painting" },
+      { q: "Indian painting aarti lamp devotion", form: "painting" },
       { q: "diya oil lamp India", form: "photograph" },
-      { q: "brass temple lamp aarti", form: "photograph" },
     ],
-    require: ["lamp", "diya", "deepam", "aarti"],
+    require: ["lamp", "diya", "deepam", "aarti", "puja", "worship", "offering", "devotion"],
     exclude: [],
   },
   {
     id: "landscape",
-    label: "Sacred landscape",
+    label: "Sacred landscape, painted",
     queries: [
-      { q: "Indian landscape painting miniature river", form: "painting" },
+      { q: "Pahari painting landscape hills river", form: "painting" },
+      { q: "Indian miniature painting river forest landscape", form: "painting" },
+      { q: "Ragamala painting landscape", form: "painting" },
       { q: "Himalaya sunrise mountains", form: "photograph" },
-      { q: "Ganges river ghat sunrise", form: "photograph" },
     ],
-    require: ["himalaya", "ganges", "ganga", "ghat", "mountain"],
-    exclude: ["map", "diagram"],
+    require: [
+      "landscape", "river", "forest", "hills", "mountain", "ragamala", "pahari",
+      "himalaya", "ganges", "ganga", "ghat",
+    ],
+    exclude: ["map", "diagram", "satellite"],
   },
 ];
+
+/*
+ * There is deliberately no general "Indian miniature" subject.
+ *
+ * It was tried as a universal painted fallback and had to be removed: those
+ * schools also produced secular raja portraits and erotic Radha-Krishna
+ * painting, and one of those landed under a verse asking Hanuman for strength
+ * and wisdom. Filtering that corpus is whack-a-mole. An unmatched scene now
+ * falls back to the video's own dominant deity instead, which is curated.
+ */
 
 const ok = (s) => console.log(`  ok   ${s}`);
 const warn = (s) => console.log(` warn   ${s}`);
@@ -294,7 +333,9 @@ async function searchSubject(subject) {
   // sculptures happen to be higher resolution ends up with no paintings at all
   // and cannot be used for a painted-style video.
   const ranked = [...found.values()].sort((a, b) => score(b) - score(a));
-  const quota = { painting: 8, sculpture: 3, photograph: 3 };
+  // Weighted toward paintings: the devotional look is painted art, and a
+  // photograph cut between miniatures is what makes a reel read as a slideshow.
+  const quota = { painting: 10, sculpture: 2, photograph: 2 };
   const kept = [];
 
   for (const entry of ranked) {

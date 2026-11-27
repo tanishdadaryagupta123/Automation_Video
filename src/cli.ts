@@ -132,6 +132,16 @@ async function commandMake(args: Args): Promise<void> {
 
   const overrides: Partial<ProviderConfig> = {};
   if (one(args, "providers") === "mock") Object.assign(overrides, allMock());
+
+  // Devotional modes default to the curated painted library. Those videos are
+  // always painted art, and requiring two extra flags every time invites one
+  // of them to be forgotten and the whole video to come out photographic.
+  const modeArg = one(args, "mode") ?? "explainer";
+  if (modeArg !== "explainer" && one(args, "providers") !== "mock") {
+    if (!one(args, "media")) overrides.media = "library";
+    if (!one(args, "imageStyle")) overrides.imageStyle = "devotional";
+  }
+
   for (const key of ["llm", "tts", "align", "media", "voice", "language", "imageStyle"] as const) {
     const value = one(args, key);
     if (value) (overrides as Record<string, string>)[key] = value;

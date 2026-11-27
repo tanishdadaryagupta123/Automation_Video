@@ -14,6 +14,15 @@ export interface MediaSearchRequest {
    * must vary on this or the second scene finds only an image already used.
    */
   variant?: number;
+  /**
+   * Subject to fall back on when the brief names nothing recognisable.
+   *
+   * Set from the dominant subject of the video as a whole, so an unmatched
+   * scene stays inside that video's own cast. A generic fallback pool is not
+   * safe for devotional work: "Indian miniature painting" also returns secular
+   * court portraits and erotic art, which must never land under a verse.
+   */
+  fallbackHint?: string;
 }
 
 export interface MediaProvider {

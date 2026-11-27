@@ -9,6 +9,7 @@ import type {
 } from "../../types.js";
 import type { Providers } from "../../providers/index.js";
 import { keywordsFromBrief } from "../../providers/media/types.js";
+import { matchSubjects } from "../../providers/media/library.js";
 import { paths } from "../../config.js";
 import { ensureDir, exists } from "../../util/fs.js";
 import { shortId } from "../../util/hash.js";
@@ -60,11 +61,16 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
 
       const lineById = new Map(script.lines.map((l) => [l.id, l]));
 
+      // What this video is mostly about. An unmatched scene falls back to this
+      // rather than to a general pool, so it stays inside the video's own cast.
+      const fallbackHint = dominantSubject(scenes.map((s) => s.visualBrief));
+      if (fallbackHint) ctx.log.debug(`fallback subject for unmatched scenes: ${fallbackHint}`);
+
       // --- phase 1: shortlist ------------------------------------------
       const shortlists: SceneCandidates[] = [];
 
       for (const scene of scenes) {
-        const candidates = await shortlistFor(providers, ctx, scene, script);
+        const candidates = await shortlistFor(providers, ctx, scene, script, fallbackHint);
         shortlists.push({
           sceneIndex: scene.index,
           spoken: lineById.get(scene.lineIds[0] ?? "")?.text ?? script.title,
@@ -121,13 +127,20 @@ async function shortlistFor(
   ctx: StageContext,
   scene: SceneResult["scenes"][number],
   script: ScriptResult,
+  fallbackHint: string | undefined,
 ): Promise<MediaCandidate[]> {
   const queries = buildQueries(scene.visualBrief, script.title);
   const seen = new Map<string, MediaCandidate>();
 
   for (const keywords of queries) {
     const found = await providers.media
-      .search({ brief: scene.visualBrief, keywords, limit: SHORTLIST, variant: scene.index })
+      .search({
+        brief: scene.visualBrief,
+        keywords,
+        limit: SHORTLIST,
+        variant: scene.index,
+        fallbackHint,
+      })
       .catch((err: unknown) => {
         ctx.log.warn(`scene ${scene.index} search failed: ${describe(err)}`);
         return [] as MediaCandidate[];
@@ -139,7 +152,11 @@ async function shortlistFor(
     if (found.some((c) => c.score >= GOOD_ENOUGH)) break;
   }
 
-  return [...seen.values()].sort((a, b) => b.score - a.score).slice(0, SHORTLIST);
+  // Preserve the provider's own ordering rather than re-sorting by score.
+  // The provider has already ranked for relevance *and* visual style, and
+  // re-sorting on score alone promoted high-resolution photographs above
+  // paintings -- which then reached the model and broke the painted look.
+  return [...seen.values()].slice(0, SHORTLIST);
 }
 
 /**
@@ -304,6 +321,26 @@ function buildQueries(brief: string, title: string): string[][] {
     seen.add(key);
     return true;
   });
+}
+
+/**
+ * The subject named most often across the whole video.
+ *
+ * Uses the curated library's own vocabulary, since the hint has to name one of
+ * its subjects to be useful. Providers that do not recognise it ignore it.
+ */
+function dominantSubject(briefs: string[]): string | undefined {
+  const counts = new Map<string, number>();
+
+  for (const brief of briefs) {
+    // Only the most specific match per brief, so settings mentioned in passing
+    // do not outvote the deity the video is actually about.
+    const [primary] = matchSubjects(brief);
+    if (primary) counts.set(primary, (counts.get(primary) ?? 0) + 1);
+  }
+
+  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  return ranked[0]?.[0];
 }
 
 function pickExtension(url: string): string {
