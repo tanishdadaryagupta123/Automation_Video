@@ -142,6 +142,20 @@ export function languageProfile(code: string): LanguageProfile {
   return profile;
 }
 
+/**
+ * The opening preview: a fast flash of images from across the video, shown
+ * under the hook line so a viewer sees what is coming before deciding to
+ * scroll on. It occupies the opening scene's own slot, so it costs no extra
+ * duration and moves no downstream timing.
+ */
+export const montage = {
+  enabled: true,
+  /** How many images to flash. More than this and none of them registers. */
+  shots: 6,
+  /** Skip it when the opening scene is too short for the flashes to read. */
+  minSceneSeconds: 1.5,
+} as const;
+
 export const captions = {
   outlineWidth: 6,
   /** Distance from the bottom edge, clear of platform UI overlays. */

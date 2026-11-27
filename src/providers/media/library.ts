@@ -45,11 +45,19 @@ const SUBJECT_ALIASES: Record<string, string[]> = {
   sita: ["sita", "janaki", "vaidehi"],
   shiva: ["shiva", "shiv", "mahadev", "nataraja", "shankar", "kailash"],
   ganesha: ["ganesha", "ganesh", "ganapati", "vinayaka", "gajanana"],
+  // Listed before krishna and mahabharata on purpose: ties between subjects
+  // resolve in this order, and a brief about the Gita should reach Gita art
+  // before a childhood-lila painting or a battle scene.
+  gita: [
+    "gita", "bhagavad", "vishvarupa", "cosmic", "universal", "sermon", "teaching",
+    "counsel", "charioteer", "kurukshetra", "arjuna", "manuscript",
+  ],
   krishna: ["krishna", "govinda", "gopal", "madhav", "vasudeva", "radha"],
   khatushyam: ["khatu", "khatushyam", "barbarika", "shyam", "sheesh", "khatushyamji"],
   mahabharata: [
     "mahabharata", "kurukshetra", "arjuna", "pandava", "kaurava", "bhima",
     "ghatotkacha", "chariot", "battlefield", "battle", "warrior", "bow", "arrow",
+    "gita", "vishvarupa", "charioteer",
   ],
   devi: ["lakshmi", "saraswati", "durga", "devi", "parvati", "kali", "goddess"],
   guru: [
@@ -72,6 +80,12 @@ const SUBJECT_ALIASES: Record<string, string[]> = {
  * of those under a devotional verse is far worse than a plain temple.
  */
 const FALLBACK_SUBJECTS = ["temple", "landscape", "lamp"];
+
+/**
+ * Backdrop subjects. Everything else names something the shot is *about*, and
+ * a named subject is worth breaking visual style for; a backdrop is not.
+ */
+const SETTING_SUBJECTS = ["temple", "lamp", "landscape"];
 
 /**
  * How a work was made. Mixing these inside one video is what makes it read as
@@ -170,20 +184,23 @@ export function libraryMedia(opts: LibraryOptions = {}): MediaProvider {
       // Rank by how specifically the subject was named: a brief mentioning
       // Hanuman should exhaust Hanuman artwork before falling back to a temple.
       const onStyle = (e: CatalogueEntry) => !preferred || artFormOf(e) === preferred;
+      const entriesFor = (subject: string) => available.filter((e) => e.subject === subject);
+      const styleFirst = (list: CatalogueEntry[]) => [
+        ...list.filter(onStyle),
+        ...list.filter((e) => !onStyle(e)),
+      ];
 
-      // Order by subject specificity first...
-      const bySubject = usable.flatMap((subject) =>
-        available.filter((e) => e.subject === subject),
-      );
-
-      // ...then partition on style, keeping that subject order within each half.
+      // A named subject outranks style; a setting does not.
       //
-      // Style outranks subject when a style is demanded: a painted miniature of
-      // something generic holds the video together better than a photograph of
-      // exactly the right thing. Off-style entries stay last as a safety net so
-      // a thin subject still yields a picture.
-      const primary = bySubject.filter(onStyle);
-      const rest = bySubject.filter((e) => !onStyle(e));
+      // Showing the actual subject is the point of the shot, so a photograph of
+      // Khatu Shyam beats a painting of something else in a video about him.
+      // But a setting named in passing is only backdrop, and letting a stock
+      // landscape photograph outrank a painting there is what breaks the look.
+      const named = usable.filter((s) => !SETTING_SUBJECTS.includes(s));
+      const settings = usable.filter((s) => SETTING_SUBJECTS.includes(s));
+
+      const primary = named.flatMap((s) => styleFirst(entriesFor(s)));
+      const rest = styleFirst(settings.flatMap(entriesFor));
 
       // Rotate within the on-style set so scenes sharing a brief differ.
       const offset = primary.length ? (req.variant ?? 0) % primary.length : 0;

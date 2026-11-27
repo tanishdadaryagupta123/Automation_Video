@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { matchSubjects } from "../src/providers/media/library.js";
@@ -68,7 +69,7 @@ describe("matchSubjects", () => {
 describe("devotional catalogue safety", () => {
   const CATALOGUE = "data/devotional/catalogue.json";
 
-  const entries: Array<{ title: string; subject: string }> = existsSync(CATALOGUE)
+  const entries: Array<{ title: string; subject: string; url: string; file?: string }> = existsSync(CATALOGUE)
     ? JSON.parse(readFileSync(CATALOGUE, "utf8")).entries
     : [];
 
@@ -90,6 +91,17 @@ describe("devotional catalogue safety", () => {
     const offenders = titles().filter((t) => forbidden.some((f) => t.includes(f)));
 
     expect(offenders).toEqual([]);
+  });
+
+  it.skipIf(entries.length === 0)("names every file after its source, not its list position", () => {
+    // Position-named files (subject-06.jpg) once let the catalogue describe one
+    // artwork while the file on disk was another: reordering the queries moved
+    // every index, and the cache handed back whatever used to sit there.
+    // Titles, licences, credits and meaning-matching were all silently wrong.
+    for (const entry of entries.filter((e) => e.file)) {
+      const expected = createHash("sha1").update(entry.url).digest("hex").slice(0, 12);
+      expect(entry.file, entry.title).toContain(expected);
+    }
   });
 
   it.skipIf(entries.length === 0)("has a usable number of paintings for each deity", () => {

@@ -279,6 +279,13 @@ export interface AssembleResult {
   height: number;
   fps: number;
   musicTrack: string | null;
+  /**
+   * Hash of everything that determines the picture and sound: clip recipes,
+   * the subtitle file and the music bed. Width, duration and file name are the
+   * same before and after an edit, so without this QC kept a stale verdict for
+   * a video that had changed underneath it.
+   */
+  fingerprint: string;
 }
 
 // ---------------------------------------------------------------- qc

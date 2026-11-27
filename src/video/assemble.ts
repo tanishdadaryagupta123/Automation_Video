@@ -7,6 +7,7 @@ import { shortId } from "../util/hash.js";
 import { logger } from "../util/log.js";
 import { ffmpeg } from "./ffmpeg.js";
 import { kenBurnsChain } from "./kenburns.js";
+import { buildMontageFilter, planMontage } from "./montage.js";
 import { buildXfadeChain, planXfade, type XfadePlan } from "./xfade.js";
 
 const log = logger("assemble");
@@ -66,6 +67,56 @@ export async function renderSceneClip(req: SceneClipRequest): Promise<{ frames: 
     { label: `scene-clip ${req.camera}` },
   );
 
+  return { frames };
+}
+
+export interface MontageClipRequest {
+  /** Absolute paths to the stills to flash, in order. */
+  imageFiles: string[];
+  outFile: string;
+  durationSeconds: number;
+}
+
+/**
+ * Render the opening preview montage.
+ *
+ * Produces exactly the same frame count a normal scene clip of this duration
+ * would, so it is a drop-in replacement for the opening shot and the timeline
+ * does not move.
+ */
+export async function renderMontageClip(req: MontageClipRequest): Promise<{ frames: number }> {
+  const frames = Math.max(2, Math.round(req.durationSeconds * video.fps));
+  const plan = planMontage(req.imageFiles, frames);
+
+  if (!plan.shots.length) throw new Error("montage: no images to show");
+
+  await ensureDir(join(req.outFile, ".."));
+
+  const args: string[] = [];
+  for (const shot of plan.shots) args.push("-i", shot.imageFile);
+
+  args.push(
+    "-filter_complex",
+    buildMontageFilter(plan),
+    "-map",
+    "[mout]",
+    "-frames:v",
+    String(frames),
+    "-r",
+    String(video.fps),
+    "-c:v",
+    "libx264",
+    "-crf",
+    "18",
+    "-preset",
+    "veryfast",
+    "-pix_fmt",
+    "yuv420p",
+    "-an",
+    req.outFile,
+  );
+
+  await ffmpeg(args, { label: `montage ${plan.shots.length} shots` });
   return { frames };
 }
 

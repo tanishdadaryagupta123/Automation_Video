@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T10:36:26.513Z",
+  "generatedAt": "2026-11-27T11:12:42.180Z",
   "entries": [
     {
       "id": "hanuman:1",
@@ -13,7 +13,7 @@
       "height": 4182,
       "query": "Hanuman painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-00.jpg"
+      "file": "data/devotional/hanuman/hanuman-ffe9374be4a4.jpg"
     },
     {
       "id": "hanuman:4",
@@ -27,7 +27,7 @@
       "height": 3307,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-01.jpg"
+      "file": "data/devotional/hanuman/hanuman-398736c98800.jpg"
     },
     {
       "id": "hanuman:5",
@@ -41,7 +41,7 @@
       "height": 2735,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-02.jpg"
+      "file": "data/devotional/hanuman/hanuman-19d22affed55.jpg"
     },
     {
       "id": "hanuman:11",
@@ -55,7 +55,7 @@
       "height": 3810,
       "query": "Hanuman idol temple sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/hanuman/hanuman-03.jpg"
+      "file": "data/devotional/hanuman/hanuman-6d2429b795d7.jpg"
     },
     {
       "id": "hanuman:12",
@@ -69,7 +69,7 @@
       "height": 4032,
       "query": "Hanuman idol temple sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/hanuman/hanuman-04.jpg"
+      "file": "data/devotional/hanuman/hanuman-2d1e3f97b88c.jpg"
     },
     {
       "id": "hanuman:1",
@@ -83,7 +83,7 @@
       "height": 1803,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-05.jpg"
+      "file": "data/devotional/hanuman/hanuman-e78e1985c855.jpg"
     },
     {
       "id": "hanuman:6",
@@ -97,7 +97,7 @@
       "height": 2133,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-06.jpg"
+      "file": "data/devotional/hanuman/hanuman-82cc1f178817.jpg"
     },
     {
       "id": "hanuman:8",
@@ -111,7 +111,7 @@
       "height": 2818,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-07.jpg"
+      "file": "data/devotional/hanuman/hanuman-ee9b6ae2547f.jpg"
     },
     {
       "id": "hanuman:7",
@@ -125,7 +125,7 @@
       "height": 1673,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-08.jpg"
+      "file": "data/devotional/hanuman/hanuman-33a204b78f47.jpg"
     },
     {
       "id": "hanuman:3",
@@ -139,7 +139,7 @@
       "height": 1342,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-09.jpg"
+      "file": "data/devotional/hanuman/hanuman-6ef78074e185.jpg"
     },
     {
       "id": "hanuman:2",
@@ -153,7 +153,7 @@
       "height": 792,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-10.jpg"
+      "file": "data/devotional/hanuman/hanuman-d89dbc30ae36.jpg"
     },
     {
       "id": "rama:0",
@@ -167,7 +167,7 @@
       "height": 4106,
       "query": "Raja Ravi Varma Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-00.jpg"
+      "file": "data/devotional/rama/rama-e9d7dd020c17.jpg"
     },
     {
       "id": "rama:1",
@@ -181,7 +181,7 @@
       "height": 3072,
       "query": "Raja Ravi Varma Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-01.jpg"
+      "file": "data/devotional/rama/rama-d1b91965076d.jpg"
     },
     {
       "id": "rama:5",
@@ -195,7 +195,7 @@
       "height": 2401,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-02.jpg"
+      "file": "data/devotional/rama/rama-4cb2143d069d.jpg"
     },
     {
       "id": "rama:24",
@@ -209,7 +209,7 @@
       "height": 10997,
       "query": "Ramayana miniature painting Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-03.jpg"
+      "file": "data/devotional/rama/rama-4345b4dc050e.jpg"
     },
     {
       "id": "rama:24",
@@ -223,7 +223,7 @@
       "height": 9663,
       "query": "Ramayana miniature painting Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-04.jpg"
+      "file": "data/devotional/rama/rama-de76ffaff9d8.jpg"
     },
     {
       "id": "rama:13",
@@ -237,7 +237,7 @@
       "height": 1733,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-05.jpg"
+      "file": "data/devotional/rama/rama-8a71898c606b.jpg"
     },
     {
       "id": "rama:19",
@@ -251,7 +251,7 @@
       "height": 1690,
       "query": "Ramayana miniature painting Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-06.jpg"
+      "file": "data/devotional/rama/rama-5477d009f9d8.jpg"
     },
     {
       "id": "rama:7",
@@ -265,7 +265,7 @@
       "height": 1400,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-07.jpg"
+      "file": "data/devotional/rama/rama-71af07f1458a.jpg"
     },
     {
       "id": "rama:3",
@@ -279,7 +279,7 @@
       "height": 1410,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-08.jpg"
+      "file": "data/devotional/rama/rama-bdb5b86a581a.jpg"
     },
     {
       "id": "rama:2",
@@ -293,7 +293,7 @@
       "height": 2288,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-09.jpg"
+      "file": "data/devotional/rama/rama-b584d46833ee.jpg"
     },
     {
       "id": "sita:7",
@@ -307,7 +307,7 @@
       "height": 4080,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-00.jpg"
+      "file": "data/devotional/sita/sita-3d80b3ebc36c.jpg"
     },
     {
       "id": "sita:8",
@@ -321,7 +321,7 @@
       "height": 3430,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-01.jpg"
+      "file": "data/devotional/sita/sita-fe6542ea86fe.jpg"
     },
     {
       "id": "sita:11",
@@ -335,7 +335,7 @@
       "height": 3600,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-02.jpg"
+      "file": "data/devotional/sita/sita-759ccacac857.jpg"
     },
     {
       "id": "sita:10",
@@ -349,7 +349,7 @@
       "height": 1881,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-03.jpg"
+      "file": "data/devotional/sita/sita-aad8a2de2f3b.jpg"
     },
     {
       "id": "sita:12",
@@ -363,7 +363,7 @@
       "height": 1690,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-04.jpg"
+      "file": "data/devotional/sita/sita-5477d009f9d8.jpg"
     },
     {
       "id": "sita:3",
@@ -377,7 +377,7 @@
       "height": 1624,
       "query": "Raja Ravi Varma Sita",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-05.jpg"
+      "file": "data/devotional/sita/sita-6d24b6056359.jpg"
     },
     {
       "id": "sita:4",
@@ -391,7 +391,7 @@
       "height": 1509,
       "query": "Raja Ravi Varma Sita",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-06.jpg"
+      "file": "data/devotional/sita/sita-a5486d02c718.jpg"
     },
     {
       "id": "sita:5",
@@ -405,7 +405,7 @@
       "height": 7028,
       "query": "Raja Ravi Varma Sita",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-07.jpg"
+      "file": "data/devotional/sita/sita-a874fc250698.jpg"
     },
     {
       "id": "sita:7",
@@ -419,7 +419,7 @@
       "height": 4994,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-08.jpg"
+      "file": "data/devotional/sita/sita-3552c19c1d0a.jpg"
     },
     {
       "id": "sita:9",
@@ -433,7 +433,7 @@
       "height": 2288,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-09.jpg"
+      "file": "data/devotional/sita/sita-b584d46833ee.jpg"
     },
     {
       "id": "shiva:1",
@@ -447,7 +447,7 @@
       "height": 3504,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-00.jpg"
+      "file": "data/devotional/shiva/shiva-c9104b7fdb61.jpg"
     },
     {
       "id": "shiva:6",
@@ -461,7 +461,7 @@
       "height": 3546,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-01.jpg"
+      "file": "data/devotional/shiva/shiva-8658304cd7d0.jpg"
     },
     {
       "id": "shiva:9",
@@ -475,7 +475,7 @@
       "height": 4474,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-02.jpg"
+      "file": "data/devotional/shiva/shiva-e7fbc22c852d.jpg"
     },
     {
       "id": "shiva:10",
@@ -489,7 +489,7 @@
       "height": 4426,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-03.jpg"
+      "file": "data/devotional/shiva/shiva-ad706e260289.jpg"
     },
     {
       "id": "shiva:12",
@@ -503,7 +503,7 @@
       "height": 2992,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-04.jpg"
+      "file": "data/devotional/shiva/shiva-e5bea063ce37.jpg"
     },
     {
       "id": "shiva:13",
@@ -517,7 +517,7 @@
       "height": 3694,
       "query": "Nataraja bronze",
       "artform": "sculpture",
-      "file": "data/devotional/shiva/shiva-05.jpg"
+      "file": "data/devotional/shiva/shiva-1080388031e8.jpg"
     },
     {
       "id": "shiva:14",
@@ -531,7 +531,7 @@
       "height": 4096,
       "query": "Nataraja bronze",
       "artform": "sculpture",
-      "file": "data/devotional/shiva/shiva-06.jpg"
+      "file": "data/devotional/shiva/shiva-d258f8689007.jpg"
     },
     {
       "id": "shiva:2",
@@ -545,7 +545,7 @@
       "height": 1592,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-07.jpg"
+      "file": "data/devotional/shiva/shiva-fdb3cbc914dd.jpg"
     },
     {
       "id": "shiva:1",
@@ -559,7 +559,7 @@
       "height": 1490,
       "query": "Shiva painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-08.jpg"
+      "file": "data/devotional/shiva/shiva-2c7b3db899b3.jpg"
     },
     {
       "id": "shiva:3",
@@ -573,7 +573,7 @@
       "height": 2550,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-09.jpg"
+      "file": "data/devotional/shiva/shiva-cc5558161f05.jpg"
     },
     {
       "id": "shiva:4",
@@ -587,7 +587,7 @@
       "height": 3348,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-10.jpg"
+      "file": "data/devotional/shiva/shiva-43b250caa535.jpg"
     },
     {
       "id": "shiva:5",
@@ -601,7 +601,7 @@
       "height": 3648,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-11.jpg"
+      "file": "data/devotional/shiva/shiva-9a42b9e95167.jpg"
     },
     {
       "id": "ganesha:2",
@@ -615,7 +615,7 @@
       "height": 5184,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-00.jpg"
+      "file": "data/devotional/ganesha/ganesha-841f421928ee.jpg"
     },
     {
       "id": "ganesha:4",
@@ -629,7 +629,7 @@
       "height": 2795,
       "query": "Ganesha bronze sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/ganesha/ganesha-01.jpg"
+      "file": "data/devotional/ganesha/ganesha-e1cc959193aa.jpg"
     },
     {
       "id": "ganesha:5",
@@ -643,7 +643,7 @@
       "height": 3058,
       "query": "Ganesha bronze sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/ganesha/ganesha-02.jpg"
+      "file": "data/devotional/ganesha/ganesha-ac0963b772b8.jpg"
     },
     {
       "id": "ganesha:1",
@@ -657,7 +657,7 @@
       "height": 2592,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-03.jpg"
+      "file": "data/devotional/ganesha/ganesha-8a9af8faf49b.jpg"
     },
     {
       "id": "ganesha:0",
@@ -671,10 +671,10 @@
       "height": 1614,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-04.jpg"
+      "file": "data/devotional/ganesha/ganesha-8648db7c8aec.jpg"
     },
     {
-      "id": "krishna:6",
+      "id": "krishna:5",
       "subject": "krishna",
       "title": "Radha and Krishna on a single lotus within an \"Om\" sign surr Wellcome V0045039.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Radha_and_Krishna_on_a_single_lotus_within_an_%22Om%22_sign_surr_Wellcome_V0045039.jpg",
@@ -685,10 +685,10 @@
       "height": 3223,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-00.jpg"
+      "file": "data/devotional/krishna/krishna-ca3e896228e5.jpg"
     },
     {
-      "id": "krishna:11",
+      "id": "krishna:10",
       "subject": "krishna",
       "title": "Scuola di pahadi, dio krishna e radha, 1850 ca.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Scuola_di_pahadi%2C_dio_krishna_e_radha%2C_1850_ca.jpg",
@@ -699,10 +699,10 @@
       "height": 2872,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-01.jpg"
+      "file": "data/devotional/krishna/krishna-1ed186bf88d8.jpg"
     },
     {
-      "id": "krishna:12",
+      "id": "krishna:11",
       "subject": "krishna",
       "title": "Scuola di pahadi, radha e krishna, xx secolo.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Scuola_di_pahadi%2C_radha_e_krishna%2C_xx_secolo.jpg",
@@ -713,10 +713,10 @@
       "height": 3822,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-02.jpg"
+      "file": "data/devotional/krishna/krishna-5dd3222e7b54.jpg"
     },
     {
-      "id": "krishna:16",
+      "id": "krishna:15",
       "subject": "krishna",
       "title": "Krishna playing the flute.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Krishna_playing_the_flute.jpg",
@@ -727,24 +727,10 @@
       "height": 2800,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-03.jpg"
+      "file": "data/devotional/krishna/krishna-09029d4939fb.jpg"
     },
     {
-      "id": "krishna:22",
-      "subject": "krishna",
-      "title": "Krishna Painting the breast of Radha, sketch of Pahari Miniature..jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Krishna_Painting_the_breast_of_Radha%2C_sketch_of_Pahari_Miniature..jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Painting_the_breast_of_Radha,_sketch_of_Pahari_Miniature..jpg",
-      "creator": "Rajan Guptta",
-      "licence": "CC BY-SA 4.0",
-      "width": 2032,
-      "height": 2034,
-      "query": "Krishna Pahari miniature painting",
-      "artform": "painting",
-      "file": "data/devotional/krishna/krishna-04.jpg"
-    },
-    {
-      "id": "krishna:14",
+      "id": "krishna:13",
       "subject": "krishna",
       "title": "Krishna demanding moon from mother Yashoda.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Krishna_demanding_moon_from_mother_Yashoda.jpg",
@@ -755,24 +741,10 @@
       "height": 1871,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-05.jpg"
+      "file": "data/devotional/krishna/krishna-bc911ad61d57.jpg"
     },
     {
-      "id": "krishna:7",
-      "subject": "krishna",
-      "title": "Gopi Vastraharan Krishna stealing Gopi clothes, Rasa Lila, by Raja Ravi Varma.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Gopi_Vastraharan_Krishna_stealing_Gopi_clothes%2C_Rasa_Lila%2C_by_Raja_Ravi_Varma.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Gopi_Vastraharan_Krishna_stealing_Gopi_clothes,_Rasa_Lila,_by_Raja_Ravi_Varma.jpg",
-      "creator": "Raja Ravi Varma (1848-1906)",
-      "licence": "Public domain",
-      "width": 1200,
-      "height": 1778,
-      "query": "Krishna painting lithograph",
-      "artform": "painting",
-      "file": "data/devotional/krishna/krishna-06.jpg"
-    },
-    {
-      "id": "krishna:5",
+      "id": "krishna:4",
       "subject": "krishna",
       "title": "Krishna as Envoy, by Raja Ravi Varma.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Krishna_as_Envoy%2C_by_Raja_Ravi_Varma.jpg",
@@ -783,10 +755,10 @@
       "height": 1600,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-07.jpg"
+      "file": "data/devotional/krishna/krishna-1aaa1bee19d4.jpg"
     },
     {
-      "id": "krishna:17",
+      "id": "krishna:16",
       "subject": "krishna",
       "title": "Krishna demanding butter from gopies on their way to Mathura.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Krishna_demanding_butter_from_gopies_on_their_way_to_Mathura.jpg",
@@ -797,10 +769,10 @@
       "height": 1694,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-08.jpg"
+      "file": "data/devotional/krishna/krishna-04cc01cb6a83.jpg"
     },
     {
-      "id": "krishna:7",
+      "id": "krishna:6",
       "subject": "krishna",
       "title": "RadhaKrishna with Ashtasakhi.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/RadhaKrishna_with_Ashtasakhi.jpg",
@@ -811,7 +783,35 @@
       "height": 1296,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-09.jpg"
+      "file": "data/devotional/krishna/krishna-1fb135e43161.jpg"
+    },
+    {
+      "id": "krishna:4",
+      "subject": "krishna",
+      "title": "Krishna and Balarama are seated in a chariot driven by Akrura.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Krishna_and_Balarama_are_seated_in_a_chariot_driven_by_Akrura.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Krishna_and_Balarama_are_seated_in_a_chariot_driven_by_Akrura.jpg",
+      "creator": "Chore Bagan Art Studio",
+      "licence": "Public domain",
+      "width": 2556,
+      "height": 1987,
+      "query": "Krishna painting lithograph",
+      "artform": "painting",
+      "file": "data/devotional/krishna/krishna-c48fc55bce86.jpg"
+    },
+    {
+      "id": "krishna:9",
+      "subject": "krishna",
+      "title": "Sri Krishna preaching Gita Upadesh to Arjun - Unknown, Kashmir School - Google Cultural Institute.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sri_Krishna_preaching_Gita_Upadesh_to_Arjun_-_Unknown%2C_Kashmir_School_-_Google_Cultural_Institute.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Sri_Krishna_preaching_Gita_Upadesh_to_Arjun_-_Unknown,_Kashmir_School_-_Google_Cultural_Institute.jpg",
+      "creator": "Unknown authorUnknown author",
+      "licence": "Public domain",
+      "width": 4104,
+      "height": 2502,
+      "query": "Krishna Pahari miniature painting",
+      "artform": "painting",
+      "file": "data/devotional/krishna/krishna-9eed8412e10e.jpg"
     },
     {
       "id": "devi:1",
@@ -825,7 +825,7 @@
       "height": 3072,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-00.jpg"
+      "file": "data/devotional/devi/devi-166c165a4c00.jpg"
     },
     {
       "id": "devi:2",
@@ -839,7 +839,7 @@
       "height": 11942,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-01.jpg"
+      "file": "data/devotional/devi/devi-9f4eba820f33.jpg"
     },
     {
       "id": "devi:17",
@@ -853,7 +853,7 @@
       "height": 4942,
       "query": "Raja Ravi Varma Saraswati",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-02.jpg"
+      "file": "data/devotional/devi/devi-fb1eaf38ed9a.jpg"
     },
     {
       "id": "devi:4",
@@ -867,7 +867,7 @@
       "height": 11756,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-03.jpg"
+      "file": "data/devotional/devi/devi-fb6072993f71.jpg"
     },
     {
       "id": "devi:5",
@@ -881,7 +881,7 @@
       "height": 10980,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-04.jpg"
+      "file": "data/devotional/devi/devi-29d38539a2d5.jpg"
     },
     {
       "id": "devi:6",
@@ -895,7 +895,7 @@
       "height": 11311,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-05.jpg"
+      "file": "data/devotional/devi/devi-6b2ea0fb6536.jpg"
     },
     {
       "id": "devi:7",
@@ -909,7 +909,7 @@
       "height": 11942,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-06.jpg"
+      "file": "data/devotional/devi/devi-9cc1446c904a.jpg"
     },
     {
       "id": "devi:8",
@@ -923,7 +923,7 @@
       "height": 10896,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-07.jpg"
+      "file": "data/devotional/devi/devi-43d7c3b19dc8.jpg"
     },
     {
       "id": "devi:9",
@@ -937,7 +937,7 @@
       "height": 11024,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-08.jpg"
+      "file": "data/devotional/devi/devi-7004b9877089.jpg"
     },
     {
       "id": "devi:11",
@@ -951,7 +951,7 @@
       "height": 10936,
       "query": "Raja Ravi Varma Saraswati",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-09.jpg"
+      "file": "data/devotional/devi/devi-78503b654811.jpg"
     },
     {
       "id": "khatushyam:1",
@@ -965,7 +965,7 @@
       "height": 3264,
       "query": "Khatu Shyam temple Rajasthan",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-00.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-a53ddcf49ae1.jpg"
     },
     {
       "id": "khatushyam:20",
@@ -979,7 +979,7 @@
       "height": 3264,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-01.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-c2944a75b30d.jpg"
     },
     {
       "id": "khatushyam:10",
@@ -993,7 +993,7 @@
       "height": 2592,
       "query": "Khatu Shyam temple Rajasthan",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-02.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-723cd4dcc69b.jpg"
     },
     {
       "id": "khatushyam:11",
@@ -1007,7 +1007,7 @@
       "height": 2592,
       "query": "Khatu Shyam temple Rajasthan",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-03.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-8323c5c64dea.jpg"
     },
     {
       "id": "khatushyam:21",
@@ -1021,7 +1021,7 @@
       "height": 4160,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-04.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-c3da189805ec.jpg"
     },
     {
       "id": "khatushyam:21",
@@ -1035,7 +1035,7 @@
       "height": 4000,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-05.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-09fa69ae7352.jpg"
     },
     {
       "id": "khatushyam:21",
@@ -1049,7 +1049,7 @@
       "height": 3176,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-06.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-4ce8f8193a05.jpg"
     },
     {
       "id": "khatushyam:18",
@@ -1063,7 +1063,7 @@
       "height": 4080,
       "query": "Shyam Kund Khatu",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-07.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-81fa8a7f3e46.jpg"
     },
     {
       "id": "khatushyam:19",
@@ -1077,7 +1077,7 @@
       "height": 3264,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-08.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-20f23da949a5.jpg"
     },
     {
       "id": "khatushyam:19",
@@ -1091,10 +1091,108 @@
       "height": 2048,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-09.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-c747e9aaa869.jpg"
     },
     {
-      "id": "mahabharata:10",
+      "id": "gita:4",
+      "subject": "gita",
+      "title": "Arjuna BattlesWith the Kauravas At Kuruksheta Bhagavad Gita.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Arjuna_BattlesWith_the_Kauravas_At_Kuruksheta_Bhagavad_Gita.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Arjuna_BattlesWith_the_Kauravas_At_Kuruksheta_Bhagavad_Gita.jpg",
+      "creator": "Unknown authorUnknown author",
+      "licence": "Public domain",
+      "width": 1500,
+      "height": 2646,
+      "query": "Krishna Arjuna Gita",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-ec4a92de29c3.jpg"
+    },
+    {
+      "id": "gita:4",
+      "subject": "gita",
+      "title": "Krishna Arjuna Gita.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Krishna_Arjuna_Gita.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Arjuna_Gita.jpg",
+      "creator": "Unknown authorUnknown author",
+      "licence": "Public domain",
+      "width": 3316,
+      "height": 4144,
+      "query": "Krishna Arjuna Gita",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-af728c2e8919.jpg"
+    },
+    {
+      "id": "gita:5",
+      "subject": "gita",
+      "title": "Vishvarupa.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Vishvarupa.JPG",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Vishvarupa.JPG",
+      "creator": "Nomu420",
+      "licence": "CC BY-SA 3.0",
+      "width": 2747,
+      "height": 4518,
+      "query": "Vishvarupa",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-0303e71772bd.jpg"
+    },
+    {
+      "id": "gita:7",
+      "subject": "gita",
+      "title": "Vishnu Vishvarupa cropped.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Vishnu_Vishvarupa_cropped.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Vishnu_Vishvarupa_cropped.jpg",
+      "creator": "Unknown authorUnknown author",
+      "licence": "Public domain",
+      "width": 3064,
+      "height": 4437,
+      "query": "Vishnu Vishvarupa painting",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-bcc623d58a81.jpg"
+    },
+    {
+      "id": "gita:4",
+      "subject": "gita",
+      "title": "Bhaarata yuddhamlo visvarupam.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Bhaarata_yuddhamlo_visvarupam.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Bhaarata_yuddhamlo_visvarupam.jpg",
+      "creator": "T.sujatha",
+      "licence": "CC BY-SA 3.0",
+      "width": 2056,
+      "height": 1536,
+      "query": "Vishvarupa",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-2375612ac1fc.jpg"
+    },
+    {
+      "id": "gita:4",
+      "subject": "gita",
+      "title": "Dialogue between Krishna and Arjuna on the battlefield of Kurukshetra (6124590103).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Dialogue_between_Krishna_and_Arjuna_on_the_battlefield_of_Kurukshetra_%286124590103%29.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Dialogue_between_Krishna_and_Arjuna_on_the_battlefield_of_Kurukshetra_(6124590103).jpg",
+      "creator": "thesandiegomuseumofartcollection",
+      "licence": "Public domain",
+      "width": 1460,
+      "height": 1084,
+      "query": "Krishna Arjuna Gita",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-bd054f0477d8.jpg"
+    },
+    {
+      "id": "gita:0",
+      "subject": "gita",
+      "title": "Arjuna and His Charioteer Krishna Confront Karna.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Arjuna_and_His_Charioteer_Krishna_Confront_Karna.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Arjuna_and_His_Charioteer_Krishna_Confront_Karna.jpg",
+      "creator": "Artist/maker unknown, India, Himachal Pradesh or Jammu and Kashmir",
+      "licence": "Public domain",
+      "width": 1500,
+      "height": 773,
+      "query": "Krishna Arjuna Kurukshetra",
+      "artform": "painting",
+      "file": "data/devotional/gita/gita-a5599adcce0a.jpg"
+    },
+    {
+      "id": "mahabharata:9",
       "subject": "mahabharata",
       "title": "'Asvatthama Fires the Narayana Weapon (Cosmic Fire) at the Pandavas', Folio from a Razmnama, ca. 1616-17, The Metropolitan Museum of Art 1.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/%27Asvatthama_Fires_the_Narayana_Weapon_%28Cosmic_Fire%29_at_the_Pandavas%27%2C_Folio_from_a_Razmnama%2C_ca._1616-17%2C_The_Metropolitan_Museum_of_Art_1.jpg",
@@ -1105,10 +1203,10 @@
       "height": 3884,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-00.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-0fa718b678b7.jpg"
     },
     {
-      "id": "mahabharata:10",
+      "id": "mahabharata:9",
       "subject": "mahabharata",
       "title": "'Asvatthama Fires the Narayana Weapon (Cosmic Fire) at the Pandavas', Folio from a Razmnama, ca. 1616-17, The Metropolitan Museum of Art 2.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/%27Asvatthama_Fires_the_Narayana_Weapon_%28Cosmic_Fire%29_at_the_Pandavas%27%2C_Folio_from_a_Razmnama%2C_ca._1616-17%2C_The_Metropolitan_Museum_of_Art_2.jpg",
@@ -1119,10 +1217,10 @@
       "height": 4000,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-01.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-a2adc3edfcd7.jpg"
     },
     {
-      "id": "mahabharata:4",
+      "id": "mahabharata:10",
       "subject": "mahabharata",
       "title": "Arjuna BattlesWith the Kauravas At Kuruksheta Bhagavad Gita.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Arjuna_BattlesWith_the_Kauravas_At_Kuruksheta_Bhagavad_Gita.jpg",
@@ -1131,26 +1229,26 @@
       "licence": "Public domain",
       "width": 1500,
       "height": 2646,
-      "query": "Kurukshetra battle painting",
+      "query": "Bhagavad Gita Krishna Arjuna painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-02.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-ec4a92de29c3.jpg"
     },
     {
-      "id": "mahabharata:7",
+      "id": "mahabharata:10",
       "subject": "mahabharata",
-      "title": "Krishna and Arjuna on Chariot Painting.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Krishna_and_Arjuna_on_Chariot_Painting.jpg",
-      "pageUrl": "https://commons.wikimedia.org/wiki/File:Krishna_and_Arjuna_on_Chariot_Painting.jpg",
-      "creator": "V Karnathia",
-      "licence": "CC BY-SA 4.0",
-      "width": 2196,
-      "height": 3126,
-      "query": "Krishna Arjuna chariot painting",
+      "title": "Krishna Arjuna Gita.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Krishna_Arjuna_Gita.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Arjuna_Gita.jpg",
+      "creator": "Unknown authorUnknown author",
+      "licence": "Public domain",
+      "width": 3316,
+      "height": 4144,
+      "query": "Bhagavad Gita Krishna Arjuna painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-03.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-af728c2e8919.jpg"
     },
     {
-      "id": "mahabharata:9",
+      "id": "mahabharata:8",
       "subject": "mahabharata",
       "title": "Bhima Kills Kichaka and his brothers, signed by Dhannu - Mughal Miniature Painting, circa 1598-99.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Bhima_Kills_Kichaka_and_his_brothers%2C_signed_by_Dhannu_-_Mughal_Miniature_Painting%2C_circa_1598-99.jpg",
@@ -1161,10 +1259,10 @@
       "height": 2000,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-04.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-f91a990c6db9.jpg"
     },
     {
-      "id": "mahabharata:8",
+      "id": "mahabharata:7",
       "subject": "mahabharata",
       "title": "Karna, one of the Kauravas, slays the Pandavas' nephew Ghatotkacha with a weapon given to him by Indra, the king of the gods, from a manuscript of the Razmnama.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Karna%2C_one_of_the_Kauravas%2C_slays_the_Pandavas%27_nephew_Ghatotkacha_with_a_weapon_given_to_him_by_Indra%2C_the_king_of_the_gods%2C_from_a_manuscript_of_the_Razmnama.jpg",
@@ -1175,7 +1273,21 @@
       "height": 1600,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-05.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-c611d13b9149.jpg"
+    },
+    {
+      "id": "mahabharata:9",
+      "subject": "mahabharata",
+      "title": "Bhagavata Gita Bishnupur Arnab Dutta 2011.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bhagavata_Gita_Bishnupur_Arnab_Dutta_2011.JPG",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Bhagavata_Gita_Bishnupur_Arnab_Dutta_2011.JPG",
+      "creator": "Arnab Dutta",
+      "licence": "CC BY-SA 3.0",
+      "width": 2592,
+      "height": 1944,
+      "query": "Bhagavad Gita Krishna Arjuna painting",
+      "artform": "painting",
+      "file": "data/devotional/mahabharata/mahabharata-f812c2e0ebf9.jpg"
     },
     {
       "id": "mahabharata:6",
@@ -1189,10 +1301,10 @@
       "height": 1250,
       "query": "Krishna Arjuna chariot painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-06.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-764a08e174a3.jpg"
     },
     {
-      "id": "mahabharata:8",
+      "id": "mahabharata:7",
       "subject": "mahabharata",
       "title": "The Pandava brothers do battle with the King of Anga.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/The_Pandava_brothers_do_battle_with_the_King_of_Anga.jpg",
@@ -1203,7 +1315,7 @@
       "height": 1336,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-07.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-513eecf1d664.jpg"
     },
     {
       "id": "mahabharata:5",
@@ -1217,7 +1329,7 @@
       "height": 1620,
       "query": "Krishna Arjuna chariot painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-08.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-fe47eea9d330.jpg"
     },
     {
       "id": "mahabharata:2",
@@ -1231,7 +1343,7 @@
       "height": 773,
       "query": "Kurukshetra battle painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-09.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-a5599adcce0a.jpg"
     },
     {
       "id": "temple:0",
@@ -1245,7 +1357,7 @@
       "height": 3792,
       "query": "Hindu temple gopuram photograph",
       "artform": "photograph",
-      "file": "data/devotional/temple/temple-00.jpg"
+      "file": "data/devotional/temple/temple-a40e0393e1e1.jpg"
     },
     {
       "id": "temple:8",
@@ -1259,7 +1371,7 @@
       "height": 4779,
       "query": "Hindu temple gopuram photograph",
       "artform": "photograph",
-      "file": "data/devotional/temple/temple-01.jpg"
+      "file": "data/devotional/temple/temple-523b91267e7a.jpg"
     },
     {
       "id": "lamp:4",
@@ -1273,7 +1385,7 @@
       "height": 2537,
       "query": "diya oil lamp India",
       "artform": "photograph",
-      "file": "data/devotional/lamp/lamp-00.jpg"
+      "file": "data/devotional/lamp/lamp-631d1a09b1d6.jpg"
     },
     {
       "id": "lamp:6",
@@ -1287,7 +1399,7 @@
       "height": 4000,
       "query": "diya oil lamp India",
       "artform": "photograph",
-      "file": "data/devotional/lamp/lamp-01.jpg"
+      "file": "data/devotional/lamp/lamp-775cd8eb1d2d.jpg"
     },
     {
       "id": "landscape:0",
@@ -1301,7 +1413,7 @@
       "height": 2748,
       "query": "Himalaya sunrise mountains",
       "artform": "photograph",
-      "file": "data/devotional/landscape/landscape-00.jpg"
+      "file": "data/devotional/landscape/landscape-ac8bff4f587c.jpg"
     },
     {
       "id": "landscape:1",
@@ -1315,7 +1427,7 @@
       "height": 1819,
       "query": "Himalaya sunrise mountains",
       "artform": "photograph",
-      "file": "data/devotional/landscape/landscape-01.jpg"
+      "file": "data/devotional/landscape/landscape-2dfa78e894b2.jpg"
     }
   ]
 }

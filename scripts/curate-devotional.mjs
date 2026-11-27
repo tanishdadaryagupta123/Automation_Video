@@ -15,6 +15,7 @@
  * curation, and it is meant to be edited by a human who knows the material.
  */
 import { mkdir, writeFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -67,6 +68,36 @@ const SECULAR_SCENES = [
   "entertained by", "receiving", "in audience",
 ];
 
+/**
+ * Specific files known to be unusable, listed by name because no word filter
+ * can catch them.
+ *
+ * Each entry here was inspected by eye with the catalogue correctly mapped.
+ * (An earlier version of this list wrongly condemned two good paintings: the
+ * download cache was keyed by list position at the time, so the files being
+ * looked at were not the ones the titles described.)
+ */
+const BLOCKED_TITLES = [
+  // A photograph of a framed print on a wall: frame, glass glare, and the
+  // print's own Devanagari heading, which collides with burned-in captions.
+  "krishna and arjuna on chariot painting",
+  // The same Vishvarupa painting photographed in its frame; the cropped file
+  // of it is kept instead.
+  " vishnu vishvarupa.jpg ",
+];
+
+/**
+ * Nudity and erotic themes. Vastraharan (Krishna taking the bathing gopis'
+ * clothes) is a classic subject and a legitimate one in its own telling, but
+ * it shows unclothed figures, and it was placed under Krishna's teaching on
+ * karma in a Gita Jayanti video. Nothing in a general-purpose devotional
+ * library should be able to do that.
+ */
+const UNSUITABLE_THEMES = [
+  "vastraharan", "vastra haran", "vastraharana", "stealing gopi", "bathing",
+  "nude", "erotic", "lovers", "painting the breast", "kama sutra", "toilette",
+];
+
 const GLOBAL_EXCLUDE = [
   "thirunal", "travancore", "maharaja", "maharani", "mysore", "bayi", "rani ",
   "h.h.", "sir ", "highness", "portrait of", "photograph of h", "varma of",
@@ -74,6 +105,7 @@ const GLOBAL_EXCLUDE = [
   "map", "diagram", "chart", "graph", "signature", "book cover",
   ...OTHER_TRADITIONS,
   ...SECULAR_SCENES,
+  ...UNSUITABLE_THEMES,
 ];
 
 /**
@@ -214,6 +246,38 @@ const SUBJECTS = [
     quota: { photograph: 10, painting: 10, sculpture: 4 },
   },
   {
+    /**
+     * The Bhagavad Gita specifically: the dialogue on the chariot and the
+     * universal form. Kept separate from the wider Mahabharata set so a line
+     * about Krishna's teaching is offered the teaching, not a battle.
+     */
+    id: "gita",
+    label: "Bhagavad Gita (dialogue and Vishvarupa), painted",
+    queries: [
+      { q: "Krishna Arjuna Kurukshetra", form: "painting" },
+      { q: "Dialogue between Krishna and Arjuna", form: "painting" },
+      { q: "Krishna Arjuna Gita", form: "painting" },
+      { q: "Vishvarupa", form: "painting" },
+      { q: "Vishnu Vishvarupa painting", form: "painting" },
+      { q: "Bhagavad Gita manuscript folio", form: "painting" },
+    ],
+    require: [
+      "gita", "vishvarupa", "visvarupa", "krishna and arjuna", "krishna arjuna",
+      "arjuna and his charioteer",
+    ],
+    exclude: [
+      "statue", "carving", "relief", "angkor", "bhaktapur", "kashmir", "rishikesh",
+      "mandir", "mg17876", "bishnupur", "lord krishna and arjuna", "press", "cover",
+      "on chariot painting",
+      // Inspected by eye and rejected: stone sculptures filed under painting
+      // queries, an Indonesian batik, and a manuscript page that is mostly
+      // Devanagari text and would collide with the burned-in captions.
+      "lacma", "mathura", "batik", "illustrated-sanskrit", "sanskrit-chapter",
+      "manuscript copy", "verses", "devanagari", "chapter",
+    ],
+    quota: { painting: 12 },
+  },
+  {
     id: "mahabharata",
     label: "Mahabharata narrative, painted",
     queries: [
@@ -222,12 +286,17 @@ const SUBJECTS = [
       { q: "Krishna Arjuna chariot painting", form: "painting" },
       { q: "Pandava Mahabharata miniature painting", form: "painting" },
       { q: "Bhima Ghatotkacha painting", form: "painting" },
+      { q: "Bhagavad Gita Krishna Arjuna painting", form: "painting" },
+      { q: "Vishvarupa painting Krishna universal form", form: "painting" },
+      { q: "Gitopadesha Krishna Arjuna", form: "painting" },
     ],
     require: [
       "mahabharata", "kurukshetra", "arjuna", "pandava", "kaurava", "bhima",
-      "ghatotkacha", "chariot", "battle",
+      "ghatotkacha", "chariot", "battle", "gita", "vishvarupa", "visvarupa",
+      "gitopadesha",
     ],
-    exclude: ["modern", "poster", "comic", "film"],
+    exclude: ["modern", "poster", "comic", "film", "press", "book", "cover", "page"],
+    quota: { painting: 14 },
   },
   {
     id: "temple",
@@ -344,6 +413,7 @@ async function searchSubject(subject) {
       if (subject.require.length && !subject.require.some((r) => lower.includes(r))) continue;
       if (subject.exclude.some((x) => lower.includes(x))) continue;
       if (GLOBAL_EXCLUDE.some((x) => lower.includes(x))) continue;
+      if (BLOCKED_TITLES.some((x) => lower.includes(x))) continue;
 
       const meta = info.extmetadata ?? {};
       const licence = stripHtml(meta.LicenseShortName?.value ?? meta.License?.value ?? "unknown");
@@ -439,7 +509,11 @@ async function main() {
       await mkdir(dir, { recursive: true });
       for (const [i, c] of candidates.entries()) {
         const ext = c.url.toLowerCase().endsWith(".png") ? ".png" : ".jpg";
-        const name = `${subject.id}-${String(i).padStart(2, "0")}${ext}`;
+        // Named by a hash of the source URL, never by list position. Position
+        // changes whenever the queries do, and a position-named cache then
+        // hands back whatever artwork used to sit at that index: the catalogue
+        // goes on describing one picture while the file on disk is another.
+        const name = `${subject.id}-${createHash("sha1").update(c.url).digest("hex").slice(0, 12)}${ext}`;
         const file = join(dir, name);
         const rel = `data/devotional/${subject.id}/${name}`;
 

@@ -43,7 +43,7 @@ export function qcStage(providers: Providers): StageDef<QcResult> {
     file: "12-qc.json",
     deps: ["render", "captions", "factcheck", "visuals", "scenes", "voice", "script", "topic"],
     configKeys: ["llm", "language"],
-    version: 2,
+    version: 3,
 
     async run(ctx: StageContext, bag: Bag): Promise<QcResult> {
       const render = bag["render"] as AssembleResult;
@@ -99,6 +99,9 @@ export function qcStage(providers: Providers): StageDef<QcResult> {
 
 /** Vision calls are independent, so a few run at once to keep QC bearable. */
 const VISION_CONCURRENCY = 3;
+
+/** Below this share of scenes matching their narration, the video fails QC. */
+const MIN_VISUAL_MATCH = 0.5;
 
 /**
  * Ask the model whether each scene's image actually illustrates what is being
@@ -185,11 +188,23 @@ async function checkVisualMatches(
   });
 
   const mismatched = results.filter((r) => r.status === "warn").length;
-  ctx.log.info(
-    `visual match: ${results.length - mismatched}/${results.length} scenes look right`,
-  );
+  const matched = results.length - mismatched;
+  ctx.log.info(`visual match: ${matched}/${results.length} scenes look right`);
 
-  return results;
+  // One odd shot is a judgement call for the reviewer. Most of the video
+  // showing the wrong thing is not: a render scored 0 of 9 was once stamped
+  // READY_TO_PUBLISH because every mismatch was only a warning.
+  const failing = results.length >= 3 && matched / results.length < MIN_VISUAL_MATCH;
+  const overall: QcCheck = {
+    id: "visual.overall",
+    label: "Pictures follow the narration",
+    status: failing ? "fail" : "pass",
+    detail: failing
+      ? `only ${matched} of ${results.length} scenes illustrate what is being said`
+      : `${matched} of ${results.length} scenes`,
+  };
+
+  return [...results, overall];
 }
 
 /** Run an async mapper over items, at most `limit` in flight, preserving order. */

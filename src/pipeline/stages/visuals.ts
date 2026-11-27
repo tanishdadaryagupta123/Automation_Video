@@ -22,8 +22,14 @@ import type { Bag, StageContext, StageDef } from "../runner.js";
  */
 const GOOD_ENOUGH = 0.45;
 
-/** Candidates offered to the model per scene. More is mostly noise. */
-const SHORTLIST = 6;
+/**
+ * Candidates offered to the model per scene.
+ *
+ * Large enough to show a whole curated subject at once. At six, each scene saw
+ * only a rotating window of its subject, and the two paintings that actually
+ * depict the Gita dialogue were hidden from the very scenes that needed them.
+ */
+const SHORTLIST = 14;
 
 interface SceneCandidates {
   sceneIndex: number;
@@ -46,7 +52,7 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
     file: "08-visuals.json",
     deps: ["scenes", "script"],
     configKeys: ["media", "imageStyle", "llm"],
-    version: 2,
+    version: 3,
 
     async run(ctx: StageContext, bag: Bag): Promise<VisualsResult> {
       const { scenes } = bag["scenes"] as SceneResult;
@@ -199,7 +205,11 @@ Rules:
   moment, not merely the same character. A picture of a deity performing a
   specific deed does not fit a line that is a prayer or a general description.
 - Prefer an artwork whose described scene matches the sense of the line.
-- Do not use the same candidateId for two scenes.
+- Prefer a different artwork for every scene. But a well-fitting artwork used
+  twice is far better than one that does not fit: you MAY reuse a candidateId,
+  provided the two scenes are not next to each other.
+- Never choose an artwork whose subject is unrelated to the line just to avoid
+  repeating one.
 - "candidateId" must be copied exactly from the list offered for that scene.
 
 Return JSON: {"assignments":[{"sceneIndex":0,"candidateId":"...","reason":"..."}]}`;
@@ -214,14 +224,14 @@ Return JSON: {"assignments":[{"sceneIndex":0,"candidateId":"...","reason":"..."}
       label: "visual-assign",
     });
 
-    const used = new Set<string>();
-    for (const a of payload.assignments) {
+    for (const a of [...payload.assignments].sort((x, y) => x.sceneIndex - y.sceneIndex)) {
       const candidate = byId.get(a.candidateId);
       const scene = shortlists.find((s) => s.sceneIndex === a.sceneIndex);
       // Only honour a pick that was actually offered for that scene.
       if (!candidate || !scene?.candidates.some((c) => c.id === a.candidateId)) continue;
-      if (used.has(a.candidateId)) continue;
-      used.add(a.candidateId);
+      // Reuse is allowed, but never back to back: the same picture across a
+      // cut reads as a stuck frame.
+      if (chosen.get(a.sceneIndex - 1)?.id === candidate.id) continue;
       chosen.set(a.sceneIndex, candidate);
     }
 
@@ -230,11 +240,18 @@ Return JSON: {"assignments":[{"sceneIndex":0,"candidateId":"...","reason":"..."}
     ctx.log.warn(`could not match artwork by meaning, using ranking: ${describe(err)}`);
   }
 
-  // Anything the model skipped keeps the best-ranked candidate not already used.
+  // Anything the model skipped keeps the best-ranked candidate, preferring one
+  // not used anywhere and never repeating the shot on either side of it.
   const used = new Set([...chosen.values()].map((c) => c.id));
   for (const s of shortlists) {
     if (chosen.has(s.sceneIndex)) continue;
-    const pick = s.candidates.find((c) => !used.has(c.id)) ?? s.candidates[0];
+    const neighbours = new Set(
+      [chosen.get(s.sceneIndex - 1)?.id, chosen.get(s.sceneIndex + 1)?.id].filter(Boolean),
+    );
+    const pick =
+      s.candidates.find((c) => !used.has(c.id)) ??
+      s.candidates.find((c) => !neighbours.has(c.id)) ??
+      s.candidates[0];
     if (pick) {
       used.add(pick.id);
       chosen.set(s.sceneIndex, pick);

@@ -1,6 +1,7 @@
 import { join, relative, basename } from "node:path";
 import type { AssembleResult, CaptionResult, CreditEntry, SceneResult, VisualsResult, VoiceResult } from "../../types.js";
 import { writeJson } from "../../util/fs.js";
+import { stableHash } from "../../util/hash.js";
 import { ms } from "../../util/log.js";
 import { assembleFinal, pickMusic, renderThumbnail } from "../../video/assemble.js";
 import { probe } from "../../video/probe.js";
@@ -17,7 +18,7 @@ export function renderStage(): StageDef<AssembleResult> {
     file: "11-render.json",
     deps: ["scenes", "clips", "captions", "voice", "visuals"],
     configKeys: [],
-    version: 1,
+    version: 2,
 
     async run(ctx: StageContext, bag: Bag): Promise<AssembleResult> {
       const { scenes } = bag["scenes"] as SceneResult;
@@ -87,6 +88,11 @@ export function renderStage(): StageDef<AssembleResult> {
         height: info.height,
         fps: info.fps,
         musicTrack: musicFile ? basename(musicFile) : null,
+        fingerprint: stableHash({
+          recipes: clips.recipes,
+          captions: captions.fingerprint,
+          music: musicFile ? basename(musicFile) : null,
+        }),
       };
     },
   };
