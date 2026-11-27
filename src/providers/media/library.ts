@@ -46,6 +46,11 @@ const SUBJECT_ALIASES: Record<string, string[]> = {
   shiva: ["shiva", "shiv", "mahadev", "nataraja", "shankar", "kailash"],
   ganesha: ["ganesha", "ganesh", "ganapati", "vinayaka", "gajanana"],
   krishna: ["krishna", "govinda", "gopal", "madhav", "vasudeva", "radha"],
+  khatushyam: ["khatu", "khatushyam", "barbarika", "shyam", "sheesh", "khatushyamji"],
+  mahabharata: [
+    "mahabharata", "kurukshetra", "arjuna", "pandava", "kaurava", "bhima",
+    "ghatotkacha", "chariot", "battlefield", "battle", "warrior", "bow", "arrow",
+  ],
   devi: ["lakshmi", "saraswati", "durga", "devi", "parvati", "kali", "goddess"],
   guru: [
     "guru", "sage", "rishi", "muni", "ascetic", "hermit", "teacher", "saint",

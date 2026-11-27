@@ -193,6 +193,43 @@ const SUBJECTS = [
     exclude: ["guru nanak", "guru arjan", "guru angad", "guru gobind"],
   },
   {
+    /**
+     * Khatu Shyam Ji (Barbarika). Photographs only, deliberately: he is a
+     * comparatively modern devotional focus, so there is no public-domain
+     * painted tradition of him, and modern poster art of him is in copyright.
+     * The narrative is carried by the mahabharata subject instead.
+     */
+    id: "khatushyam",
+    label: "Khatu Shyam Ji (temple and shrine)",
+    queries: [
+      { q: "Khatu Shyam temple Rajasthan", form: "photograph" },
+      { q: "Khatushyamji mandir Sikar", form: "photograph" },
+      { q: "Shyam Kund Khatu", form: "photograph" },
+      { q: "Barbarika", form: "photograph" },
+    ],
+    require: ["khatu", "khatushyam", "shyam", "barbarika", "reengus"],
+    exclude: ["shyamala", "shyamali", "shyam nagar", "shyam benegal"],
+    // No painted tradition exists for him, so the usual painting-heavy quota
+    // would starve this subject down to two images.
+    quota: { photograph: 10, painting: 10, sculpture: 4 },
+  },
+  {
+    id: "mahabharata",
+    label: "Mahabharata narrative, painted",
+    queries: [
+      { q: "Mahabharata painting manuscript folio", form: "painting" },
+      { q: "Kurukshetra battle painting", form: "painting" },
+      { q: "Krishna Arjuna chariot painting", form: "painting" },
+      { q: "Pandava Mahabharata miniature painting", form: "painting" },
+      { q: "Bhima Ghatotkacha painting", form: "painting" },
+    ],
+    require: [
+      "mahabharata", "kurukshetra", "arjuna", "pandava", "kaurava", "bhima",
+      "ghatotkacha", "chariot", "battle",
+    ],
+    exclude: ["modern", "poster", "comic", "film"],
+  },
+  {
     id: "temple",
     label: "Temple and palace, painted",
     queries: [
@@ -335,7 +372,8 @@ async function searchSubject(subject) {
   const ranked = [...found.values()].sort((a, b) => score(b) - score(a));
   // Weighted toward paintings: the devotional look is painted art, and a
   // photograph cut between miniatures is what makes a reel read as a slideshow.
-  const quota = { painting: 10, sculpture: 2, photograph: 2 };
+  // A subject with no painted tradition overrides this; see khatushyam.
+  const quota = { painting: 10, sculpture: 2, photograph: 2, ...(subject.quota ?? {}) };
   const kept = [];
 
   for (const entry of ranked) {
