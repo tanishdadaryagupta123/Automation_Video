@@ -55,6 +55,7 @@ export function hybridMedia(
       }
       const fromLibrary = await library.search(req);
 
+      if (req.pinnedId && fromLibrary[0]?.pinned) return fromLibrary;
       if (routeBrief(req.brief) === "library") return fromLibrary;
       if (!modelPresent) return fromLibrary;
 

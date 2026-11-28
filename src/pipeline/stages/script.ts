@@ -8,6 +8,7 @@ import type {
 import type { Providers } from "../../providers/index.js";
 import { estimateTotalSeconds, WORDS_PER_SECOND } from "../../providers/tts/timing.js";
 import { languageProfile, timing } from "../../config.js";
+import { pictureMenu, type PictureChoice } from "../../providers/media/library.js";
 import { reciteAnnotationSchema, scriptSchema, type ScriptPayload } from "../schemas.js";
 import { isReciteMode, parseVerses, selectEpisode } from "../verses.js";
 import type { Bag, StageContext, StageDef } from "../runner.js";
@@ -85,16 +86,27 @@ export function scriptStage(providers: Providers): StageDef<ScriptResult> {
     name: "script",
     file: "03-script.json",
     deps: ["topic", "research"],
-    configKeys: ["llm", "language"],
-    version: 3,
+    configKeys: ["llm", "language", "media", "imageStyle"],
+    version: 4,
 
     async run(ctx: StageContext, bag: Bag): Promise<ScriptResult> {
       const topic = bag["topic"] as TopicInput;
       const research = bag["research"] as ResearchResult;
 
+      const pictures = await picturesFor(ctx);
+      if (pictures.length) ctx.log.info(`writing around ${pictures.length} library pictures`);
+
       const result = isReciteMode(topic.mode)
-        ? await reciteScript(providers, ctx, topic)
-        : await writtenScript(providers, ctx, topic, research);
+        ? await reciteScript(providers, ctx, topic, pictures)
+        : await writtenScript(providers, ctx, topic, research, pictures);
+
+      const known = new Set(pictures.map((p) => p.id));
+      for (const line of result.lines) {
+        // Never trust an id the model made up; the line falls back to search.
+        if (line.pictureId && !known.has(line.pictureId)) delete line.pictureId;
+      }
+      const pinned = result.lines.filter((l) => l.pictureId).length;
+      if (pictures.length) ctx.log.info(`${pinned}/${result.lines.length} lines built around a chosen picture`);
 
       const estimated = estimateTotalSeconds(
         result.lines.map((l) => l.text),
@@ -119,6 +131,35 @@ export function scriptStage(providers: Providers): StageDef<ScriptResult> {
   };
 }
 
+// --------------------------------------------------------------- pictures
+
+/**
+ * The library pictures the writer may build lines around, when the run uses
+ * the library at all. Writing to the pictures that exist, rather than hoping
+ * a picture exists for whatever was written, is what keeps them in step.
+ */
+async function picturesFor(ctx: StageContext): Promise<PictureChoice[]> {
+  if (!["library", "hybrid"].includes(ctx.providers.media)) return [];
+  return pictureMenu(ctx.providers.imageStyle === "devotional" ? { preferArtForm: "painting" } : {});
+}
+
+function pictureBlock(pictures: PictureChoice[]): string {
+  return pictures.map((p) => `${p.id} [${p.subject}, ${p.form}] ${p.description}`).join("\n");
+}
+
+const PICTURE_RULE = `
+PICTURES are the only images this video can show. Build the video around them:
+- For every line, choose "pictureId" from PICTURES: the picture that shows what
+  that line is saying. Copy the id exactly.
+- Then make the line fit its picture. If no picture shows what you meant to say,
+  say something true that a picture DOES show (a different moment of the same
+  story, the deity being described, the place) rather than leaving a line no
+  picture can illustrate.
+- Never put the same picture on two consecutive lines. Prefer a different
+  picture for every line.
+- Prefer pictures of the figures this topic is actually about.
+- "visualBrief" then describes the chosen picture, in English.`;
+
 // --------------------------------------------------------------- written modes
 
 async function writtenScript(
@@ -126,6 +167,7 @@ async function writtenScript(
   ctx: StageContext,
   topic: TopicInput,
   research: ResearchResult,
+  pictures: PictureChoice[] = [],
 ): Promise<ScriptResult> {
   const profile = languageProfile(ctx.providers.language);
   const wordBudget = Math.round(topic.targetSeconds * WORDS_PER_SECOND);
@@ -148,7 +190,7 @@ TARGET LENGTH: ${topic.targetSeconds} seconds, about ${wordBudget} spoken words 
 SOURCES AVAILABLE:
 
 ${sourceBlock}
-
+${pictures.length ? `\nPICTURES:\n\n${pictureBlock(pictures)}\n${PICTURE_RULE}\n` : ""}
 Write the script as 6 to 9 narration lines following this beat structure:
   hook -> curiosity -> context -> discovery -> emotion -> surprise -> payoff
 
@@ -201,6 +243,7 @@ function normalizeLines(lines: ScriptPayload["lines"], research: ResearchResult)
     text: collapse(line.text),
     onScreenText: collapse(line.onScreenText).slice(0, 20),
     visualBrief: collapse(line.visualBrief),
+    ...(line.pictureId ? { pictureId: line.pictureId.trim() } : {}),
     sourceIds: (line.sourceIds ?? []).filter((id) => knownIds.has(id)),
     factual: line.factual,
   }));
@@ -215,6 +258,7 @@ async function reciteScript(
   providers: Providers,
   ctx: StageContext,
   topic: TopicInput,
+  pictures: PictureChoice[] = [],
 ): Promise<ScriptResult> {
   const profile = languageProfile(ctx.providers.language);
 
@@ -243,7 +287,18 @@ For each verse, by its index, return:
 - "visualBrief": the devotional artwork to show behind it.
 ${VISUAL_RULE}
   Depict the deity, scene or symbol the verse evokes. Traditional devotional
-  imagery, temple settings, natural landscapes. Never depict written text.
+  imagery, temple settings, natural landscapes. Never depict written text.${
+    pictures.length
+      ? `
+- "pictureId": the picture from PICTURES that best shows what the verse evokes.
+  Copy the id exactly. Never the same picture for two consecutive verses.
+  "visualBrief" then describes that picture.
+
+PICTURES:
+
+${pictureBlock(pictures)}`
+      : ""
+  }
 - "onScreenText": a 1-3 word phrase in ${profile.name}, max 20 characters, naming
   what is pictured. Not a translation of the verse.
 ${
@@ -281,6 +336,7 @@ Return ONLY the JSON object.`;
       quoted: true,
       onScreenText: collapse(note?.onScreenText ?? `${number}`).slice(0, 20),
       visualBrief: collapse(note?.visualBrief ?? `${topic.topic}, traditional devotional artwork`),
+      ...(note?.pictureId ? { pictureId: note.pictureId.trim() } : {}),
       sourceIds: ["T1"],
       // A quotation asserts nothing of its own; provenance is the source text.
       factual: false,

@@ -27,6 +27,7 @@ export const narrationLineSchema = z.object({
   text: z.string().min(1).max(280),
   onScreenText: z.string().max(40),
   visualBrief: z.string().min(8).max(400),
+  pictureId: z.string().max(60).optional(),
   // Optional rather than defaulted: the caller decides what a missing citation
   // means, and the fact-checker treats "absent" as unsupported rather than empty.
   sourceIds: z.array(z.string()).optional(),
@@ -81,6 +82,7 @@ export const reciteAnnotationSchema = z.object({
         index: z.number().int().min(0),
         /** Always English: it drives image search and generation. */
         visualBrief: z.string().min(8).max(400),
+        pictureId: z.string().max(60).optional(),
         onScreenText: z.string().max(40),
         /** Plain-language meaning; only used by recite-explain. */
         meaning: z.string().max(280).optional(),

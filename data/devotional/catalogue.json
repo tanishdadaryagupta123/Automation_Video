@@ -2,7 +2,7 @@
   "generatedAt": "2026-11-27T11:12:42.180Z",
   "entries": [
     {
-      "id": "hanuman:1",
+      "id": "hanuman:ffe9374b",
       "subject": "hanuman",
       "title": "Hanuman fetches the herb-bearing mountain, in a print from the Ravi Varma Press, 1910's.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Hanuman_fetches_the_herb-bearing_mountain%2C_in_a_print_from_the_Ravi_Varma_Press%2C_1910%27s.jpg",
@@ -13,10 +13,12 @@
       "height": 4182,
       "query": "Hanuman painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-ffe9374be4a4.jpg"
+      "file": "data/devotional/hanuman/hanuman-ffe9374be4a4.jpg",
+      "description": "Hanuman, grey-furred and richly jewelled with a crown, red-and-yellow sashes and flower garland, strides across a meadow, holding the Sanjeevani mountain with its small temple in one raised hand and a golden mace in the other.",
+      "hasText": false
     },
     {
-      "id": "hanuman:4",
+      "id": "hanuman:398736c9",
       "subject": "hanuman",
       "title": "Hanuman with the sun in his tail carrying the Mountain of He Wellcome V0044940.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Hanuman_with_the_sun_in_his_tail_carrying_the_Mountain_of_He_Wellcome_V0044940.jpg",
@@ -27,10 +29,12 @@
       "height": 3307,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-398736c98800.jpg"
+      "file": "data/devotional/hanuman/hanuman-398736c98800.jpg",
+      "description": "Painted Hanuman, red-faced and crowned, leaps skyward holding a gold mace in one raised fist and the mountain of herbs in the other hand, with a smiling red sun-face in his tail's arc.",
+      "hasText": false
     },
     {
-      "id": "hanuman:5",
+      "id": "hanuman:19d22aff",
       "subject": "hanuman",
       "title": "Wall Paint of Hanuman.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Wall_Paint_of_Hanuman.jpg",
@@ -41,10 +45,12 @@
       "height": 2735,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-19d22affed55.jpg"
+      "file": "data/devotional/hanuman/hanuman-19d22affed55.jpg",
+      "description": "Flat orange, black-outlined wall painting of a four-armed Hanuman with gold-foil mane and belt, holding a mace and a triangular flag, tail curled, on a whitewashed brick wall.",
+      "hasText": false
     },
     {
-      "id": "hanuman:11",
+      "id": "hanuman:6d2429b7",
       "subject": "hanuman",
       "title": "Idol of Lord Hanuman at Hanuman Mandir, Thana Chariali, Dibrugarh 01.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Idol_of_Lord_Hanuman_at_Hanuman_Mandir%2C_Thana_Chariali%2C_Dibrugarh_01.jpg",
@@ -55,10 +61,12 @@
       "height": 3810,
       "query": "Hanuman idol temple sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/hanuman/hanuman-6d2429b795d7.jpg"
+      "file": "data/devotional/hanuman/hanuman-6d2429b795d7.jpg",
+      "description": "Close-up front view of a red-faced Hanuman idol with crown, moustache and flower garlands, holding a golden mace and a mountain, in a blue painted niche shrine with offerings.",
+      "hasText": false
     },
     {
-      "id": "hanuman:12",
+      "id": "hanuman:2d1e3f97",
       "subject": "hanuman",
       "title": "Idol of Lord Hanuman at Hanuman Mandir, Thana Chariali, Dibrugarh 03.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Idol_of_Lord_Hanuman_at_Hanuman_Mandir%2C_Thana_Chariali%2C_Dibrugarh_03.jpg",
@@ -69,10 +77,12 @@
       "height": 4032,
       "query": "Hanuman idol temple sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/hanuman/hanuman-2d1e3f97b88c.jpg"
+      "file": "data/devotional/hanuman/hanuman-2d1e3f97b88c.jpg",
+      "description": "Colourful painted idol of Lord Hanuman in relief, with red skin, gold gada mace, raised hand holding a mountain, marigold garlands and offerings, framed by pictures of Shiva-Parvati and another goddess.",
+      "hasText": false
     },
     {
-      "id": "hanuman:1",
+      "id": "hanuman:e78e1985",
       "subject": "hanuman",
       "title": "Hanuman slaying demons on each side.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hanuman_slaying_demons_on_each_side.jpg",
@@ -83,10 +93,12 @@
       "height": 1803,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-e78e1985c855.jpg"
+      "file": "data/devotional/hanuman/hanuman-e78e1985c855.jpg",
+      "description": "Painted manuscript page showing Hanuman twice: at left, hands raised before a dark crocodile-like beast, and at right, slaying a dark demon, with a flying woman above and a central Devanagari text panel.",
+      "hasText": true
     },
     {
-      "id": "hanuman:6",
+      "id": "hanuman:82cc1f17",
       "subject": "hanuman",
       "title": "Hanuman painting carrying Dronagiri Moutain, Pinguli, Maharashtra.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Hanuman_painting_carrying_Dronagiri_Moutain%2C_Pinguli%2C_Maharashtra.jpg",
@@ -97,10 +109,12 @@
       "height": 2133,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-82cc1f178817.jpg"
+      "file": "data/devotional/hanuman/hanuman-82cc1f178817.jpg",
+      "description": "Pinguli folk painting in red and green. A monkey-faced Hanuman holds a tree-covered mountain overhead while crowned, blue-grey seated figures, a small monkey with a cup and other vanara sit on a striped platform.",
+      "hasText": false
     },
     {
-      "id": "hanuman:8",
+      "id": "hanuman:ee9b6ae2",
       "subject": "hanuman",
       "title": "Hanuman Revives Rama and Lakshmana with Medicinal Herbs (IA mma hanuman revives rama and lakshmana with medicinal herbs 37988).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Hanuman_Revives_Rama_and_Lakshmana_with_Medicinal_Herbs_%28IA_mma_hanuman_revives_rama_and_lakshmana_with_medicinal_herbs_37988%29.jpg",
@@ -111,10 +125,12 @@
       "height": 2818,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-ee9b6ae2547f.jpg"
+      "file": "data/devotional/hanuman/hanuman-ee9b6ae2547f.jpg",
+      "description": "Mughal-style miniature painting where Rama and Lakshmana sit wounded among arrows while Hanuman offers healing herbs to them. A bearded crowned king stands beside Hanuman, and rows of monkeys and bears watch in a green hilly landscape with ",
+      "hasText": false
     },
     {
-      "id": "hanuman:7",
+      "id": "hanuman:33a204b7",
       "subject": "hanuman",
       "title": "Chitrakathi Painting, Hanuman carrying Dronagiri, Maharashtra.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Chitrakathi_Painting%2C_Hanuman_carrying_Dronagiri%2C_Maharashtra.jpg",
@@ -125,10 +141,12 @@
       "height": 1673,
       "query": "Hanuman carrying mountain painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-33a204b78f47.jpg"
+      "file": "data/devotional/hanuman/hanuman-33a204b78f47.jpg",
+      "description": "Six figures, human and animal-headed, sit on a striped platform in a Chitrakathi-style painting, with a small grey monkey raising a cup between them. No Dronagiri mountain is carried.",
+      "hasText": false
     },
     {
-      "id": "hanuman:3",
+      "id": "hanuman:6ef78074",
       "subject": "hanuman",
       "title": "1653 CE Ramayana manuscript, Mewar manuscript, Kiskindha kanda, Rama and Lakshmana arrive at Lake Pampa (now Hampi, Vijayanagara), Hanuman finds them.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/1653_CE_Ramayana_manuscript%2C_Mewar_manuscript%2C_Kiskindha_kanda%2C_Rama_and_Lakshmana_arrive_at_Lake_Pampa_%28now_Hampi%2C_Vijayanagara%29%2C_Hanuman_finds_them.jpg",
@@ -139,10 +157,12 @@
       "height": 1342,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-6ef78074e185.jpg"
+      "file": "data/devotional/hanuman/hanuman-6ef78074e185.jpg",
+      "description": "Mewar Ramayana painting: Rama (blue-skinned) and Lakshmana stand with bows and quivers in a flowering forest by a dark lake, while four yellow monkeys, Hanuman's group, gesture from rocky hills.",
+      "hasText": false
     },
     {
-      "id": "hanuman:2",
+      "id": "hanuman:d89dbc30",
       "subject": "hanuman",
       "title": "Hanuman allowing himself to be taken before Ravana.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Hanuman_allowing_himself_to_be_taken_before_Ravana.jpg",
@@ -153,10 +173,12 @@
       "height": 792,
       "query": "Hanuman Ramayana manuscript painting",
       "artform": "painting",
-      "file": "data/devotional/hanuman/hanuman-d89dbc30ae36.jpg"
+      "file": "data/devotional/hanuman/hanuman-d89dbc30ae36.jpg",
+      "description": "A painted Indian miniature of Ravana, ten-headed and many-armed on his throne in court, with bound, tail-lit Hanuman standing before him, while Rama's envoy bows and courtiers watch.",
+      "hasText": false
     },
     {
-      "id": "rama:0",
+      "id": "rama:e9d7dd02",
       "subject": "rama",
       "title": "Ravi Varma-Rama-breaking-bow.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Ravi_Varma-Rama-breaking-bow.jpg",
@@ -167,10 +189,12 @@
       "height": 4106,
       "query": "Raja Ravi Varma Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-e9d7dd020c17.jpg"
+      "file": "data/devotional/rama/rama-e9d7dd020c17.jpg",
+      "description": "Ravi Varma painting of Rama, crowned and richly dressed, lifting a huge bow in one hand as it snaps during Sita's swayamvara, while King Janaka, Sita, onlookers and a bearded sage watch.",
+      "hasText": false
     },
     {
-      "id": "rama:1",
+      "id": "rama:d1b91965",
       "subject": "rama",
       "title": "Rama releasing Ahalya from curse.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Rama_releasing_Ahalya_from_curse.jpg",
@@ -181,10 +205,12 @@
       "height": 3072,
       "query": "Raja Ravi Varma Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-d1b91965076d.jpg"
+      "file": "data/devotional/rama/rama-d1b91965076d.jpg",
+      "description": "Rama and Lakshmana, both crowned and holding a bow, sit with a bearded sage, Vishvamitra, while Ahalya, freed from her curse, bows before them with folded hands in a forest.",
+      "hasText": false
     },
     {
-      "id": "rama:5",
+      "id": "rama:4cb2143d",
       "subject": "rama",
       "title": "Unknown Indian - Rama, Lakshmana, and Sita Cooking and Eating in the Wilderness - Google Art Project.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Unknown_Indian_-_Rama%2C_Lakshmana%2C_and_Sita_Cooking_and_Eating_in_the_Wilderness_-_Google_Art_Project.jpg",
@@ -195,10 +221,12 @@
       "height": 2401,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-4cb2143d069d.jpg"
+      "file": "data/devotional/rama/rama-4cb2143d069d.jpg",
+      "description": "Blue-skinned Rama sits with Sita in leaf garments while Lakshmana bends over pots and firewood, serving food on leaf plates in a forest of huts, hills and a lotus pond.",
+      "hasText": false
     },
     {
-      "id": "rama:24",
+      "id": "rama:4345b4dc",
       "subject": "rama",
       "title": "Rama, Sita and Lakshmana leaving the palace of Ayodhya for exile.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Rama%2C_Sita_and_Lakshmana_leaving_the_palace_of_Ayodhya_for_exile.jpg",
@@ -209,10 +237,12 @@
       "height": 10997,
       "query": "Ramayana miniature painting Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-4345b4dc050e.jpg"
+      "file": "data/devotional/rama/rama-4345b4dc050e.jpg",
+      "description": "Rama (blue-skinned, with bow), Sita and Lakshmana ride a chariot out of Ayodhya's gold-walled palace, watched by a crowd of turbaned citizens, horses and elephants, in a Mughal-style miniature.",
+      "hasText": false
     },
     {
-      "id": "rama:24",
+      "id": "rama:de76ffaf",
       "subject": "rama",
       "title": "Rama breaking the bow of lord Shiva in the court of Raja Janaka.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Rama_breaking_the_bow_of_lord_Shiva_in_the_court_of_Raja_Janaka.jpg",
@@ -223,10 +253,12 @@
       "height": 9663,
       "query": "Ramayana miniature painting Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-de76ffaff9d8.jpg"
+      "file": "data/devotional/rama/rama-de76ffaff9d8.jpg",
+      "description": "Mughal-style miniature of blue-skinned Rama raising the broken Shiva bow in Raja Janaka's court, with seated kings, sages and courtiers watching in colourful robes.",
+      "hasText": false
     },
     {
-      "id": "rama:13",
+      "id": "rama:8a71898c",
       "subject": "rama",
       "title": "Rama, Sita, Lakshmana in exile in forest having a meal, pahari painting.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Rama%2C_Sita%2C_Lakshmana_in_exile_in_forest_having_a_meal%2C_pahari_painting.jpg",
@@ -237,10 +269,12 @@
       "height": 1733,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-8a71898c606b.jpg"
+      "file": "data/devotional/rama/rama-8a71898c606b.jpg",
+      "description": "Blue-skinned Rama in a flower crown sits on a leaf mat eating, beside Sita in leaf garments, as Lakshmana bends over a fire with gold pots in a forest with huts.",
+      "hasText": false
     },
     {
-      "id": "rama:19",
+      "id": "rama:5477d009",
       "subject": "rama",
       "title": "1780 CE Rama and Sita in forest, Lakshmana removing thorn.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/1780_CE_Rama_and_Sita_in_forest%2C_Lakshmana_removing_thorn.jpg",
@@ -251,10 +285,12 @@
       "height": 1690,
       "query": "Ramayana miniature painting Rama",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-5477d009f9d8.jpg"
+      "file": "data/devotional/rama/rama-5477d009f9d8.jpg",
+      "description": "Painted miniature of Rama reclining in a forest with Sita fanning him as Lakshmana tends his foot, with bows and a deer nearby and Hanuman bowing low below.",
+      "hasText": false
     },
     {
-      "id": "rama:7",
+      "id": "rama:71af07f1",
       "subject": "rama",
       "title": "Indian, Rama, Lakshmana, and Sita Cooking and Eating in the Wilderness (c. 1820), gouache with gold on paper, 21.6 × 16.5 cm., MFA, Houston.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Indian%2C_Rama%2C_Lakshmana%2C_and_Sita_Cooking_and_Eating_in_the_Wilderness_%28c._1820%29%2C_gouache_with_gold_on_paper%2C_21.6_%C3%97_16.5_cm.%2C_MFA%2C_Houston.jpg",
@@ -265,10 +301,12 @@
       "height": 1400,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-71af07f1458a.jpg"
+      "file": "data/devotional/rama/rama-71af07f1458a.jpg",
+      "description": "Blue-skinned Rama sits in a forest clearing with Sita, who has her hands raised, while Lakshmana, wearing a green skirt, bends over cooking pots, with food on leaves and lotuses nearby.",
+      "hasText": false
     },
     {
-      "id": "rama:3",
+      "id": "rama:bdb5b86a",
       "subject": "rama",
       "title": "Rama, Sita and Lakshmana at the hermitage.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Rama%2C_Sita_and_Lakshmana_at_the_hermitage.jpg",
@@ -279,10 +317,12 @@
       "height": 1410,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-bdb5b86a581a.jpg"
+      "file": "data/devotional/rama/rama-bdb5b86a581a.jpg",
+      "description": "Rama (blue-skinned, leaf crown, holding a bow), Sita and Lakshmana in leaf garments sit before a hut conversing with a bearded sage, with a Shiva lingam, lotus pond and tree behind.",
+      "hasText": false
     },
     {
-      "id": "rama:2",
+      "id": "rama:b584d468",
       "subject": "rama",
       "title": "Rama, Sita, and Lakshmana at the Hermitage of Bharadvaja Page from a dispersed Ramayana (Story of King Rama), ca. 1780.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Rama%2C_Sita%2C_and_Lakshmana_at_the_Hermitage_of_Bharadvaja_Page_from_a_dispersed_Ramayana_%28Story_of_King_Rama%29%2C_ca._1780.jpg",
@@ -293,10 +333,12 @@
       "height": 2288,
       "query": "Rama Sita Lakshmana painting",
       "artform": "painting",
-      "file": "data/devotional/rama/rama-b584d46833ee.jpg"
+      "file": "data/devotional/rama/rama-b584d46833ee.jpg",
+      "description": "Rama, blue-skinned and seated with a bow, talks with Sita in an orange veil and Lakshmana beside the sage Bharadvaja, who sits in a thatched hut under a mango tree. A river with a boat and a lotus pond are visible behind them.",
+      "hasText": false
     },
     {
-      "id": "sita:7",
+      "id": "sita:3d80b3eb",
       "subject": "sita",
       "title": "Ravi Varma-Ravana Sita Jathayu.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ravi_Varma-Ravana_Sita_Jathayu.jpg",
@@ -307,10 +349,12 @@
       "height": 4080,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-3d80b3ebc36c.jpg"
+      "file": "data/devotional/sita/sita-3d80b3ebc36c.jpg",
+      "description": "Ravi Varma's oil painting of the demon king Ravana, sword raised, carrying a weeping Sita through the sky while the wounded vulture Jatayu attacks, his severed wing and feathers falling.",
+      "hasText": false
     },
     {
-      "id": "sita:8",
+      "id": "sita:fe6542ea",
       "subject": "sita",
       "title": "Hanuman Encounters Sita in Ashokavana.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Hanuman_Encounters_Sita_in_Ashokavana.jpg",
@@ -321,10 +365,12 @@
       "height": 3430,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-fe6542ea86fe.jpg"
+      "file": "data/devotional/sita/sita-fe6542ea86fe.jpg",
+      "description": "Hanuman, as a monkey crouched on a tree branch with palms joined in greeting, looks down at Sita in an orange sari beside the trunk, with sleeping rakshasi guards and a palace behind.",
+      "hasText": false
     },
     {
-      "id": "sita:11",
+      "id": "sita:759ccaca",
       "subject": "sita",
       "title": "Hanumans finds Sita in Ashokavana.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Hanumans_finds_Sita_in_Ashokavana.jpg",
@@ -335,10 +381,12 @@
       "height": 3600,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-759ccacac857.jpg"
+      "file": "data/devotional/sita/sita-759ccacac857.jpg",
+      "description": "Painting of Sita sitting alone, head bowed and arms around her knees, under a large tree in Ashokavana, with Hanuman as a monkey on a branch above and dejected rakshasi guards around her.",
+      "hasText": false
     },
     {
-      "id": "sita:10",
+      "id": "sita:aad8a2de",
       "subject": "sita",
       "title": "Sita(1).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Sita%281%29.jpg",
@@ -349,10 +397,12 @@
       "height": 1881,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-aad8a2de2f3b.jpg"
+      "file": "data/devotional/sita/sita-aad8a2de2f3b.jpg",
+      "description": "A vintage Ravi Varma Press oleograph of Sita in a red saree and blue blouse, seated on a stool in a courtyard, reaching toward a potted plant while doves gather around her.",
+      "hasText": false
     },
     {
-      "id": "sita:12",
+      "id": "sita:5477d009",
       "subject": "sita",
       "title": "1780 CE Rama and Sita in forest, Lakshmana removing thorn.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/1780_CE_Rama_and_Sita_in_forest%2C_Lakshmana_removing_thorn.jpg",
@@ -363,10 +413,12 @@
       "height": 1690,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-5477d009f9d8.jpg"
+      "file": "data/devotional/sita/sita-5477d009f9d8.jpg",
+      "description": "Painted miniature of blue-skinned Rama reclining in a forest with Sita fanning him, while Lakshmana tends his foot; Hanuman bows below, with bows, quivers and a deer nearby.",
+      "hasText": false
     },
     {
-      "id": "sita:3",
+      "id": "sita:6d24b605",
       "subject": "sita",
       "title": "'Sita Vanavasa' or Sita in exile. Wellcome L0021787.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/%27Sita_Vanavasa%27_or_Sita_in_exile._Wellcome_L0021787.jpg",
@@ -377,10 +429,12 @@
       "height": 1624,
       "query": "Raja Ravi Varma Sita",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-6d24b6056359.jpg"
+      "file": "data/devotional/sita/sita-6d24b6056359.jpg",
+      "description": "Sita, in a yellow sari and gold jewellery, sits pensively on a rock beside a palm tree, with a pond, hills, and a distant hut and staff-bearing man.",
+      "hasText": false
     },
     {
-      "id": "sita:4",
+      "id": "sita:a5486d02",
       "subject": "sita",
       "title": "Sita in exile.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sita_in_exile.jpg",
@@ -391,10 +445,12 @@
       "height": 1509,
       "query": "Raja Ravi Varma Sita",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-a5486d02c718.jpg"
+      "file": "data/devotional/sita/sita-a5486d02c718.jpg",
+      "description": "Sita, in a yellow sari and white blouse, sits pensively on a rock beside a lake and palm tree, with a small figure with a staff and a hut behind her, in a Ravi Varma-style painting.",
+      "hasText": false
     },
     {
-      "id": "sita:5",
+      "id": "sita:a874fc25",
       "subject": "sita",
       "title": "Sita Bhumipravesh.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Sita_Bhumipravesh.jpg",
@@ -405,10 +461,12 @@
       "height": 7028,
       "query": "Raja Ravi Varma Sita",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-a874fc250698.jpg"
+      "file": "data/devotional/sita/sita-a874fc250698.jpg",
+      "description": "Oil painting of a crowned king seated on a throne, hand outstretched toward a swooning woman held by a companion, while ascetic sages, praying youths and a brooding courtier look on before a temple.",
+      "hasText": false
     },
     {
-      "id": "sita:7",
+      "id": "sita:3552c19c",
       "subject": "sita",
       "title": "Sita abduction.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Sita_abduction.jpg",
@@ -419,10 +477,12 @@
       "height": 4994,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-3552c19c1d0a.jpg"
+      "file": "data/devotional/sita/sita-3552c19c1d0a.jpg",
+      "description": "Painted miniature of Ravana, ten-headed and many-armed, carrying Sita through the night sky. Below, wounded Jatayu lies before Rama and Lakshmana, with a donkey-drawn chariot and Devanagari text above.",
+      "hasText": true
     },
     {
-      "id": "sita:9",
+      "id": "sita:b584d468",
       "subject": "sita",
       "title": "Rama, Sita, and Lakshmana at the Hermitage of Bharadvaja Page from a dispersed Ramayana (Story of King Rama), ca. 1780.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Rama%2C_Sita%2C_and_Lakshmana_at_the_Hermitage_of_Bharadvaja_Page_from_a_dispersed_Ramayana_%28Story_of_King_Rama%29%2C_ca._1780.jpg",
@@ -433,10 +493,12 @@
       "height": 2288,
       "query": "Sita painting Ramayana",
       "artform": "painting",
-      "file": "data/devotional/sita/sita-b584d46833ee.jpg"
+      "file": "data/devotional/sita/sita-b584d46833ee.jpg",
+      "description": "Painted Pahari-style scene of Rama (blue-skinned), Sita in an orange veil, and Lakshmana in leaf garments seated before the sage Bharadvaja's thatched hut beneath a mango tree, with a river, mountains and lotus pond behind.",
+      "hasText": false
     },
     {
-      "id": "shiva:1",
+      "id": "shiva:c9104b7f",
       "subject": "shiva",
       "title": "Shiva PARVATI.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Shiva_PARVATI.jpg",
@@ -447,10 +509,12 @@
       "height": 3504,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-c9104b7fdb61.jpg"
+      "file": "data/devotional/shiva/shiva-c9104b7fdb61.jpg",
+      "description": "Mughal-style painting of Shiva, blue-grey with third eye and tiger-skin seat, sitting with Parvati beside a fire, with Nandi the bull, a white lion, a lotus pond, peacocks and monkeys.",
+      "hasText": false
     },
     {
-      "id": "shiva:6",
+      "id": "shiva:8658304c",
       "subject": "shiva",
       "title": "Vasiṣṭha Greets Shiva and Parvati.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Vasi%E1%B9%A3%E1%B9%ADha_Greets_Shiva_and_Parvati.jpg",
@@ -461,10 +525,12 @@
       "height": 3546,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-8658304cd7d0.jpg"
+      "file": "data/devotional/shiva/shiva-8658304cd7d0.jpg",
+      "description": "Mughal-style miniature: blue-skinned Shiva, with snakes and a skull garland, and Parvati in orange greet the seated sage Vasiṣṭha at his cave, while Nandi the bull and attendants watch below.",
+      "hasText": false
     },
     {
-      "id": "shiva:9",
+      "id": "shiva:e7fbc22c",
       "subject": "shiva",
       "title": "Shiva et sa shakti Pârvatî - MBA, Rennes.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Shiva_et_sa_shakti_P%C3%A2rvat%C3%AE_-_MBA%2C_Rennes.jpg",
@@ -475,10 +541,12 @@
       "height": 4474,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-e7fbc22c852d.jpg"
+      "file": "data/devotional/shiva/shiva-e7fbc22c852d.jpg",
+      "description": "Miniature painting of Shiva with matted topknot and prayer beads sitting cross-legged beside Parvati, who gestures as they talk on a terrace beside a white pavilion and green lawn.",
+      "hasText": false
     },
     {
-      "id": "shiva:10",
+      "id": "shiva:ad706e26",
       "subject": "shiva",
       "title": "Shiva et Parvati sur le mont Kailasha ; La naissance du Gange - MBA, Rennes.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Shiva_et_Parvati_sur_le_mont_Kailasha_%3B_La_naissance_du_Gange_-_MBA%2C_Rennes.jpg",
@@ -489,10 +557,12 @@
       "height": 4426,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-ad706e260289.jpg"
+      "file": "data/devotional/shiva/shiva-ad706e260289.jpg",
+      "description": "Blue-skinned Shiva with snakes, trident and third eye sits on a tiger skin on a rocky hill, as a standing devotee (Parvati) raises her hands; Nandi bull rests below, a shrine behind.",
+      "hasText": false
     },
     {
-      "id": "shiva:12",
+      "id": "shiva:e5bea063",
       "subject": "shiva",
       "title": "Painting of Shiva under the influence of Bhang, Kangra, India, ca.1810–20 (detail).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Painting_of_Shiva_under_the_influence_of_Bhang%2C_Kangra%2C_India%2C_ca.1810%E2%80%9320_%28detail%29.jpg",
@@ -503,10 +573,12 @@
       "height": 2992,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-e5bea063ce37.jpg"
+      "file": "data/devotional/shiva/shiva-e5bea063ce37.jpg",
+      "description": "Kangra painting of Shiva reclining beneath a banyan tree, snakes coiled on him, with Parvati, four-faced Kartikeya, elephant-headed Ganesha, a tiger and a peacock around him.",
+      "hasText": false
     },
     {
-      "id": "shiva:13",
+      "id": "shiva:10803880",
       "subject": "shiva",
       "title": "Shiva as the Lord of Dance LACMA edit.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg",
@@ -517,10 +589,12 @@
       "height": 3694,
       "query": "Nataraja bronze",
       "artform": "sculpture",
-      "file": "data/devotional/shiva/shiva-1080388031e8.jpg"
+      "file": "data/devotional/shiva/shiva-1080388031e8.jpg",
+      "description": "Bronze statue of Shiva as Nataraja, the Lord of Dance, with four arms and one leg raised, dancing on a small figure inside a ring of flames on a lotus base.",
+      "hasText": false
     },
     {
-      "id": "shiva:14",
+      "id": "shiva:d258f868",
       "subject": "shiva",
       "title": "Nataraja bronze rajapuram.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Nataraja_bronze_rajapuram.jpg",
@@ -531,10 +605,12 @@
       "height": 4096,
       "query": "Nataraja bronze",
       "artform": "sculpture",
-      "file": "data/devotional/shiva/shiva-d258f8689007.jpg"
+      "file": "data/devotional/shiva/shiva-d258f8689007.jpg",
+      "description": "A gilded brass statue of Shiva as Nataraja, the cosmic dancer, balancing on one leg with four arms and flowing locks inside a flaming, lattice-patterned ring, set on a stepped base against a white wall.",
+      "hasText": false
     },
     {
-      "id": "shiva:2",
+      "id": "shiva:fdb3cbc9",
       "subject": "shiva",
       "title": "Shiva and his family, Pahari, Late 18th cent..JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Shiva_and_his_family%2C_Pahari%2C_Late_18th_cent..JPG",
@@ -545,10 +621,12 @@
       "height": 1592,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-fdb3cbc914dd.jpg"
+      "file": "data/devotional/shiva/shiva-fdb3cbc914dd.jpg",
+      "description": "Pahari painting of Shiva seated cross-legged on a leopard skin beneath a tree, Parvati offering him a bowl, with baby Kartikeya, Ganesha grinding, Nandi bull and lion nearby.",
+      "hasText": false
     },
     {
-      "id": "shiva:1",
+      "id": "shiva:2c7b3db8",
       "subject": "shiva",
       "title": "Siva-parvati-by-raja-ravi-varma.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Siva-parvati-by-raja-ravi-varma.jpg",
@@ -559,10 +637,12 @@
       "height": 1490,
       "query": "Shiva painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-2c7b3db899b3.jpg"
+      "file": "data/devotional/shiva/shiva-2c7b3db899b3.jpg",
+      "description": "A Ravi Varma–style print of Shiva seated on a golden throne with Parvati and elephant-headed Ganesha, Nandi the white bull lying in front, flanked by two lion statues.",
+      "hasText": true
     },
     {
-      "id": "shiva:3",
+      "id": "shiva:cc555816",
       "subject": "shiva",
       "title": "Shiva and Parvati on a composite cow made of assembled women - Unknown, Rajasthan School - Google Cultural Institute.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Shiva_and_Parvati_on_a_composite_cow_made_of_assembled_women_-_Unknown%2C_Rajasthan_School_-_Google_Cultural_Institute.jpg",
@@ -573,10 +653,12 @@
       "height": 2550,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-cc5558161f05.jpg"
+      "file": "data/devotional/shiva/shiva-cc5558161f05.jpg",
+      "description": "Painted Rajasthani miniature of Shiva with damaru and Parvati riding a cow-shaped form of women, led by a devotee and trailed by elephant-headed Ganesha, on green ground.",
+      "hasText": false
     },
     {
-      "id": "shiva:4",
+      "id": "shiva:43b250ca",
       "subject": "shiva",
       "title": "Scuola di pahadi, shiva e parvati sulla pelle di pantera, 1810 ca., 01.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Scuola_di_pahadi%2C_shiva_e_parvati_sulla_pelle_di_pantera%2C_1810_ca.%2C_01.jpg",
@@ -587,10 +669,12 @@
       "height": 3348,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-43b250caa535.jpg"
+      "file": "data/devotional/shiva/shiva-43b250caa535.jpg",
+      "description": "Pahari miniature of Shiva with matted hair and snake, seated on a leopard skin with Parvati in yellow veil, elephant-headed Ganesha and a small child, beside Nandi bull, peacock and tree.",
+      "hasText": false
     },
     {
-      "id": "shiva:5",
+      "id": "shiva:9a42b9e9",
       "subject": "shiva",
       "title": "Scuola di pahadi, shiva e parvati sulla pelle di pantera, 1810 ca., 02 bue, testa di elefante.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Scuola_di_pahadi%2C_shiva_e_parvati_sulla_pelle_di_pantera%2C_1810_ca.%2C_02_bue%2C_testa_di_elefante.jpg",
@@ -601,10 +685,12 @@
       "height": 3648,
       "query": "Shiva Parvati miniature painting",
       "artform": "painting",
-      "file": "data/devotional/shiva/shiva-9a42b9e95167.jpg"
+      "file": "data/devotional/shiva/shiva-9a42b9e95167.jpg",
+      "description": "Pahari miniature of Shiva with crescent moon and serpent, seated with Parvati in yellow shawl, orange elephant-headed Ganesha and a child on a leopard skin beside Nandi the white bull, in hills.",
+      "hasText": false
     },
     {
-      "id": "ganesha:2",
+      "id": "ganesha:841f4219",
       "subject": "ganesha",
       "title": "Wat Lan Khuat - Ganesha statue (MGK20904).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Wat_Lan_Khuat_-_Ganesha_statue_%28MGK20904%29.jpg",
@@ -615,10 +701,12 @@
       "height": 5184,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-841f421928ee.jpg"
+      "file": "data/devotional/ganesha/ganesha-841f421928ee.jpg",
+      "description": "A golden four-armed Ganesha statue with teal-green ornaments sits cross-legged on a bottle-studded pedestal under a bodhi tree, holding a broken tusk and raising a palm in blessing, with a wheel halo behind.",
+      "hasText": false
     },
     {
-      "id": "ganesha:4",
+      "id": "ganesha:e1cc9591",
       "subject": "ganesha",
       "title": "Ganesha, India, Tanjore, Tamil Nadu, Pallava dynasty, 9th century, bronze, HAA.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Ganesha%2C_India%2C_Tanjore%2C_Tamil_Nadu%2C_Pallava_dynasty%2C_9th_century%2C_bronze%2C_HAA.JPG",
@@ -629,10 +717,12 @@
       "height": 2795,
       "query": "Ganesha bronze sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/ganesha/ganesha-e1cc959193aa.jpg"
+      "file": "data/devotional/ganesha/ganesha-e1cc959193aa.jpg",
+      "description": "A small dark bronze statue of Ganesha, the elephant-headed god, seated on a lotus pedestal with four arms, a long trunk and curved tusk shapes, against an orange cloth background.",
+      "hasText": false
     },
     {
-      "id": "ganesha:5",
+      "id": "ganesha:ac0963b7",
       "subject": "ganesha",
       "title": "Tibetan-bronze-statue-Ganesha.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Tibetan-bronze-statue-Ganesha.jpg",
@@ -643,10 +733,12 @@
       "height": 3058,
       "query": "Ganesha bronze sculpture",
       "artform": "sculpture",
-      "file": "data/devotional/ganesha/ganesha-ac0963b772b8.jpg"
+      "file": "data/devotional/ganesha/ganesha-ac0963b772b8.jpg",
+      "description": "A gilded Tibetan bronze statue of multi-armed, elephant-headed Ganesha, crowned and set with turquoise, dancing on a small mouse atop a lotus base, shown in a museum display case.",
+      "hasText": false
     },
     {
-      "id": "ganesha:1",
+      "id": "ganesha:8a9af8fa",
       "subject": "ganesha",
       "title": "Den Helder - Ganesh-tempel.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Den_Helder_-_Ganesh-tempel.jpg",
@@ -657,10 +749,12 @@
       "height": 2592,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-8a9af8faf49b.jpg"
+      "file": "data/devotional/ganesha/ganesha-8a9af8faf49b.jpg",
+      "description": "Colorful South Indian–style Hindu temple with a tall carved gopuram tower covered in painted deity figures, seen from outside in Den Helder, with fence, modern building and blue sky; no Ganesha visible.",
+      "hasText": false
     },
     {
-      "id": "ganesha:0",
+      "id": "ganesha:8648db7c",
       "subject": "ganesha",
       "title": "Music for Ganesha - Charles Freegrove Winzer.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Music_for_Ganesha_-_Charles_Freegrove_Winzer.jpg",
@@ -671,10 +765,12 @@
       "height": 1614,
       "query": "Ganesha painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/ganesha/ganesha-8648db7c8aec.jpg"
+      "file": "data/devotional/ganesha/ganesha-8648db7c8aec.jpg",
+      "description": "Painted scene of about ten cloaked and white-shawled villagers sitting on a temple porch, one gesturing, beneath a large painted face and decorated walls; no Ganesha figure is visible.",
+      "hasText": false
     },
     {
-      "id": "krishna:5",
+      "id": "krishna:ca3e8962",
       "subject": "krishna",
       "title": "Radha and Krishna on a single lotus within an \"Om\" sign surr Wellcome V0045039.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Radha_and_Krishna_on_a_single_lotus_within_an_%22Om%22_sign_surr_Wellcome_V0045039.jpg",
@@ -685,10 +781,12 @@
       "height": 3223,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-ca3e896228e5.jpg"
+      "file": "data/devotional/krishna/krishna-ca3e896228e5.jpg",
+      "description": "Radha and Krishna, Krishna blue-skinned and playing a flute, stand embracing on a lotus inside a golden Om sign, ringed by ten oval Vraja-lila scenes on black.",
+      "hasText": true
     },
     {
-      "id": "krishna:10",
+      "id": "krishna:1ed186bf",
       "subject": "krishna",
       "title": "Scuola di pahadi, dio krishna e radha, 1850 ca.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Scuola_di_pahadi%2C_dio_krishna_e_radha%2C_1850_ca.jpg",
@@ -699,10 +797,12 @@
       "height": 2872,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-1ed186bf88d8.jpg"
+      "file": "data/devotional/krishna/krishna-1ed186bf88d8.jpg",
+      "description": "Pahari miniature painting of Krishna and Radha sheltering together under a dark cloak beneath a tree during a storm, with cows, gopis carrying water pots, and green hills.",
+      "hasText": false
     },
     {
-      "id": "krishna:11",
+      "id": "krishna:5dd3222e",
       "subject": "krishna",
       "title": "Scuola di pahadi, radha e krishna, xx secolo.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Scuola_di_pahadi%2C_radha_e_krishna%2C_xx_secolo.jpg",
@@ -713,10 +813,12 @@
       "height": 3822,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-5dd3222e7b54.jpg"
+      "file": "data/devotional/krishna/krishna-5dd3222e7b54.jpg",
+      "description": "Pahari miniature of Radha and Krishna in a lush forest grove: blue-skinned, crowned Krishna in yellow leans and gestures beside Radha, who has long black hair and an orange veil and stands dancing.",
+      "hasText": false
     },
     {
-      "id": "krishna:15",
+      "id": "krishna:09029d49",
       "subject": "krishna",
       "title": "Krishna playing the flute.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Krishna_playing_the_flute.jpg",
@@ -727,10 +829,12 @@
       "height": 2800,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-09029d4939fb.jpg"
+      "file": "data/devotional/krishna/krishna-09029d4939fb.jpg",
+      "description": "Painted miniature of blue-skinned Krishna, crowned, playing his flute under a tree while gopis, cowherd boys and cows gather around him, with a river, hills and a distant town behind.",
+      "hasText": false
     },
     {
-      "id": "krishna:13",
+      "id": "krishna:bc911ad6",
       "subject": "krishna",
       "title": "Krishna demanding moon from mother Yashoda.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Krishna_demanding_moon_from_mother_Yashoda.jpg",
@@ -741,10 +845,12 @@
       "height": 1871,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-bc911ad61d57.jpg"
+      "file": "data/devotional/krishna/krishna-bc911ad61d57.jpg",
+      "description": "In a moonlit courtyard, Yashoda holds blue-skinned child Krishna reaching toward the full moon, while an elderly woman, a woman with a bowl, a small boy and two calves look on.",
+      "hasText": false
     },
     {
-      "id": "krishna:4",
+      "id": "krishna:1aaa1bee",
       "subject": "krishna",
       "title": "Krishna as Envoy, by Raja Ravi Varma.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Krishna_as_Envoy%2C_by_Raja_Ravi_Varma.jpg",
@@ -755,10 +861,12 @@
       "height": 1600,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-1aaa1bee19d4.jpg"
+      "file": "data/devotional/krishna/krishna-1aaa1bee19d4.jpg",
+      "description": "Krishna (blue-skinned, crowned, seated at right) as envoy in a royal court, while a mustached king stands pointing a sword-arm toward a turbaned elder, with a white-clad prince beside Krishna and courtiers watching.",
+      "hasText": false
     },
     {
-      "id": "krishna:16",
+      "id": "krishna:04cc01cb",
       "subject": "krishna",
       "title": "Krishna demanding butter from gopies on their way to Mathura.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Krishna_demanding_butter_from_gopies_on_their_way_to_Mathura.jpg",
@@ -769,10 +877,12 @@
       "height": 1694,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-04cc01cb6a83.jpg"
+      "file": "data/devotional/krishna/krishna-04cc01cb6a83.jpg",
+      "description": "Blue-skinned Krishna in a crown sits cross-legged under a tree, gesturing toward a gopi who offers him something, while other gopis with pots on their heads and cowherd friends look on.",
+      "hasText": false
     },
     {
-      "id": "krishna:6",
+      "id": "krishna:1fb135e4",
       "subject": "krishna",
       "title": "RadhaKrishna with Ashtasakhi.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/RadhaKrishna_with_Ashtasakhi.jpg",
@@ -783,10 +893,12 @@
       "height": 1296,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-1fb135e43161.jpg"
+      "file": "data/devotional/krishna/krishna-1fb135e43161.jpg",
+      "description": "Painted print of Krishna, blue-skinned and playing his flute beside Radha under a large tree, surrounded by eight sakhis who dance, play string instruments and wave a fan, with a setting sun over a lake.",
+      "hasText": false
     },
     {
-      "id": "krishna:4",
+      "id": "krishna:c48fc55b",
       "subject": "krishna",
       "title": "Krishna and Balarama are seated in a chariot driven by Akrura.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Krishna_and_Balarama_are_seated_in_a_chariot_driven_by_Akrura.jpg",
@@ -797,10 +909,12 @@
       "height": 1987,
       "query": "Krishna painting lithograph",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-c48fc55bce86.jpg"
+      "file": "data/devotional/krishna/krishna-c48fc55bce86.jpg",
+      "description": "Krishna (blue) and Balarama ride in a canopied chariot driven by white-bearded Akrura while gopis grieve, pull the horses' reins and one lies fainted, by a lake with temple spires behind.",
+      "hasText": true
     },
     {
-      "id": "krishna:9",
+      "id": "krishna:9eed8412",
       "subject": "krishna",
       "title": "Sri Krishna preaching Gita Upadesh to Arjun - Unknown, Kashmir School - Google Cultural Institute.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sri_Krishna_preaching_Gita_Upadesh_to_Arjun_-_Unknown%2C_Kashmir_School_-_Google_Cultural_Institute.jpg",
@@ -811,10 +925,12 @@
       "height": 2502,
       "query": "Krishna Pahari miniature painting",
       "artform": "painting",
-      "file": "data/devotional/krishna/krishna-9eed8412e10e.jpg"
+      "file": "data/devotional/krishna/krishna-9eed8412e10e.jpg",
+      "description": "Blue-skinned Krishna with a halo and crown, seated on a lotus cushion under a canopy, raises a finger teaching Arjuna, a mustached warrior in plumed helmet, in a palace pavilion.",
+      "hasText": false
     },
     {
-      "id": "devi:1",
+      "id": "devi:166c165a",
       "subject": "devi",
       "title": "Lakshmi by Raja Ravi Varma.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Lakshmi_by_Raja_Ravi_Varma.jpg",
@@ -825,10 +941,12 @@
       "height": 3072,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-166c165a4c00.jpg"
+      "file": "data/devotional/devi/devi-166c165a4c00.jpg",
+      "description": "Four-armed Goddess Lakshmi in a pink-and-gold sari stands on a large pink lotus, holding lotus flowers, with a white elephant offering a garland and swans on a forest pond.",
+      "hasText": false
     },
     {
-      "id": "devi:2",
+      "id": "devi:9f4eba82",
       "subject": "devi",
       "title": "Lakshmi Embellished, by Ravi Varma Press.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Lakshmi_Embellished%2C_by_Ravi_Varma_Press.jpg",
@@ -839,10 +957,12 @@
       "height": 11942,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-9f4eba820f33.jpg"
+      "file": "data/devotional/devi/devi-9f4eba820f33.jpg",
+      "description": "Ravi Varma print of four-armed Goddess Lakshmi, in a sequined red sari and crown, standing on a pink lotus holding two lotuses, with a white elephant and swans in a pond.",
+      "hasText": false
     },
     {
-      "id": "devi:17",
+      "id": "devi:fb1eaf38",
       "subject": "devi",
       "title": "Lakshmi Saraswati Sanyog, by Raja Ravi Varma.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Lakshmi_Saraswati_Sanyog%2C_by_Raja_Ravi_Varma.jpg",
@@ -853,10 +973,12 @@
       "height": 4942,
       "query": "Raja Ravi Varma Saraswati",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-fb1eaf38ed9a.jpg"
+      "file": "data/devotional/devi/devi-fb1eaf38ed9a.jpg",
+      "description": "Raja Ravi Varma print of four-armed Goddess Lakshmi standing on a pink lotus holding lotuses, flanked by two white elephants, with Saraswati playing a veena beside a peacock by a pond.",
+      "hasText": false
     },
     {
-      "id": "devi:4",
+      "id": "devi:fb607299",
       "subject": "devi",
       "title": "Lakshmi Embellished 2, by Ravi Varma Press.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Lakshmi_Embellished_2%2C_by_Ravi_Varma_Press.jpg",
@@ -867,10 +989,12 @@
       "height": 11756,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-fb6072993f71.jpg"
+      "file": "data/devotional/devi/devi-fb6072993f71.jpg",
+      "description": "Ravi Varma print of four-armed goddess Lakshmi standing on a pink lotus in a pond, holding two lotuses, in a sequined pink sari, with swans, a white elephant offering a garland, and a waterfall behind her.",
+      "hasText": false
     },
     {
-      "id": "devi:5",
+      "id": "devi:29d38539",
       "subject": "devi",
       "title": "Lakshmi, by Raja Ravi Varma and Ravi Varma Press, 1930s.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lakshmi%2C_by_Raja_Ravi_Varma_and_Ravi_Varma_Press%2C_1930s.jpg",
@@ -881,10 +1005,12 @@
       "height": 10980,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-29d38539a2d5.jpg"
+      "file": "data/devotional/devi/devi-29d38539a2d5.jpg",
+      "description": "Lakshmi, four-armed, stands on a large pink lotus in a pond holding two lotus flowers, with a garlanded white elephant, swans and a waterfall in a green forest.",
+      "hasText": false
     },
     {
-      "id": "devi:6",
+      "id": "devi:6b2ea0fb",
       "subject": "devi",
       "title": "Lakshmi, by Raja Ravi Varma, 1930s.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Lakshmi%2C_by_Raja_Ravi_Varma%2C_1930s.jpg",
@@ -895,10 +1021,12 @@
       "height": 11311,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-6b2ea0fb6536.jpg"
+      "file": "data/devotional/devi/devi-6b2ea0fb6536.jpg",
+      "description": "Goddess Lakshmi, four-armed, stands on a large pink lotus in a pond, holding two lotuses, with swans, a garlanded white elephant, waterfall and lush forest behind her.",
+      "hasText": false
     },
     {
-      "id": "devi:7",
+      "id": "devi:9cc1446c",
       "subject": "devi",
       "title": "Lakshmi Embellished, by Ravi Varma Press, edit.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Lakshmi_Embellished%2C_by_Ravi_Varma_Press%2C_edit.jpg",
@@ -909,10 +1037,12 @@
       "height": 11942,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-9cc1446c904a.jpg"
+      "file": "data/devotional/devi/devi-9cc1446c904a.jpg",
+      "description": "Goddess Lakshmi stands on a large pink lotus in a pond, four-armed and holding lotuses, in a sequined red sari and crown. A white elephant with a garland and swans are beside her.",
+      "hasText": false
     },
     {
-      "id": "devi:8",
+      "id": "devi:43d7c3b1",
       "subject": "devi",
       "title": "Lakshmi, by Raja Ravi Varma and Ravi Varma Press, 1930s, edit.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Lakshmi%2C_by_Raja_Ravi_Varma_and_Ravi_Varma_Press%2C_1930s%2C_edit.jpg",
@@ -923,10 +1053,12 @@
       "height": 10896,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-43d7c3b19dc8.jpg"
+      "file": "data/devotional/devi/devi-43d7c3b19dc8.jpg",
+      "description": "Goddess Lakshmi, four-armed in a red-and-gold sari and crown, stands on a giant pink lotus holding lotus flowers, with a garlanded white elephant, swans and waterfall behind her.",
+      "hasText": false
     },
     {
-      "id": "devi:9",
+      "id": "devi:7004b987",
       "subject": "devi",
       "title": "Lakshmi, by Raja Ravi Varma, 1930s, edit.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Lakshmi%2C_by_Raja_Ravi_Varma%2C_1930s%2C_edit.jpg",
@@ -937,10 +1069,12 @@
       "height": 11024,
       "query": "Raja Ravi Varma Lakshmi",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-7004b9877089.jpg"
+      "file": "data/devotional/devi/devi-7004b9877089.jpg",
+      "description": "Goddess Lakshmi, four-armed in a red-and-gold sari, stands on a large pink lotus holding two lotuses, in a forest pond with swans, water lilies, a waterfall and a white elephant.",
+      "hasText": false
     },
     {
-      "id": "devi:11",
+      "id": "devi:78503b65",
       "subject": "devi",
       "title": "Raja Ravi Varma, Goddess Saraswati.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Raja_Ravi_Varma%2C_Goddess_Saraswati.jpg",
@@ -951,10 +1085,12 @@
       "height": 10936,
       "query": "Raja Ravi Varma Saraswati",
       "artform": "painting",
-      "file": "data/devotional/devi/devi-78503b654811.jpg"
+      "file": "data/devotional/devi/devi-78503b654811.jpg",
+      "description": "Goddess Saraswati, four-armed, plays a veena while holding prayer beads, seated on a rock beside a lotus-filled river, with a peacock at her feet; the image is signed \"Ravi Varma 1894\".",
+      "hasText": false
     },
     {
-      "id": "khatushyam:1",
+      "id": "khatushyam:a53ddcf4",
       "subject": "khatushyam",
       "title": "Reengus Temple Art1.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Reengus_Temple_Art1.JPG",
@@ -965,10 +1101,12 @@
       "height": 3264,
       "query": "Khatu Shyam temple Rajasthan",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-a53ddcf49ae1.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-a53ddcf49ae1.jpg",
+      "description": "Mirror-mosaic temple panel showing Agni Dev rising from a sacrificial fire to hand a bow to kneeling Shyam Baba (Barbarik), while a veiled woman prays beside a tree.",
+      "hasText": true
     },
     {
-      "id": "khatushyam:20",
+      "id": "khatushyam:c2944a75",
       "subject": "khatushyam",
       "title": "Reengus Temple Art6.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Reengus_Temple_Art6.JPG",
@@ -979,10 +1117,12 @@
       "height": 3264,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-c2944a75b30d.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-c2944a75b30d.jpg",
+      "description": "Mirror-mosaic panel of blue-skinned Krishna wearing a peacock-feather crown, tenderly cupping the chin of Barbarik, the bow-and-quiver-carrying Khatu Shyam, who stands beneath a tree.",
+      "hasText": true
     },
     {
-      "id": "khatushyam:10",
+      "id": "khatushyam:723cd4dc",
       "subject": "khatushyam",
       "title": "2009 Shri Shyam Bhajan Amritvarsha Hyderabad56.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/2009_Shri_Shyam_Bhajan_Amritvarsha_Hyderabad56.JPG",
@@ -993,10 +1133,12 @@
       "height": 2592,
       "query": "Khatu Shyam temple Rajasthan",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-723cd4dcc69b.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-723cd4dcc69b.jpg",
+      "description": "A large rectangular rack packed with rows of lit clay diyas (oil lamps), glowing orange against a dark blue wall, an offering at a Shri Shyam bhajan event; no deity or people visible.",
+      "hasText": false
     },
     {
-      "id": "khatushyam:11",
+      "id": "khatushyam:8323c5c6",
       "subject": "khatushyam",
       "title": "Hyderabad Shyam Temple Idol1.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hyderabad_Shyam_Temple_Idol1.JPG",
@@ -1007,10 +1149,12 @@
       "height": 2592,
       "query": "Khatu Shyam temple Rajasthan",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-8323c5c64dea.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-8323c5c64dea.jpg",
+      "description": "A Khatu Shyam idol with a dark face, silver crown and peacock feather, covered in layered marigold and rose garlands against a sparkling yellow backdrop in a silver temple shrine.",
+      "hasText": false
     },
     {
-      "id": "khatushyam:21",
+      "id": "khatushyam:c3da1898",
       "subject": "khatushyam",
       "title": "Khatushyam.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Khatushyam.jpg",
@@ -1021,10 +1165,12 @@
       "height": 4160,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-c3da189805ec.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-c3da189805ec.jpg",
+      "description": "Night view of an ornate sandstone entrance arch with a \"जय श्री श्याम\" (Jai Shri Shyam) signboard and small deity panels, with a bright streetlight and pilgrims walking below.",
+      "hasText": true
     },
     {
-      "id": "khatushyam:21",
+      "id": "khatushyam:09fa69ae",
       "subject": "khatushyam",
       "title": "Shree Shree Khatu Shyam Temple.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Shree_Shree_Khatu_Shyam_Temple.jpg",
@@ -1035,10 +1181,12 @@
       "height": 4000,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-09fa69ae7352.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-09fa69ae7352.jpg",
+      "description": "Interior of a Khatu Shyam temple sanctum with a marble-and-silver shrine, blue velvet curtains, a crowned Shyam Baba idol on horseback with flag, flanking deities, and two temple attendants.",
+      "hasText": false
     },
     {
-      "id": "khatushyam:21",
+      "id": "khatushyam:4ce8f819",
       "subject": "khatushyam",
       "title": "Khatu Shyam Ji Entrance Gate.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Khatu_Shyam_Ji_Entrance_Gate.jpg",
@@ -1049,10 +1197,12 @@
       "height": 3176,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-4ce8f8193a05.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-4ce8f8193a05.jpg",
+      "description": "A tall carved sandstone entrance gate, \"Shri Shyam Sharanam\", with small deity tiles and a Krishna figure above the sign, shown with a crowded street, flag and billboards below.",
+      "hasText": true
     },
     {
-      "id": "khatushyam:18",
+      "id": "khatushyam:81fa8a7f",
       "subject": "khatushyam",
       "title": "Shyam Kund, Khatu Shyam, Rajasthan.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Shyam_Kund%2C_Khatu_Shyam%2C_Rajasthan.jpg",
@@ -1063,10 +1213,12 @@
       "height": 4080,
       "query": "Shyam Kund Khatu",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-81fa8a7f3e46.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-81fa8a7f3e46.jpg",
+      "description": "Pilgrims bathe and splash in the Shyam Kund, an oval stepped pool at Khatu Shyam, Rajasthan, while crowds in colourful clothes stand on the curved marble steps and railings. No deity figure is visible.",
+      "hasText": false
     },
     {
-      "id": "khatushyam:19",
+      "id": "khatushyam:20f23da9",
       "subject": "khatushyam",
       "title": "Khatushyamji Rath1.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Khatushyamji_Rath1.JPG",
@@ -1077,10 +1229,12 @@
       "height": 3264,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-20f23da949a5.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-20f23da949a5.jpg",
+      "description": "Close-up of the Khatu Shyam Ji (Shyam Baba) idol with a black beard, jewelled gold crown, peacock feather and tilak, covered in white jasmine garlands and pink and yellow roses.",
+      "hasText": false
     },
     {
-      "id": "khatushyam:19",
+      "id": "khatushyam:c747e9aa",
       "subject": "khatushyam",
       "title": "Khatushyamji Pad Yatra from Kota.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Khatushyamji_Pad_Yatra_from_Kota.JPG",
@@ -1091,10 +1245,12 @@
       "height": 2048,
       "query": "Barbarika",
       "artform": "photograph",
-      "file": "data/devotional/khatushyam/khatushyam-c747e9aaa869.jpg"
+      "file": "data/devotional/khatushyam/khatushyam-c747e9aaa869.jpg",
+      "description": "Khatu Shyam Ji idol, with a bearded face, blue jewelled turban and peacock feather, covered in tiered garlands of yellow marigold, white and maroon flowers against a painted wall.",
+      "hasText": false
     },
     {
-      "id": "gita:4",
+      "id": "gita:ec4a92de",
       "subject": "gita",
       "title": "Arjuna BattlesWith the Kauravas At Kuruksheta Bhagavad Gita.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Arjuna_BattlesWith_the_Kauravas_At_Kuruksheta_Bhagavad_Gita.jpg",
@@ -1105,10 +1261,12 @@
       "height": 2646,
       "query": "Krishna Arjuna Gita",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-ec4a92de29c3.jpg"
+      "file": "data/devotional/gita/gita-ec4a92de29c3.jpg",
+      "description": "Mughal-style painted miniature of the Kurukshetra battle: Arjuna with dark-skinned Krishna as charioteer on a chariot, archers and horsemen fighting below, while crowned gods, including four-faced Brahma, sit on lotus seats in clouds above.",
+      "hasText": false
     },
     {
-      "id": "gita:4",
+      "id": "gita:af728c2e",
       "subject": "gita",
       "title": "Krishna Arjuna Gita.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Krishna_Arjuna_Gita.jpg",
@@ -1119,10 +1277,12 @@
       "height": 4144,
       "query": "Krishna Arjuna Gita",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-af728c2e8919.jpg"
+      "file": "data/devotional/gita/gita-af728c2e8919.jpg",
+      "description": "Painted miniature of Krishna, blue-skinned, driving Arjuna's jewelled golden chariot with four white horses; green-skinned Arjuna sits inside with palms joined, and Hanuman appears on the red banner.",
+      "hasText": false
     },
     {
-      "id": "gita:5",
+      "id": "gita:0303e717",
       "subject": "gita",
       "title": "Vishvarupa.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Vishvarupa.JPG",
@@ -1133,10 +1293,12 @@
       "height": 4518,
       "query": "Vishvarupa",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-0303e71772bd.jpg"
+      "file": "data/devotional/gita/gita-0303e71772bd.jpg",
+      "description": "Traditional Indian miniature painting of Vishvarupa, Krishna's cosmic universal form: a dark-blue multi-headed, many-armed giant on green, with tiny scenes of Kurukshetra chariots, palaces and Vedas-personified figures within his body.",
+      "hasText": false
     },
     {
-      "id": "gita:7",
+      "id": "gita:bcc623d5",
       "subject": "gita",
       "title": "Vishnu Vishvarupa cropped.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Vishnu_Vishvarupa_cropped.jpg",
@@ -1147,10 +1309,12 @@
       "height": 4437,
       "query": "Vishnu Vishvarupa painting",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-bcc623d58a81.jpg"
+      "file": "data/devotional/gita/gita-bcc623d58a81.jpg",
+      "description": "Painted miniature of Vishnu's cosmic form (Vishvarupa), standing and blue-skinned, holding chakra, conch, mace and lotus. His body is covered with tiny deities, beings and worlds, against a dark background.",
+      "hasText": false
     },
     {
-      "id": "gita:4",
+      "id": "gita:2375612a",
       "subject": "gita",
       "title": "Bhaarata yuddhamlo visvarupam.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Bhaarata_yuddhamlo_visvarupam.jpg",
@@ -1161,10 +1325,12 @@
       "height": 1536,
       "query": "Vishvarupa",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-2375612ac1fc.jpg"
+      "file": "data/devotional/gita/gita-2375612ac1fc.jpg",
+      "description": "Painted scroll of Krishna revealing his multi-armed, multi-headed Vishvarupa to a kneeling, praying Arjuna beside his chariot, with Kurukshetra's armies, elephants and horses lined up in the background.",
+      "hasText": false
     },
     {
-      "id": "gita:4",
+      "id": "gita:bd054f04",
       "subject": "gita",
       "title": "Dialogue between Krishna and Arjuna on the battlefield of Kurukshetra (6124590103).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Dialogue_between_Krishna_and_Arjuna_on_the_battlefield_of_Kurukshetra_%286124590103%29.jpg",
@@ -1175,10 +1341,12 @@
       "height": 1084,
       "query": "Krishna Arjuna Gita",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-bd054f0477d8.jpg"
+      "file": "data/devotional/gita/gita-bd054f0477d8.jpg",
+      "description": "Painted miniature of blue-skinned Krishna in yellow robes and crown, seated on a white-horse chariot, gesturing toward Arjuna, a mustached warrior in armor with a bow, under a canopy, against a red ground.",
+      "hasText": false
     },
     {
-      "id": "gita:0",
+      "id": "gita:a5599adc",
       "subject": "gita",
       "title": "Arjuna and His Charioteer Krishna Confront Karna.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Arjuna_and_His_Charioteer_Krishna_Confront_Karna.jpg",
@@ -1189,10 +1357,12 @@
       "height": 773,
       "query": "Krishna Arjuna Kurukshetra",
       "artform": "painting",
-      "file": "data/devotional/gita/gita-a5599adcce0a.jpg"
+      "file": "data/devotional/gita/gita-a5599adcce0a.jpg",
+      "description": "Painted battlefield scene on a yellow ground: Arjuna and Krishna in a white-horsed chariot at left face Karna's chariot at right, with chaotic fighting and flames between and massed armies behind.",
+      "hasText": false
     },
     {
-      "id": "mahabharata:9",
+      "id": "mahabharata:0fa718b6",
       "subject": "mahabharata",
       "title": "'Asvatthama Fires the Narayana Weapon (Cosmic Fire) at the Pandavas', Folio from a Razmnama, ca. 1616-17, The Metropolitan Museum of Art 1.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/%27Asvatthama_Fires_the_Narayana_Weapon_%28Cosmic_Fire%29_at_the_Pandavas%27%2C_Folio_from_a_Razmnama%2C_ca._1616-17%2C_The_Metropolitan_Museum_of_Art_1.jpg",
@@ -1203,10 +1373,12 @@
       "height": 3884,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-0fa718b678b7.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-0fa718b678b7.jpg",
+      "description": "Mughal-style miniature of a vast stream of orange cosmic fire pouring down a purple hillside, as praying sages on the left watch Ashvatthama's Narayana weapon threaten mounted Pandava warriors and horses.",
+      "hasText": true
     },
     {
-      "id": "mahabharata:9",
+      "id": "mahabharata:a2adc3ed",
       "subject": "mahabharata",
       "title": "'Asvatthama Fires the Narayana Weapon (Cosmic Fire) at the Pandavas', Folio from a Razmnama, ca. 1616-17, The Metropolitan Museum of Art 2.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/%27Asvatthama_Fires_the_Narayana_Weapon_%28Cosmic_Fire%29_at_the_Pandavas%27%2C_Folio_from_a_Razmnama%2C_ca._1616-17%2C_The_Metropolitan_Museum_of_Art_2.jpg",
@@ -1217,10 +1389,12 @@
       "height": 4000,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-a2adc3edfcd7.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-a2adc3edfcd7.jpg",
+      "description": "A manuscript page of dense black Persian nasta'liq script in a gold-ruled frame, with only faint, ghosted pink-and-grey painting traces (rocks, small figures) showing at the margins.",
+      "hasText": true
     },
     {
-      "id": "mahabharata:10",
+      "id": "mahabharata:ec4a92de",
       "subject": "mahabharata",
       "title": "Arjuna BattlesWith the Kauravas At Kuruksheta Bhagavad Gita.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Arjuna_BattlesWith_the_Kauravas_At_Kuruksheta_Bhagavad_Gita.jpg",
@@ -1231,10 +1405,12 @@
       "height": 2646,
       "query": "Bhagavad Gita Krishna Arjuna painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-ec4a92de29c3.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-ec4a92de29c3.jpg",
+      "description": "Mughal-style Mahabharata battle painting: warriors in chariots and on horseback loose arrows at Kurukshetra, with dark-skinned Krishna beside an archer, while crowned gods, including four-faced Brahma, sit on lotuses in the sky above.",
+      "hasText": false
     },
     {
-      "id": "mahabharata:10",
+      "id": "mahabharata:af728c2e",
       "subject": "mahabharata",
       "title": "Krishna Arjuna Gita.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Krishna_Arjuna_Gita.jpg",
@@ -1245,10 +1421,12 @@
       "height": 4144,
       "query": "Bhagavad Gita Krishna Arjuna painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-af728c2e8919.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-af728c2e8919.jpg",
+      "description": "A gem-studded golden chariot carries green-skinned Arjuna seated with palms joined, while blue-skinned Krishna the charioteer holds the reins and gestures beside white horses, with a Hanuman banner flying above.",
+      "hasText": false
     },
     {
-      "id": "mahabharata:8",
+      "id": "mahabharata:f91a990c",
       "subject": "mahabharata",
       "title": "Bhima Kills Kichaka and his brothers, signed by Dhannu - Mughal Miniature Painting, circa 1598-99.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Bhima_Kills_Kichaka_and_his_brothers%2C_signed_by_Dhannu_-_Mughal_Miniature_Painting%2C_circa_1598-99.jpg",
@@ -1259,10 +1437,12 @@
       "height": 2000,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-f91a990c6db9.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-f91a990c6db9.jpg",
+      "description": "Mughal miniature of the Mahabharata episode where Bhima, with flowing hair and a yellow dhoti, kills Kichaka and his brothers; Draupadi, in orange, stands by a city gate and garden, with flames at the bottom.",
+      "hasText": true
     },
     {
-      "id": "mahabharata:7",
+      "id": "mahabharata:c611d13b",
       "subject": "mahabharata",
       "title": "Karna, one of the Kauravas, slays the Pandavas' nephew Ghatotkacha with a weapon given to him by Indra, the king of the gods, from a manuscript of the Razmnama.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Karna%2C_one_of_the_Kauravas%2C_slays_the_Pandavas%27_nephew_Ghatotkacha_with_a_weapon_given_to_him_by_Indra%2C_the_king_of_the_gods%2C_from_a_manuscript_of_the_Razmnama.jpg",
@@ -1273,10 +1453,12 @@
       "height": 1600,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-c611d13b9149.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-c611d13b9149.jpg",
+      "description": "Karna, standing on a chariot, faces Ghatotkacha, who is falling from a green-caparisoned elephant, while an archer shoots from the elephant. The scene is set in a hilly landscape with trees, and Persian text blocks sit above and below it.",
+      "hasText": true
     },
     {
-      "id": "mahabharata:9",
+      "id": "mahabharata:f812c2e0",
       "subject": "mahabharata",
       "title": "Bhagavata Gita Bishnupur Arnab Dutta 2011.JPG",
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bhagavata_Gita_Bishnupur_Arnab_Dutta_2011.JPG",
@@ -1287,10 +1469,12 @@
       "height": 1944,
       "query": "Bhagavad Gita Krishna Arjuna painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-f812c2e0ebf9.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-f812c2e0ebf9.jpg",
+      "description": "Painted relief of Krishna, blue-skinned and wearing a golden crown and flower garlands, as Arjuna's charioteer. He raises a finger to teach the folded-handed Arjuna on a silver chariot with white horses before a desert battlefield.",
+      "hasText": false
     },
     {
-      "id": "mahabharata:6",
+      "id": "mahabharata:764a08e1",
       "subject": "mahabharata",
       "title": "Subhadra, the half sister of Krishna, drives a chariot away from Dwarka with Arjuna and Krishna inside (cropped).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Subhadra%2C_the_half_sister_of_Krishna%2C_drives_a_chariot_away_from_Dwarka_with_Arjuna_and_Krishna_inside_%28cropped%29.jpg",
@@ -1301,10 +1485,12 @@
       "height": 1250,
       "query": "Krishna Arjuna chariot painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-764a08e174a3.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-764a08e174a3.jpg",
+      "description": "Subhadra, in a red sari and gold jewellery, drives a canopied chariot pulled by two galloping white horses along a wooded path, whip raised; Krishna and Arjuna are hidden behind her.",
+      "hasText": false
     },
     {
-      "id": "mahabharata:7",
+      "id": "mahabharata:513eecf1",
       "subject": "mahabharata",
       "title": "The Pandava brothers do battle with the King of Anga.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/The_Pandava_brothers_do_battle_with_the_King_of_Anga.jpg",
@@ -1315,10 +1501,12 @@
       "height": 1336,
       "query": "Pandava Mahabharata miniature painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-513eecf1d664.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-513eecf1d664.jpg",
+      "description": "Mughal-style miniature painting of a battle: warriors on elephants, white and dark horses, and chariots fight in a hilly landscape, with a fallen warrior in red at centre. No deity or named Pandava is identifiable.",
+      "hasText": true
     },
     {
-      "id": "mahabharata:5",
+      "id": "mahabharata:fe47eea9",
       "subject": "mahabharata",
       "title": "Subhadra, the half sister of Krishna, drives a chariot away from Dwarka with Arjuna and Krishna inside.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Subhadra%2C_the_half_sister_of_Krishna%2C_drives_a_chariot_away_from_Dwarka_with_Arjuna_and_Krishna_inside.jpg",
@@ -1329,10 +1517,12 @@
       "height": 1620,
       "query": "Krishna Arjuna chariot painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-fe47eea9d330.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-fe47eea9d330.jpg",
+      "description": "Arjuna, blue-skinned Krishna and Subhadra in a canopied chariot pulled by white horses, with Arjuna drawing a bow at turbaned archers and swordsmen pursuing them near a lakeside with bathing women.",
+      "hasText": false
     },
     {
-      "id": "mahabharata:2",
+      "id": "mahabharata:a5599adc",
       "subject": "mahabharata",
       "title": "Arjuna and His Charioteer Krishna Confront Karna.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Arjuna_and_His_Charioteer_Krishna_Confront_Karna.jpg",
@@ -1343,10 +1533,12 @@
       "height": 773,
       "query": "Kurukshetra battle painting",
       "artform": "painting",
-      "file": "data/devotional/mahabharata/mahabharata-a5599adcce0a.jpg"
+      "file": "data/devotional/mahabharata/mahabharata-a5599adcce0a.jpg",
+      "description": "Painted battlefield scene on yellow ground: Arjuna and blue-skinned Krishna, his charioteer, in a white-horsed chariot face Karna and his charioteer in another chariot, with armies and fiery chaos between them.",
+      "hasText": false
     },
     {
-      "id": "temple:0",
+      "id": "temple:a40e0393",
       "subject": "temple",
       "title": "Sri Mariamman Temple Singapore 3 amk.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Sri_Mariamman_Temple_Singapore_3_amk.jpg",
@@ -1357,10 +1549,12 @@
       "height": 3792,
       "query": "Hindu temple gopuram photograph",
       "artform": "photograph",
-      "file": "data/devotional/temple/temple-a40e0393e1e1.jpg"
+      "file": "data/devotional/temple/temple-a40e0393e1e1.jpg",
+      "description": "Close-up of a brightly painted gopuram tower tier crowded with sculpted Hindu figures, including a blue four-armed deity seated beside a consort, armed guardians, attendants, and leogryph motifs.",
+      "hasText": false
     },
     {
-      "id": "temple:8",
+      "id": "temple:523b9126",
       "subject": "temple",
       "title": "Gopuram monumental ornate tower at the entrance of Sri Mariamman Temple with sculptures of Hindu deities Chinatown Singapore.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Gopuram_monumental_ornate_tower_at_the_entrance_of_Sri_Mariamman_Temple_with_sculptures_of_Hindu_deities_Chinatown_Singapore.jpg",
@@ -1371,10 +1565,12 @@
       "height": 4779,
       "query": "Hindu temple gopuram photograph",
       "artform": "photograph",
-      "file": "data/devotional/temple/temple-523b91267e7a.jpg"
+      "file": "data/devotional/temple/temple-523b91267e7a.jpg",
+      "description": "Colorful tiered gopuram tower of Sri Mariamman Temple, Singapore, crowded with painted statues of Hindu deities, including pink Ganesha, blue Vishnu or Krishna figures, goddesses, guardians and Hanuman, topped by golden finials against blue",
+      "hasText": false
     },
     {
-      "id": "lamp:4",
+      "id": "lamp:631d1a09",
       "subject": "lamp",
       "title": "Lamps, Diyas for aarti, India.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Lamps%2C_Diyas_for_aarti%2C_India.jpg",
@@ -1385,10 +1581,12 @@
       "height": 2537,
       "query": "diya oil lamp India",
       "artform": "photograph",
-      "file": "data/devotional/lamp/lamp-631d1a09b1d6.jpg"
+      "file": "data/devotional/lamp/lamp-631d1a09b1d6.jpg",
+      "description": "A row of brass ladle-style aarti lamps with long handles stands along a stone ledge at night, burning with bright orange flames; the nearest lamp sits on a pedestal foot.",
+      "hasText": false
     },
     {
-      "id": "lamp:6",
+      "id": "lamp:775cd8eb",
       "subject": "lamp",
       "title": "A diya in Durga Puja (2011).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/A_diya_in_Durga_Puja_%282011%29.jpg",
@@ -1399,10 +1597,12 @@
       "height": 4000,
       "query": "diya oil lamp India",
       "artform": "photograph",
-      "file": "data/devotional/lamp/lamp-775cd8eb1d2d.jpg"
+      "file": "data/devotional/lamp/lamp-775cd8eb1d2d.jpg",
+      "description": "A lit brass oil lamp on a tall beaded stand, with a small copper pot holding leaves beside it, stands on a patterned floor against a green wall with an orange cloth. No figures are present.",
+      "hasText": false
     },
     {
-      "id": "landscape:0",
+      "id": "landscape:ac8bff4f",
       "subject": "landscape",
       "title": "Himalaya Sunrise (4204879305).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Himalaya_Sunrise_%284204879305%29.jpg",
@@ -1413,10 +1613,12 @@
       "height": 2748,
       "query": "Himalaya sunrise mountains",
       "artform": "photograph",
-      "file": "data/devotional/landscape/landscape-ac8bff4f587c.jpg"
+      "file": "data/devotional/landscape/landscape-ac8bff4f587c.jpg",
+      "description": "A distant Himalayan mountain range in silhouette at sunrise, with a few snow-touched peaks and thin clouds under a smooth sky that fades from blue to orange, with no people or figures.",
+      "hasText": false
     },
     {
-      "id": "landscape:1",
+      "id": "landscape:2dfa78e8",
       "subject": "landscape",
       "title": "The Sunrise of Kanchenhunga, Himalaya,Sikkim.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Sunrise_of_Kanchenhunga%2C_Himalaya%2CSikkim.jpg",
@@ -1427,7 +1629,9 @@
       "height": 1819,
       "query": "Himalaya sunrise mountains",
       "artform": "photograph",
-      "file": "data/devotional/landscape/landscape-2dfa78e894b2.jpg"
+      "file": "data/devotional/landscape/landscape-2dfa78e894b2.jpg",
+      "description": "Snow-capped Kanchenjunga peaks glowing gold in first sunrise light above hazy blue Himalayan ridges, with dark forested slopes and a bare tree silhouette in the foreground.",
+      "hasText": false
     }
   ]
 }

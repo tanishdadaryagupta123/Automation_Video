@@ -403,7 +403,7 @@ function renderRun() {
       <div class="fb">
         <div class="muted">Scene ${a.sceneIndex + 1}${sc ? ` · ${sc.start.toFixed(1)}–${sc.end.toFixed(1)} s` : ""}</div>
         <div class="said">${esc(said.slice(0, 160))}</div>
-        <div class="src">${sourceBadge(a.candidate)}<span class="pill">${esc(a.candidate.license)}</span></div>
+        <div class="src">${sourceBadge(a.candidate)}${a.candidate.pinned ? `<span class="pill pass">line written for it</span>` : ""}<span class="pill">${esc(a.candidate.license)}</span></div>
         ${verdict}
       </div>
     </div>`;

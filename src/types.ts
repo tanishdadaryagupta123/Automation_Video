@@ -99,6 +99,11 @@ export interface NarrationLine {
   onScreenText: string;
   /** Description of what the viewer should see; drives the media search. */
   visualBrief: string;
+  /**
+   * Library picture the script writer built this line around. When present
+   * the visuals stage shows exactly this picture rather than searching.
+   */
+  pictureId?: string;
   /** Ids of sources backing this line. Required when `factual` is true. */
   sourceIds: string[];
   /** True when the line asserts something checkable, as opposed to framing. */
@@ -232,6 +237,8 @@ export interface MediaCandidate {
    * uses it directly instead of asking the model to choose.
    */
   madeToOrder?: boolean;
+  /** Chosen by the script writer for this line; used without re-choosing. */
+  pinned?: boolean;
 }
 
 export interface SceneAsset {

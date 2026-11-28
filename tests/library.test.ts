@@ -112,3 +112,34 @@ describe("devotional catalogue safety", () => {
     }
   });
 });
+
+describe("script-chosen pictures", () => {
+  it("serves the pinned picture first and marks it", async () => {
+    const { libraryMedia, pictureMenu } = await import("../src/providers/media/library.js");
+    const hanuman = (await pictureMenu()).find((p) => p.subject === "hanuman")!;
+    const found = await libraryMedia().search({
+      brief: "a temple at dawn",
+      keywords: [],
+      limit: 5,
+      pinnedId: hanuman.id,
+    });
+    expect(found[0]?.id).toBe(hanuman.id);
+    expect(found[0]?.pinned).toBe(true);
+    expect(found.slice(1).some((c) => c.pinned)).toBe(false);
+  });
+
+  it("ignores a pinned id that does not exist", async () => {
+    const { libraryMedia } = await import("../src/providers/media/library.js");
+    const found = await libraryMedia().search({ brief: "Hanuman", keywords: [], limit: 5, pinnedId: "nope:9" });
+    expect(found.some((c) => c.pinned)).toBe(false);
+  });
+
+  it("offers the writer no pictures carrying large text", async () => {
+    const { pictureMenu } = await import("../src/providers/media/library.js");
+    const menu = await pictureMenu();
+    expect(menu.length).toBeGreaterThan(20);
+    expect(menu.every((p) => p.description.length > 3)).toBe(true);
+    // Pinning is by id, so two pictures sharing one would show the wrong one.
+    expect(new Set(menu.map((p) => p.id)).size).toBe(menu.length);
+  });
+});

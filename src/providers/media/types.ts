@@ -23,6 +23,8 @@ export interface MediaSearchRequest {
    * court portraits and erotic art, which must never land under a verse.
    */
   fallbackHint?: string;
+  /** Catalogue id the script writer chose for this line; served first. */
+  pinnedId?: string;
 }
 
 export interface MediaProvider {

@@ -52,7 +52,7 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
     file: "08-visuals.json",
     deps: ["scenes", "script"],
     configKeys: ["media", "imageStyle", "llm"],
-    version: 4,
+    version: 5,
 
     async run(ctx: StageContext, bag: Bag): Promise<VisualsResult> {
       const { scenes } = bag["scenes"] as SceneResult;
@@ -76,7 +76,14 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
       const shortlists: SceneCandidates[] = [];
 
       for (const scene of scenes) {
-        const candidates = await shortlistFor(providers, ctx, scene, script, fallbackHint);
+        // Only a line's first scene takes its chosen picture; a long line
+        // split across two scenes would otherwise show it twice in a row.
+        const line = lineById.get(scene.lineIds[0] ?? "");
+        const previous = scenes.find((s) => s.index === scene.index - 1);
+        const firstOfLine = previous?.lineIds[0] !== scene.lineIds[0];
+        const pinnedId = firstOfLine ? line?.pictureId : undefined;
+
+        const candidates = await shortlistFor(providers, ctx, scene, script, fallbackHint, pinnedId);
         shortlists.push({
           sceneIndex: scene.index,
           spoken: lineById.get(scene.lineIds[0] ?? "")?.text ?? script.title,
@@ -145,6 +152,7 @@ async function shortlistFor(
   scene: SceneResult["scenes"][number],
   script: ScriptResult,
   fallbackHint: string | undefined,
+  pinnedId?: string,
 ): Promise<MediaCandidate[]> {
   const queries = buildQueries(scene.visualBrief, script.title);
   const seen = new Map<string, MediaCandidate>();
@@ -157,6 +165,7 @@ async function shortlistFor(
         limit: SHORTLIST,
         variant: scene.index,
         fallbackHint,
+        pinnedId,
       })
       .catch((err: unknown) => {
         ctx.log.warn(`scene ${scene.index} search failed: ${describe(err)}`);
@@ -194,7 +203,8 @@ async function assignByMeaning(
   // construction; offering it to the model alongside archive art only invites
   // it to trade the specific moment for a generic portrait.
   for (const s of shortlists) {
-    if (s.candidates[0]?.madeToOrder) chosen.set(s.sceneIndex, s.candidates[0]);
+    const first = s.candidates[0];
+    if (first?.madeToOrder || first?.pinned) chosen.set(s.sceneIndex, first);
   }
 
   const decidable = shortlists.filter((s) => !chosen.has(s.sceneIndex) && s.candidates.length > 1);
@@ -245,7 +255,8 @@ Return JSON: {"assignments":[{"sceneIndex":0,"candidateId":"...","reason":"..."}
     });
 
     for (const a of [...payload.assignments].sort((x, y) => x.sceneIndex - y.sceneIndex)) {
-      if (chosen.get(a.sceneIndex)?.madeToOrder) continue;
+      const fixed = chosen.get(a.sceneIndex);
+      if (fixed?.madeToOrder || fixed?.pinned) continue;
       const candidate = byId.get(a.candidateId);
       const scene = shortlists.find((s) => s.sceneIndex === a.sceneIndex);
       // Only honour a pick that was actually offered for that scene.

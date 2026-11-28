@@ -420,7 +420,9 @@ async function searchSubject(subject) {
       if (!licenceOk(licence)) continue;
 
       found.set(url, {
-        id: `${subject.id}:${found.size}`,
+        // From the URL, so an id names one picture forever. A running counter
+        // was reused across queries and gave up to four paintings one id.
+        id: `${subject.id}:${createHash("sha1").update(url).digest("hex").slice(0, 8)}`,
         subject: subject.id,
         title,
         url,

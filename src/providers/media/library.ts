@@ -24,6 +24,10 @@ interface CatalogueEntry {
   artform?: ArtForm;
   /** Repo-relative path, present once the image has been downloaded. */
   file?: string;
+  /** What the image actually shows, written by scripts/describe-library.ts. */
+  description?: string;
+  /** Large readable writing in the picture; avoided where possible. */
+  hasText?: boolean;
 }
 
 interface Catalogue {
@@ -209,6 +213,14 @@ export function libraryMedia(opts: LibraryOptions = {}): MediaProvider {
       const picked = [...rotated, ...rest];
       if (!picked.length) picked.push(...available);
 
+      // The script writer's own choice goes first, ahead of anything matched.
+      const pinned = req.pinnedId ? available.find((e) => e.id === req.pinnedId) : undefined;
+      if (pinned) {
+        const at = picked.findIndex((e) => e.id === pinned.id);
+        if (at !== -1) picked.splice(at, 1);
+        picked.unshift(pinned);
+      }
+
       log.debug(
         `"${req.brief.slice(0, 40)}" -> ${usable.join("/")} ` +
           `(${primary.length} primary, ${rest.length} fallback)`,
@@ -229,7 +241,11 @@ export function libraryMedia(opts: LibraryOptions = {}): MediaProvider {
           height: entry.height,
         };
         // Curated, so relevance is a given; only picture quality separates them.
-        return { ...base, score: Math.max(0.6, scoreCandidate(base)) };
+        return {
+          ...base,
+          score: Math.max(0.6, scoreCandidate(base)),
+          ...(entry.id === pinned?.id ? { pinned: true } : {}),
+        };
       });
     },
 
@@ -241,6 +257,32 @@ export function libraryMedia(opts: LibraryOptions = {}): MediaProvider {
       await copyFile(candidate.url, dest);
     },
   };
+}
+
+export interface PictureChoice {
+  id: string;
+  subject: string;
+  form: ArtForm;
+  description: string;
+}
+
+/**
+ * Every usable library picture, described, for the script writer to build
+ * lines around. Pictures with large writing on them are left out: captions
+ * sit on top of the frame and two layers of text are unreadable.
+ */
+export async function pictureMenu(opts: LibraryOptions = {}): Promise<PictureChoice[]> {
+  const catalogue = await loadCatalogue().catch(() => null);
+  if (!catalogue) return [];
+  return catalogue.entries
+    .filter((e) => e.file && !e.hasText)
+    .filter((e) => !opts.preferArtForm || artFormOf(e) === opts.preferArtForm || e.subject === "khatushyam")
+    .map((e) => ({
+      id: e.id,
+      subject: e.subject,
+      form: artFormOf(e),
+      description: e.description ?? e.title.replace(/\.(jpe?g|png|webp|tiff?)$/i, ""),
+    }));
 }
 
 /** Subjects named in a brief, most specific first. */
