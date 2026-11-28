@@ -92,8 +92,10 @@ Options:
   --llm <name>          claude-cli | ollama | mock
   --tts <name>          kokoro | mock
   --align <name>        whisper | estimate
-  --media <name>        library (curated local art) | pd (open archives)
-                        | ai (generated) | mock
+  --media <name>        hybrid (deities from paintings, other scenes painted
+                        locally; default for devotional modes) | library
+                        (curated art only) | local (all painted locally)
+                        | pd (open archives) | ai (web generator) | mock
   --imageStyle <name>   cinematic | devotional. Default: cinematic.
 
   --run <id>            Resume an existing run directory.
@@ -133,12 +135,13 @@ async function commandMake(args: Args): Promise<void> {
   const overrides: Partial<ProviderConfig> = {};
   if (one(args, "providers") === "mock") Object.assign(overrides, allMock());
 
-  // Devotional modes default to the curated painted library. Those videos are
+  // Devotional modes default to painted art: curated paintings for deities,
+  // locally painted frames for everything else. Those videos are
   // always painted art, and requiring two extra flags every time invites one
   // of them to be forgotten and the whole video to come out photographic.
   const modeArg = one(args, "mode") ?? "explainer";
   if (modeArg !== "explainer" && one(args, "providers") !== "mock") {
-    if (!one(args, "media")) overrides.media = "library";
+    if (!one(args, "media")) overrides.media = "hybrid";
     if (!one(args, "imageStyle")) overrides.imageStyle = "devotional";
   }
 

@@ -7,6 +7,15 @@ import { approvalHistory, recordApproval, upsertRun } from "../db/index.js";
 import { writeJson } from "../util/fs.js";
 import { logger } from "../util/log.js";
 import type { AssembleResult, QcResult } from "../types.js";
+import {
+  activeJob,
+  getJob,
+  listJobs,
+  parseNewVideo,
+  startNewVideo,
+  startRerun,
+  systemStatus,
+} from "./jobs.js";
 
 const log = logger("review");
 const here = dirname(fileURLToPath(import.meta.url));
@@ -95,6 +104,52 @@ app.post("/api/runs/:id/approval", async (req, res) => {
   }
 });
 
+// --- dashboard: system, jobs ------------------------------------------
+
+app.get("/api/system", async (_req, res) => {
+  res.json({ checks: await systemStatus(), active: activeJob()?.id ?? null });
+});
+
+app.get("/api/jobs", (_req, res) => {
+  res.json(listJobs());
+});
+
+app.get("/api/jobs/:id", (req, res) => {
+  const job = getJob(req.params.id);
+  if (!job) {
+    res.status(404).json({ error: "job not found" });
+    return;
+  }
+  const since = Math.max(0, Number(req.query.since ?? 0) || 0);
+  const { log: lines, ...rest } = job;
+  res.json({ ...rest, total: lines.length, lines: lines.slice(since) });
+});
+
+app.post("/api/jobs", (req, res) => {
+  try {
+    const job = startNewVideo(parseNewVideo(req.body));
+    log.info(`started ${job.id}: ${job.label}`);
+    res.json({ id: job.id, runId: job.runId });
+  } catch (err) {
+    res.status(400).json({ error: describe(err) });
+  }
+});
+
+app.post("/api/runs/:id/rerun", async (req, res) => {
+  const id = req.params.id;
+  if (!RUN_ID.test(id)) {
+    res.status(400).json({ error: "invalid run id" });
+    return;
+  }
+  try {
+    const job = await startRerun(id, String((req.body as { from?: unknown }).from ?? ""));
+    log.info(`started ${job.id}: ${job.label}`);
+    res.json({ id: job.id, runId: job.runId });
+  } catch (err) {
+    res.status(400).json({ error: describe(err) });
+  }
+});
+
 /** Keep the SQLite index in step with whatever the manifest now says. */
 function syncIndex(manifest: Manifest, bag: Record<string, unknown>): void {
   const render = bag["render"] as AssembleResult | undefined;
@@ -116,6 +171,8 @@ function describe(err: unknown): string {
 }
 
 const port = Number(process.env.PORT ?? 4321);
-app.listen(port, () => {
-  log.info(`review page ready at http://localhost:${port}`);
+// Loopback only: the dashboard can start jobs, so it must not be reachable
+// from other machines on the network.
+app.listen(port, "127.0.0.1", () => {
+  log.info(`dashboard ready at http://localhost:${port}`);
 });

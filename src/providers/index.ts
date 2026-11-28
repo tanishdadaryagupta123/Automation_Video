@@ -17,6 +17,8 @@ import type { MediaProvider } from "./media/types.js";
 import { pdMedia } from "./media/pd.js";
 import { aiMedia } from "./media/ai.js";
 import { libraryMedia } from "./media/library.js";
+import { localGenMedia } from "./media/local.js";
+import { hybridMedia } from "./media/hybrid.js";
 import { mockMedia } from "./media/mock.js";
 
 import type { SearchProvider } from "./search/types.js";
@@ -97,6 +99,24 @@ function buildMedia(cfg: ProviderConfig): MediaProvider {
       return libraryMedia(
         cfg.imageStyle === "devotional" ? { preferArtForm: "painting" } : {},
       );
+    case "local":
+      return localGenMedia({ style: cfg.imageStyle });
+    case "hybrid":
+      // Deities from real paintings, every other moment painted locally from
+      // the script. See hybrid.ts for why the split is drawn there.
+      // The web generator (Flux) follows a scene description far better than
+      // the small model this laptop can run, so it is the default painter;
+      // GENERATOR=local keeps everything offline.
+      return process.env.GENERATOR === "local"
+        ? hybridMedia(
+            libraryMedia(cfg.imageStyle === "devotional" ? { preferArtForm: "painting" } : {}),
+            localGenMedia({ style: cfg.imageStyle }),
+            { needsLocalModel: true },
+          )
+        : hybridMedia(
+            libraryMedia(cfg.imageStyle === "devotional" ? { preferArtForm: "painting" } : {}),
+            aiMedia({ style: cfg.imageStyle }),
+          );
     case "mock":
       return mockMedia();
     default:

@@ -30,6 +30,11 @@ export interface MediaProvider {
   search(req: MediaSearchRequest): Promise<MediaCandidate[]>;
   /** Fetch the full-size file to `dest`. */
   download(candidate: MediaCandidate, dest: string): Promise<void>;
+  /**
+   * Called once with every chosen candidate before any download, so a provider
+   * that generates images can do them in one batch instead of one per scene.
+   */
+  prepare?(candidates: MediaCandidate[]): Promise<void>;
 }
 
 /**
@@ -37,7 +42,7 @@ export interface MediaProvider {
  * separator stripped, so "Public domain", "public-domain" and "PublicDomain"
  * are all the same string by the time they get here.
  */
-const OPEN_LICENSES = ["cc0", "pdm", "publicdomain", "by", "bysa", "usgov", "nasa"];
+const OPEN_LICENSES = ["cc0", "pdm", "publicdomain", "by", "bysa", "usgov", "nasa", "ownwork"];
 
 export function isOpenLicense(license: string): boolean {
   // Strip separators rather than normalising them: comparing a dash-normalised

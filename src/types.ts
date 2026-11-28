@@ -226,6 +226,12 @@ export interface MediaCandidate {
   width: number;
   height: number;
   score: number;
+  /**
+   * Generated from this scene's own brief rather than found by search. Such a
+   * candidate is the intended picture by construction, so the visuals stage
+   * uses it directly instead of asking the model to choose.
+   */
+  madeToOrder?: boolean;
 }
 
 export interface SceneAsset {

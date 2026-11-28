@@ -283,18 +283,18 @@ async function stepVenv({ verify, force }) {
 }
 
 async function stepPythonDeps({ verify, force }) {
-  step("python packages (kokoro-onnx, faster-whisper, soundfile)");
+  step("python packages (kokoro-onnx, faster-whisper, soundfile, openvino-genai)");
 
   if (!(await hasFile(P.venvPython))) {
     bad("no .venv - run the venv step first");
     return false;
   }
 
-  const importCheck = ["-c", "import kokoro_onnx, faster_whisper, soundfile; print('deps-ok')"];
+  const importCheck = ["-c", "import kokoro_onnx, faster_whisper, soundfile, openvino_genai, PIL, huggingface_hub; print('deps-ok')"];
 
   const probe = await sh(P.venvPython, importCheck, { quiet: true, allowFail: true });
   if (!force && probe.out.includes("deps-ok")) {
-    ok("kokoro-onnx, faster-whisper, soundfile importable");
+    ok("kokoro-onnx, faster-whisper, soundfile, openvino-genai importable");
     return true;
   }
   if (verify) {
@@ -311,6 +311,10 @@ async function stepPythonDeps({ verify, force }) {
     "soundfile",
     "faster-whisper",
     "numpy",
+    // Local scene painting (CPU). Apache-2.0.
+    "openvino-genai",
+    "pillow",
+    "huggingface_hub",
   ]);
 
   const after = await sh(P.venvPython, importCheck, { quiet: true, allowFail: true });
@@ -354,6 +358,23 @@ async function stepModels({ verify, force }) {
     const res = await sh(P.venvPython, ["-c", code], { quiet: true, allowFail: true });
     if (res.out.includes("whisper-ok")) ok("faster-whisper base.en cached");
     else warn("faster-whisper model not pre-cached; it downloads on first run");
+  }
+
+  // Local image model for painting scenes (~2.2 GB, MIT). Optional: without it
+  // the hybrid media provider uses the painting library for every scene.
+  const genDir = join(P.models, "lcm-dreamshaper-ov");
+  if (!force && (await hasFile(join(genDir, "model_index.json")))) {
+    ok("LCM Dreamshaper v7 (OpenVINO int8) present");
+  } else if (verify) {
+    warn("local image model missing - scenes will use the painting library only");
+  } else if (await hasFile(P.venvPython)) {
+    const code =
+      "import sys; from huggingface_hub import snapshot_download; " +
+      "snapshot_download('OpenVINO/LCM_Dreamshaper_v7-int8-ov', local_dir=sys.argv[1]); print('gen-ok')";
+    const res = await sh(P.venvPython, ["-c", code, genDir], { allowFail: true });
+    if (res.out?.includes("gen-ok") || (await hasFile(join(genDir, "model_index.json")))) {
+      ok("LCM Dreamshaper v7 downloaded");
+    } else warn("could not download the local image model; scenes will use the painting library");
   }
   return all;
 }

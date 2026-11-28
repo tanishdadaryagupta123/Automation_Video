@@ -3,333 +3,557 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fact-to-Video Review</title>
+<title>Video Studio</title>
 <style>
   :root {
-    --bg: #0e1116;
-    --panel: #161b22;
-    --panel-2: #1c2230;
-    --line: #2a313c;
-    --text: #e6edf3;
-    --muted: #8b97a6;
-    --accent: #58a6ff;
+    --bg: #0d1015;
+    --panel: #151a22;
+    --panel-2: #1b2230;
+    --line: #283040;
+    --text: #e8edf3;
+    --muted: #8d99a8;
+    --accent: #f0a23b;
+    --accent-ink: #1a1206;
     --pass: #3fb950;
-    --warn: #d29922;
+    --warn: #d6a01e;
     --fail: #f85149;
-    --radius: 10px;
+    --run: #58a6ff;
+    --radius: 12px;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Nirmala UI", sans-serif;
   }
-  header {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    position: sticky;
-    top: 0;
-    background: var(--bg);
-    z-index: 5;
-  }
-  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
-  header .sub { color: var(--muted); font-size: 12px; }
-  .layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px; align-items: start; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--run); }
 
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-  .card h2 {
-    font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
-    color: var(--muted); margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line);
+  header {
+    position: sticky; top: 0; z-index: 10; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
   }
+  header h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: .01em; }
+  header h1 span { color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
+    padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.ok { background: var(--pass); } .dot.bad { background: var(--fail); } .dot.opt { background: var(--warn); }
+  .dot.running { background: var(--run); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; padding: 16px 20px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .stat .n { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .stat .l { color: var(--muted); font-size: 12px; }
+
+  .layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; padding: 16px 20px 40px; align-items: start; }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+  .card > h2 {
+    margin: 0; padding: 11px 14px; border-bottom: 1px solid var(--line);
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card > h2 .right { margin-left: auto; text-transform: none; letter-spacing: 0; }
   .card .body { padding: 14px; }
+
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  label:first-child { margin-top: 0; }
+  input, select, textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .btn {
+    border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 7px 12px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; width: 100%; margin-top: 14px; padding: 10px; }
+  .btn.good { border-color: #1f6f32; color: var(--pass); }
+  .btn.bad { border-color: #8c2b26; color: var(--fail); }
+  .btn.small { padding: 3px 8px; font-size: 12px; }
+  .error { color: var(--fail); font-size: 12px; margin-top: 8px; }
 
   .run { padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
   .run:last-child { border-bottom: 0; }
   .run:hover { background: var(--panel-2); }
-  .run.active { background: var(--panel-2); border-left: 3px solid var(--accent); }
-  .run .topic { font-weight: 500; }
-  .run .meta { color: var(--muted); font-size: 12px; margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .run.active { background: var(--panel-2); box-shadow: inset 3px 0 var(--accent); }
+  .run .t { font-weight: 550; display: flex; gap: 8px; align-items: baseline; }
+  .run .t span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .run .m { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .bar { display: flex; gap: 2px; margin-top: 7px; }
+  .bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+  .bar i.done { background: var(--pass); } .bar i.failed { background: var(--fail); } .bar i.running { background: var(--run); animation: pulse 1.2s infinite; }
 
-  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); }
-  .pill.approved { color: var(--pass); border-color: #1f6f32; }
-  .pill.rejected { color: var(--fail); border-color: #8c2b26; }
-  .pill.pending  { color: var(--muted); }
-  .pill.READY_TO_PUBLISH { color: var(--pass); border-color: #1f6f32; }
-  .pill.NEEDS_REVISION { color: var(--fail); border-color: #8c2b26; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); white-space: nowrap; }
+  .pill.READY_TO_PUBLISH, .pill.approved, .pill.pass, .pill.done { color: var(--pass); border-color: #1f6f32; }
+  .pill.NEEDS_REVISION, .pill.warn, .pill.pending { color: var(--warn); border-color: #6e5310; }
+  .pill.rejected, .pill.fail, .pill.failed { color: var(--fail); border-color: #8c2b26; }
+  .pill.running { color: var(--run); border-color: #1f4f8c; }
 
-  .stage-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-  .stage { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #222a36; color: var(--muted); }
-  .stage.done { background: #14301d; color: var(--pass); }
-  .stage.failed { background: #3a1a1a; color: var(--fail); }
-
-  .split { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
-  @media (max-width: 1200px) { .split { grid-template-columns: 1fr; } }
-
-  video { width: 100%; border-radius: 8px; background: #000; display: block; }
-
-  table { width: 100%; border-collapse: collapse; }
-  td, th { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 500; font-size: 12px; }
-  tr:last-child td { border-bottom: 0; }
-
-  .check { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .check:last-child { border-bottom: 0; }
-  .check .dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; flex: none; }
-  .dot.pass { background: var(--pass); } .dot.warn { background: var(--warn); } .dot.fail { background: var(--fail); }
-  .check .label { font-weight: 500; }
-  .check .detail { color: var(--muted); font-size: 12px; }
-
-  .line { padding: 9px 0; border-bottom: 1px solid var(--line); }
-  .line:last-child { border-bottom: 0; }
-  .line .role { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
-  .line .text { margin: 2px 0; }
-  .line .brief { color: var(--muted); font-size: 12px; font-style: italic; }
-  .line .srcs { font-size: 11px; color: var(--muted); margin-top: 3px; }
-  /* Quoted scripture is copied through untouched; make that visible at a glance. */
-  .line.quoted { border-left: 3px solid var(--accent); padding-left: 10px; }
-  .line.quoted .text { font-size: 15px; }
-  .quotedtag { color: var(--accent); }
-  .verdict { font-size: 11px; padding: 0 6px; border-radius: 4px; }
-  .verdict.verified { color: var(--pass); } .verdict.uncertain { color: var(--warn); } .verdict.unsupported { color: var(--fail); }
-
-  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-  .scene img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 6px; display: block; background: #000; }
-  .scene .cap { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .scene .lic { font-size: 10px; color: #6c7684; overflow-wrap: anywhere; }
-  .scene.mismatch img { outline: 2px solid var(--warn); outline-offset: 1px; }
-  .scene .warnmsg { color: var(--warn); cursor: help; }
-
-  .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-  button {
-    font: inherit; padding: 7px 14px; border-radius: 7px; cursor: pointer;
-    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  .log {
+    background: #090b0f; border-top: 1px solid var(--line); margin: 0; padding: 10px 12px;
+    font: 11.5px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #b9c4d0;
+    max-height: 260px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    border-radius: 0 0 var(--radius) var(--radius);
   }
-  button:hover { border-color: var(--accent); }
-  button.primary { background: #1f6f32; border-color: #2ea043; }
-  button.danger { background: #7d2622; border-color: #b4322c; }
-  button:disabled { opacity: .5; cursor: default; }
+  .log .w { color: var(--warn); } .log .e { color: var(--fail); }
 
-  a { color: var(--accent); }
-  .empty { color: var(--muted); padding: 28px 14px; text-align: center; }
-  code { background: #11161d; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .title-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .title-row h2.big { margin: 0; font-size: 20px; font-weight: 650; flex: 1; min-width: 200px; }
+  .muted { color: var(--muted); }
+
+  /* pipeline flow */
+  .flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .node {
+    position: relative; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px 8px;
+  }
+  .node .k { font-size: 11px; color: var(--muted); }
+  .node .nm { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .node .sm { font-size: 12px; color: var(--muted); margin-top: 3px; min-height: 18px; }
+  .node .ft { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 11px; color: var(--muted); }
+  .node.done { border-color: #1f4a2b; } .node.failed { border-color: #8c2b26; } .node.running { border-color: var(--run); }
+  .node .redo { visibility: hidden; }
+  .node:hover .redo { visibility: visible; }
+
+  .media { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 16px; }
+  @media (max-width: 700px) { .media { grid-template-columns: 1fr; } }
+  video { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 9 / 16; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; align-content: start; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; }
+
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .frame { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .frame.mismatch { border-color: #6e5310; }
+  .frame img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #000; cursor: zoom-in; }
+  .frame .fb { padding: 8px 9px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 5px; }
+  .frame .said { color: var(--text); }
+  .frame .src { display: flex; flex-wrap: wrap; gap: 4px; }
+  .src-lib { color: #d7b56d; border-color: #5c4a20 !important; }
+  .src-web { color: #b392f0; border-color: #4a3a73 !important; }
+  .src-laptop { color: #7fd1c7; border-color: #245650 !important; }
+  .verdict { color: var(--muted); }
+  .verdict.no { color: var(--warn); }
+
+  .checks { display: flex; flex-direction: column; }
+  .check { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .check:last-child { border-bottom: 0; }
+  .check .d { color: var(--muted); font-size: 12px; }
+
+  .lines { display: flex; flex-direction: column; gap: 6px; }
+  .line { display: grid; grid-template-columns: 44px 1fr; gap: 10px; font-size: 14px; }
+  .line .id { color: var(--muted); font-size: 12px; padding-top: 2px; }
+  .line.quoted .tx { border-left: 2px solid var(--accent); padding-left: 8px; }
+
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
+  .lightbox img { max-height: 92vh; max-width: 92vw; border-radius: 8px; }
+  .lightbox.on { display: flex; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Fact-to-Video Review</h1>
-  <span class="sub" id="subtitle">loading…</span>
+  <h1>Video <span>Studio</span></h1>
+  <span class="muted" style="font-size:12px">Script → Voice → Pictures → Video → Quality check</span>
+  <div class="chips" id="system"></div>
 </header>
 
+<section class="stats" id="stats"></section>
+
 <div class="layout">
-  <div class="card">
-    <h2>Runs</h2>
-    <div id="runs"><div class="empty">loading…</div></div>
+  <div class="col">
+    <div class="card">
+      <h2>New video</h2>
+      <form class="body" id="newForm">
+        <label for="f-topic">Topic</label>
+        <input id="f-topic" name="topic" required maxlength="120" placeholder="e.g. Khatu Shyam Ji" />
+
+        <div class="row2">
+          <div>
+            <label for="f-mode">Type</label>
+            <select id="f-mode" name="mode">
+              <option value="story">Story</option>
+              <option value="explainer">Explainer</option>
+              <option value="recite">Recite verses</option>
+              <option value="recite-explain">Recite + meaning</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-lang">Language</label>
+            <select id="f-lang" name="language">
+              <option value="hi">Hindi</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="f-seconds">Length (seconds)</label>
+            <input id="f-seconds" name="seconds" type="number" min="15" max="75" value="45" />
+          </div>
+          <div>
+            <label for="f-media">Pictures</label>
+            <select id="f-media" name="media">
+              <option value="">Automatic</option>
+              <option value="hybrid">Paintings + AI scenes</option>
+              <option value="library">Paintings only</option>
+              <option value="local">Painted on laptop</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="f-facts">Facts (one per line)</label>
+        <textarea id="f-facts" name="facts" placeholder="Each line becomes a checked fact the script must stay within."></textarea>
+        <div class="hint">The script only says what these facts support.</div>
+
+        <button class="btn primary" type="submit" id="startBtn">Make video</button>
+        <div class="error" id="formError"></div>
+      </form>
+    </div>
+
+    <div class="card" id="jobCard" hidden>
+      <h2><span class="dot running"></span> Working now <span class="right muted" id="jobStage"></span></h2>
+      <div class="body" style="padding-bottom:10px">
+        <div id="jobLabel" style="font-weight:600"></div>
+        <div class="bar" id="jobBar"></div>
+      </div>
+      <pre class="log" id="jobLog"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Videos <span class="right muted" id="runCount"></span></h2>
+      <div id="runs"></div>
+    </div>
   </div>
-  <div id="detail"><div class="card"><div class="empty">Select a run.</div></div></div>
+
+  <div class="col" id="main">
+    <div class="card"><div class="empty">Pick a video on the left, or make a new one.</div></div>
+  </div>
 </div>
 
+<div class="lightbox" id="lightbox"><img alt="" /></div>
+
 <script>
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
-  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
-));
-const fmtTime = (s) => (s == null ? "—" : `${Number(s).toFixed(1)}s`);
+const STAGES = [
+  ["topic", "Topic"], ["research", "Facts"], ["script", "Script"], ["factcheck", "Fact check"],
+  ["voice", "Voice"], ["align", "Word timing"], ["scenes", "Scenes"], ["visuals", "Pictures"],
+  ["captions", "Captions"], ["clips", "Motion"], ["render", "Final video"], ["qc", "Quality check"],
+];
+const MODE_LABEL = { story: "Story", explainer: "Explainer", recite: "Recite", "recite-explain": "Recite + meaning" };
 
 let runs = [];
-let currentId = null;
+let selected = null;
+let selectedData = null;
+let job = null;          // { id, runId, label, ... }
+let jobSeen = 0;
 
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const secs = (ms) => ms == null ? "" : ms < 1000 ? `${ms} ms` : ms < 60000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s`;
+const when = (iso) => { try { return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return iso; } };
+const fileUrl = (runId, rel) => `/files/${encodeURIComponent(runId)}/${String(rel).split("/").map(encodeURIComponent).join("/")}`;
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+  return body;
+}
+
+// ---------------------------------------------------------------- system
+async function loadSystem() {
+  try {
+    const { checks, active } = await api("/api/system");
+    $("system").innerHTML = checks.map((c) =>
+      `<span class="chip" title="${esc(c.detail)}"><span class="dot ${c.ok ? "ok" : c.optional ? "opt" : "bad"}"></span>${esc(c.label)}</span>`
+    ).join("");
+    if (active && (!job || job.id !== active)) { job = { id: active }; jobSeen = 0; }
+  } catch { $("system").innerHTML = `<span class="chip"><span class="dot bad"></span>server unreachable</span>`; }
+}
+
+// ---------------------------------------------------------------- runs
 async function loadRuns() {
-  runs = await (await fetch("/api/runs")).json();
-  const el = document.getElementById("runs");
-  document.getElementById("subtitle").textContent =
-    `${runs.length} run${runs.length === 1 ? "" : "s"}`;
-
-  if (!runs.length) {
-    el.innerHTML = `<div class="empty">No runs yet.<br><code>npm run make -- --topic "..."</code></div>`;
-    return;
-  }
-
-  el.innerHTML = runs.map((r) => `
-    <div class="run${r.runId === currentId ? " active" : ""}" data-id="${esc(r.runId)}">
-      <div class="topic">${esc(r.topic)}</div>
-      <div class="meta">
-        <span class="pill ${esc(r.approval)}">${esc(r.approval)}</span>
-        <span>${esc(r.runId.slice(0, 15))}</span>
-      </div>
-      <div class="stage-row">
-        ${Object.entries(r.stages).map(([n, s]) => `<span class="stage ${esc(s)}">${esc(n)}</span>`).join("")}
-      </div>
-    </div>`).join("");
-
-  for (const node of el.querySelectorAll(".run")) {
-    node.addEventListener("click", () => selectRun(node.dataset.id));
-  }
+  runs = await api("/api/runs");
+  // QC status lives in each run's stage output; the list only has stage states,
+  // so fetch the cheap summary in the background for the stats row.
+  renderRuns();
+  renderStats();
 }
 
+function stageBar(stages, running) {
+  return STAGES.map(([k]) => {
+    const st = running && running === k ? "running" : stages?.[k] ?? "";
+    return `<i class="${st}" title="${k}"></i>`;
+  }).join("");
+}
+
+function renderRuns() {
+  $("runCount").textContent = runs.length ? `${runs.length}` : "";
+  if (!runs.length) { $("runs").innerHTML = `<div class="empty">No videos yet.</div>`; return; }
+  $("runs").innerHTML = runs.map((r) => {
+    const running = job && job.status !== "done" && job.status !== "failed" && job.runId === r.runId ? job.stage : null;
+    const status = running ? `<span class="pill running">working</span>`
+      : r.failed.length ? `<span class="pill failed">stopped</span>`
+      : `<span class="pill ${esc(r.approval)}">${esc(r.approval)}</span>`;
+    return `<div class="run ${r.runId === selected ? "active" : ""}" data-id="${esc(r.runId)}">
+      <div class="t"><span>${esc(r.topic)}</span>${status}</div>
+      <div class="m">${esc(when(r.createdAt))}</div>
+      <div class="bar">${stageBar(r.stages, running)}</div>
+    </div>`;
+  }).join("");
+  for (const el of $("runs").querySelectorAll(".run")) el.onclick = () => selectRun(el.dataset.id);
+}
+
+function renderStats() {
+  const done = runs.filter((r) => r.stages?.render === "done").length;
+  const approved = runs.filter((r) => r.approval === "approved").length;
+  const stopped = runs.filter((r) => r.failed.length).length;
+  const items = [
+    [runs.length, "videos started"], [done, "rendered"], [approved, "approved"], [stopped, "stopped with an error"],
+  ];
+  $("stats").innerHTML = items.map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+// ---------------------------------------------------------------- one run
 async function selectRun(id) {
-  currentId = id;
-  await loadRuns();
-  const res = await fetch(`/api/runs/${encodeURIComponent(id)}`);
-  if (!res.ok) {
-    document.getElementById("detail").innerHTML =
-      `<div class="card"><div class="empty">Could not load this run.</div></div>`;
-    return;
+  selected = id;
+  renderRuns();
+  try {
+    selectedData = await api(`/api/runs/${encodeURIComponent(id)}`);
+    renderRun();
+  } catch (err) {
+    $("main").innerHTML = `<div class="card"><div class="empty">Could not load: ${esc(err.message)}</div></div>`;
   }
-  render(await res.json());
 }
 
-function render(data) {
-  const { manifest, stages } = data;
-  const { render: rend, qc, script, factcheck, visuals, scenes, voice, research, captions } = stages;
-  const base = `/files/${encodeURIComponent(manifest.runId)}`;
+function summary(key, s) {
+  try {
+    switch (key) {
+      case "topic": return `${MODE_LABEL[s.mode] ?? s.mode ?? ""} · ${s.targetSeconds ?? "?"}s target`;
+      case "research": { const n = (s.sources ?? s.items ?? []).length; return n ? `${n} source(s)` : "facts given"; }
+      case "script": return `${s.lines.length} lines`;
+      case "factcheck": {
+        const v = s.verdicts ?? s.claims ?? [];
+        const ok = v.filter((x) => (x.verdict ?? x.status) === "verified").length;
+        return v.length ? `${ok}/${v.length} verified` : "";
+      }
+      case "voice": return `${Number(s.totalSeconds).toFixed(1)} s of speech`;
+      case "align": return `${(s.words ?? []).length || ""} words timed`;
+      case "scenes": return `${s.scenes.length} scenes`;
+      case "visuals": {
+        const g = s.assets.filter((a) => a.candidate.madeToOrder).length;
+        return `${s.assets.length} pictures${g ? ` · ${g} AI-made` : ""}`;
+      }
+      case "captions": return `${(s.chunks ?? []).length} caption chunks`;
+      case "clips": return `${(s.clips ?? s.files ?? []).length || ""} clips`;
+      case "render": return `${Number(s.durationSeconds).toFixed(1)} s · ${s.width}×${s.height}`;
+      case "qc": return s.status.replace(/_/g, " ").toLowerCase();
+    }
+  } catch { /* shape differs; leave blank */ }
+  return "";
+}
 
-  const verdictByLine = Object.fromEntries((factcheck?.verdicts ?? []).map((v) => [v.lineId, v]));
-  // Per-scene vision verdicts, so a mismatched shot is flagged on the thumbnail
-  // itself rather than only in the QC list.
-  const visualByScene = Object.fromEntries(
-    (qc?.checks ?? [])
-      .filter((c) => c.id.startsWith("visual.scene."))
-      .map((c) => [c.id.replace("visual.scene.", ""), c]),
-  );
-  const sourceById = Object.fromEntries((research?.sources ?? []).map((s) => [s.id, s]));
-  const assetByScene = Object.fromEntries((visuals?.assets ?? []).map((a) => [a.sceneIndex, a]));
+function sourceBadge(c) {
+  if (c.source?.startsWith("library")) return `<span class="pill src-lib">Painting · ${esc(c.source.split("/")[1] ?? "")}</span>`;
+  if (c.source === "pollinations") return `<span class="pill src-web">AI-made (web)</span>`;
+  if (c.source === "generated") return `<span class="pill src-laptop">AI-made (laptop)</span>`;
+  return `<span class="pill">${esc(c.source)}</span>`;
+}
 
-  const failedStages = Object.entries(manifest.stages).filter(([, r]) => r.status === "failed");
+function renderRun() {
+  const { manifest, stages, approvals } = selectedData;
+  const qc = stages.qc, render = stages.render, script = stages.script, scenes = stages.scenes?.scenes ?? [];
+  const visuals = stages.visuals, topic = stages.topic;
+  const running = job && job.runId === manifest.runId && job.status === "running" ? job.stage : null;
+  const busy = !!(job && job.status === "running");
 
-  document.getElementById("detail").innerHTML = `
-    ${failedStages.length ? `
-      <div class="card" style="margin-bottom:18px;border-color:#8c2b26">
-        <h2>Failed stages</h2>
-        <div class="body">${failedStages.map(([n, r]) =>
-          `<div><strong>${esc(n)}</strong><div class="detail" style="color:var(--muted)">${esc(r.error ?? "")}</div></div>`).join("")}</div>
-      </div>` : ""}
+  const flow = STAGES.map(([k, name], i) => {
+    const rec = manifest.stages[k];
+    const st = running === k ? "running" : rec?.status ?? "";
+    const icon = st === "done" ? "✓" : st === "failed" ? "✕" : st === "running" ? "…" : "·";
+    return `<div class="node ${st}">
+      <div class="k">${i + 1}</div>
+      <div class="nm"><span class="pill ${st || ""}" style="padding:0 6px">${icon}</span>${name}</div>
+      <div class="sm">${st === "failed" ? esc((rec.error ?? "").slice(0, 80)) : stages[k] ? esc(summary(k, stages[k])) : ""}</div>
+      <div class="ft"><span>${rec ? esc(secs(rec.ms)) : ""}</span>
+        <button class="btn small redo" data-from="${k}" ${busy ? "disabled" : ""} title="Redo this step and everything after it">Redo from here</button></div>
+    </div>`;
+  }).join("");
 
-    <div class="split">
-      <div>
-        <div class="card">
-          <h2>Video</h2>
-          <div class="body">
-            ${rend
-              ? `<video controls preload="metadata" poster="${base}/thumbnail.jpg" src="${base}/${esc(rend.file)}"></video>
-                 <table style="margin-top:10px">
-                   <tr><th>Duration</th><td>${fmtTime(rend.durationSeconds)}</td></tr>
-                   <tr><th>Format</th><td>${rend.width}×${rend.height} @ ${rend.fps}fps</td></tr>
-                   <tr><th>Voice</th><td>${esc(voice?.voice ?? "—")} (${esc(voice?.provider ?? "—")})</td></tr>
-                   <tr><th>Music</th><td>${esc(rend.musicTrack ?? "none")}</td></tr>
-                   <tr><th>Captions</th><td>${captions?.chunks?.length ?? 0} chunks</td></tr>
-                 </table>`
-              : `<div class="empty">Not rendered yet.</div>`}
+  const matchById = Object.fromEntries((qc?.checks ?? []).filter((c) => c.id.startsWith("visual.scene.")).map((c) => [Number(c.id.split(".").pop()), c]));
+  const lineById = Object.fromEntries((script?.lines ?? []).map((l) => [l.id, l]));
 
-            <div class="actions">
-              <button class="primary" id="approve" ${manifest.approval === "approved" ? "disabled" : ""}>Approve</button>
-              <button class="danger" id="reject" ${manifest.approval === "rejected" ? "disabled" : ""}>Reject</button>
-              <span class="pill ${esc(manifest.approval)}" style="align-self:center">${esc(manifest.approval)}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:18px">
-          <h2>Quality control ${qc ? `<span class="pill ${esc(qc.status)}">${esc(qc.status)}</span>` : ""}</h2>
-          <div class="body">
-            ${qc
-              ? qc.checks.map((c) => `
-                  <div class="check">
-                    <div class="dot ${esc(c.status)}"></div>
-                    <div><div class="label">${esc(c.label)}</div><div class="detail">${esc(c.detail)}</div></div>
-                  </div>`).join("")
-              : `<div class="empty">QC has not run.</div>`}
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h2>Script ${script ? `— ${esc(script.title)}` : ""}</h2>
-          <div class="body">
-            ${script
-              ? script.lines.map((l) => {
-                  const v = verdictByLine[l.id];
-                  return `
-                    <div class="line${l.quoted ? " quoted" : ""}">
-                      <div class="role">${esc(l.role)}${
-                        l.quoted ? ` · <span class="quotedtag">quoted verbatim</span>` : ""
-                      }${v ? ` · <span class="verdict ${esc(v.status)}">${esc(v.status)} ${v.confidence}%</span>` : ""}</div>
-                      <div class="text">${esc(l.text)}</div>
-                      <div class="brief">visual: ${esc(l.visualBrief)}</div>
-                      ${l.sourceIds?.length
-                        ? `<div class="srcs">${l.quoted ? "from" : "sources"}: ${l.sourceIds.map((id) => {
-                            const s = sourceById[id];
-                            return s?.url
-                              ? `<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(id)}</a>`
-                              : esc(id);
-                          }).join(", ")}</div>`
-                        : (l.factual ? `<div class="srcs" style="color:var(--fail)">no source cited</div>` : "")}
-                    </div>`;
-                }).join("")
-              : `<div class="empty">No script yet.</div>`}
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:18px">
-          <h2>Scenes &amp; image credits</h2>
-          <div class="body">
-            ${scenes?.scenes?.length
-              ? `<div class="scenes">${scenes.scenes.map((s) => {
-                  const a = assetByScene[s.index];
-                  const vis = visualByScene[String(s.index)];
-                  const mismatch = vis && vis.status !== "pass";
-                  return `
-                    <div class="scene${mismatch ? " mismatch" : ""}">
-                      ${a ? `<img loading="lazy" src="${base}/${esc(a.file)}" alt="scene ${s.index}">` : ""}
-                      <div class="cap">#${s.index} · ${fmtTime(s.duration)} · ${esc(s.camera)}</div>
-                      ${s.onScreenText ? `<div class="cap">“${esc(s.onScreenText)}”</div>` : ""}
-                      <div class="lic">${a ? `${esc(a.candidate.source)} · ${esc(a.candidate.license)}` : "no image"}</div>
-                      ${mismatch ? `<div class="lic warnmsg" title="${esc(vis.detail)}">⚠ may not match narration</div>` : ""}
-                      ${a?.candidate?.pageUrl ? `<div class="lic"><a href="${esc(a.candidate.pageUrl)}" target="_blank" rel="noreferrer">source</a></div>` : ""}
-                    </div>`;
-                }).join("")}</div>`
-              : `<div class="empty">No scenes yet.</div>`}
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:18px">
-          <h2>Sources</h2>
-          <div class="body">
-            ${research?.sources?.length
-              ? `<table><tr><th>Id</th><th>Tier</th><th>Source</th></tr>
-                 ${research.sources.map((s) => `
-                   <tr>
-                     <td>${esc(s.id)}</td>
-                     <td>${s.tier}</td>
-                     <td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)}</a>` : esc(s.title)}
-                       <div style="color:var(--muted);font-size:12px">${esc(s.excerpt.slice(0, 160))}…</div></td>
-                   </tr>`).join("")}
-                 </table>`
-              : `<div class="empty">No sources.</div>`}
-          </div>
-        </div>
+  const frames = (visuals?.assets ?? []).map((a) => {
+    const sc = scenes.find((s) => s.index === a.sceneIndex);
+    const said = sc ? (sc.lineIds.map((id) => lineById[id]?.text).filter(Boolean).join(" ")) : "";
+    const m = matchById[a.sceneIndex];
+    const verdict = m ? `<div class="verdict ${m.status === "pass" ? "" : "no"}">${m.status === "pass" ? "✓ fits the line" : "⚠ " + esc(m.detail.slice(0, 140))}</div>` : "";
+    return `<div class="frame ${m && m.status !== "pass" ? "mismatch" : ""}">
+      <img loading="lazy" src="${fileUrl(manifest.runId, a.file)}" alt="Scene ${a.sceneIndex}" />
+      <div class="fb">
+        <div class="muted">Scene ${a.sceneIndex + 1}${sc ? ` · ${sc.start.toFixed(1)}–${sc.end.toFixed(1)} s` : ""}</div>
+        <div class="said">${esc(said.slice(0, 160))}</div>
+        <div class="src">${sourceBadge(a.candidate)}<span class="pill">${esc(a.candidate.license)}</span></div>
+        ${verdict}
       </div>
     </div>`;
+  }).join("");
 
-  const decide = async (decision) => {
-    await fetch(`/api/runs/${encodeURIComponent(manifest.runId)}/approval`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ decision }),
-    });
-    selectRun(manifest.runId);
+  const checks = (qc?.checks ?? []).filter((c) => !c.id.startsWith("visual.scene."))
+    .sort((a, b) => ({ fail: 0, warn: 1, pass: 2 }[a.status] - { fail: 0, warn: 1, pass: 2 }[b.status]))
+    .map((c) => `<div class="check"><span><span class="pill ${c.status}">${c.status}</span></span>
+      <div><div>${esc(c.label)}</div><div class="d">${esc(c.detail)}</div></div></div>`).join("");
+
+  const lines = (script?.lines ?? []).map((l) =>
+    `<div class="line ${l.quoted ? "quoted" : ""}"><span class="id">${esc(l.id)}</span><span class="tx">${esc(l.text)}</span></div>`).join("");
+
+  const counts = { pass: 0, warn: 0, fail: 0 };
+  for (const c of qc?.checks ?? []) counts[c.status]++;
+
+  $("main").innerHTML = `
+    <div class="card"><div class="body">
+      <div class="title-row">
+        <h2 class="big">${esc(script?.title || manifest.topic)}</h2>
+        ${qc ? `<span class="pill ${esc(qc.status)}">${esc(qc.status.replace(/_/g, " "))}</span>` : ""}
+        <span class="pill ${esc(manifest.approval)}">${esc(manifest.approval)}</span>
+        <button class="btn good" data-approve="approved">Approve</button>
+        <button class="btn bad" data-approve="rejected">Reject</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:4px">${esc(manifest.runId)} · ${esc(MODE_LABEL[topic?.mode] ?? "")} · ${esc(manifest.providers.language)} · voice ${esc(manifest.providers.voice)} · pictures: ${esc(manifest.providers.media)}</div>
+    </div></div>
+
+    <div class="card">
+      <h2>Pipeline <span class="right muted">hover a step to redo it</span></h2>
+      <div class="body"><div class="flow">${flow}</div><div class="error" id="redoError"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Video</h2>
+      <div class="body media">
+        <div>${render ? `<video controls preload="metadata" poster="${fileUrl(manifest.runId, "thumbnail.jpg")}" src="${fileUrl(manifest.runId, render.file)}?v=${encodeURIComponent(manifest.updatedAt)}"></video>` : `<div class="empty">Not rendered yet.</div>`}</div>
+        <dl class="kv">
+          <dt>Length</dt><dd>${render ? `${render.durationSeconds.toFixed(1)} s` : "—"}</dd>
+          <dt>Size</dt><dd>${render ? `${render.width}×${render.height} @ ${render.fps} fps` : "—"}</dd>
+          <dt>Scenes</dt><dd>${scenes.length || "—"}</dd>
+          <dt>Music</dt><dd>${esc(render?.musicTrack ?? "—")}</dd>
+          <dt>Checks</dt><dd>${qc ? `<span class="pill pass">${counts.pass} pass</span> <span class="pill warn">${counts.warn} warn</span> <span class="pill fail">${counts.fail} fail</span>` : "—"}</dd>
+          <dt>Caption</dt><dd style="white-space:pre-wrap">${esc(script?.caption ?? "")}</dd>
+          <dt>Hashtags</dt><dd>${esc((script?.hashtags ?? []).join(" "))}</dd>
+          <dt>History</dt><dd>${(approvals ?? []).slice(0, 4).map((a) => `${esc(a.decision)} · ${esc(when(a.decided_at ?? ""))}`).join("<br>") || "—"}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Frames <span class="right muted">${(visuals?.assets ?? []).length} pictures · click to enlarge</span></h2>
+      <div class="body">${frames ? `<div class="frames">${frames}</div>` : `<div class="empty">No pictures yet.</div>`}</div>
+    </div>
+
+    <div class="card"><h2>Quality check</h2><div class="body"><div class="checks">${checks || `<div class="muted">Not checked yet.</div>`}</div></div></div>
+
+    <div class="card"><h2>Script <span class="right muted">gold bar = quoted verbatim</span></h2><div class="body"><div class="lines">${lines || `<div class="muted">No script yet.</div>`}</div></div></div>
+  `;
+
+  for (const b of $("main").querySelectorAll("[data-from]")) b.onclick = () => redo(b.dataset.from);
+  for (const b of $("main").querySelectorAll("[data-approve]")) b.onclick = () => approve(b.dataset.approve);
+  for (const img of $("main").querySelectorAll(".frame img")) img.onclick = () => {
+    $("lightbox").querySelector("img").src = img.src; $("lightbox").classList.add("on");
   };
-  document.getElementById("approve")?.addEventListener("click", () => decide("approved"));
-  document.getElementById("reject")?.addEventListener("click", () => decide("rejected"));
 }
 
-loadRuns().then(() => {
-  if (runs.length) selectRun(runs[0].runId);
-});
+async function approve(decision) {
+  await api(`/api/runs/${encodeURIComponent(selected)}/approval`, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ decision }),
+  });
+  await Promise.all([loadRuns(), selectRun(selected)]);
+}
+
+async function redo(from) {
+  const name = STAGES.find(([k]) => k === from)?.[1] ?? from;
+  try {
+    const started = await api(`/api/runs/${encodeURIComponent(selected)}/rerun`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ from }),
+    });
+    job = { id: started.id, runId: started.runId, status: "running", label: `Redo from ${name}` };
+    jobSeen = 0; $("jobLog").textContent = "";
+    pollJob();
+  } catch (err) { $("redoError").textContent = err.message; }
+}
+
+// ---------------------------------------------------------------- jobs
+$("newForm").onsubmit = async (e) => {
+  e.preventDefault();
+  $("formError").textContent = "";
+  const f = new FormData(e.target);
+  const body = Object.fromEntries(f.entries());
+  try {
+    const started = await api("/api/jobs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    job = { id: started.id, runId: started.runId, status: "running", label: `New video: ${body.topic}` };
+    jobSeen = 0; $("jobLog").textContent = "";
+    selected = started.runId;
+    pollJob();
+  } catch (err) { $("formError").textContent = err.message; }
+};
+
+async function pollJob() {
+  if (!job) { $("jobCard").hidden = true; return; }
+  try {
+    const j = await api(`/api/jobs/${encodeURIComponent(job.id)}?since=${jobSeen}`);
+    const wasRunning = job.status === "running";
+    job = { ...job, ...j };
+    jobSeen = j.total;
+    const log = $("jobLog");
+    const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+    for (const line of j.lines) {
+      const span = document.createElement("span");
+      if (/^\s*(warn|WARN)/.test(line) || /\bwarn\b/.test(line.slice(0, 6))) span.className = "w";
+      if (/^\s*(error|FAIL)/.test(line) || /\berror\b/.test(line.slice(0, 7))) span.className = "e";
+      span.textContent = line + "\n";
+      log.appendChild(span);
+    }
+    if (atBottom) log.scrollTop = log.scrollHeight;
+
+    $("jobCard").hidden = false;
+    $("jobLabel").textContent = j.label;
+    const idx = STAGES.findIndex(([k]) => k === j.stage);
+    $("jobStage").textContent = j.status === "running" ? (idx >= 0 ? `step ${idx + 1}/12 · ${STAGES[idx][1]}` : "starting…") : j.status === "done" ? "finished" : "stopped with an error";
+    $("jobBar").innerHTML = STAGES.map(([k], i) => `<i class="${j.status !== "running" ? (j.status === "done" ? "done" : i <= idx ? "failed" : "") : i < idx ? "done" : i === idx ? "running" : ""}"></i>`).join("");
+    $("startBtn").disabled = j.status === "running";
+
+    if (wasRunning && j.status !== "running") {
+      await loadRuns();
+      if (selected) await selectRun(selected);
+    } else if (j.status === "running") {
+      // Keep the list and the open run in step as stages finish.
+      const before = runs.find((r) => r.runId === j.runId)?.stages ?? {};
+      await loadRuns();
+      const after = runs.find((r) => r.runId === j.runId)?.stages ?? {};
+      if (selected === j.runId && JSON.stringify(before) !== JSON.stringify(after)) await selectRun(selected);
+      else renderRuns();
+    }
+  } catch { /* server restarting; try again next tick */ }
+}
+
+$("lightbox").onclick = () => $("lightbox").classList.remove("on");
+
+(async () => {
+  await loadSystem();
+  await loadRuns();
+  if (job) pollJob();
+  if (runs[0]) selectRun(runs[0].runId);
+  setInterval(() => { if (job && job.status === "running") pollJob(); }, 2500);
+  setInterval(loadSystem, 15000);
+})();
 </script>
 </body>
 </html>

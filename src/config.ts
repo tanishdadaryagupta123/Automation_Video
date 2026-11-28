@@ -215,7 +215,7 @@ export function imageStyle(name: string): ImageStyle {
 export type LlmProviderName = "claude-cli" | "ollama" | "mock";
 export type TtsProviderName = "kokoro" | "edge" | "piper" | "mock";
 export type AlignProviderName = "whisper" | "estimate";
-export type MediaProviderName = "pd" | "ai" | "library" | "mock";
+export type MediaProviderName = "pd" | "ai" | "library" | "local" | "hybrid" | "mock";
 
 export interface ProviderConfig {
   llm: LlmProviderName;

@@ -52,7 +52,7 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
     file: "08-visuals.json",
     deps: ["scenes", "script"],
     configKeys: ["media", "imageStyle", "llm"],
-    version: 3,
+    version: 4,
 
     async run(ctx: StageContext, bag: Bag): Promise<VisualsResult> {
       const { scenes } = bag["scenes"] as SceneResult;
@@ -88,6 +88,15 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
       // --- phase 2: assign ---------------------------------------------
       const chosen = await assignByMeaning(providers, ctx, shortlists);
 
+      // Generate every chosen made-to-order frame in one batch before any
+      // download. A failure here is not fatal: download() retries per scene
+      // and falls back to the next candidate.
+      if (providers.media.prepare) {
+        await providers.media.prepare([...chosen.values()]).catch((err: unknown) => {
+          ctx.log.warn(`batch generation failed, falling back per scene: ${describe(err)}`);
+        });
+      }
+
       // --- phase 3: fetch ----------------------------------------------
       const assets: SceneAsset[] = [];
       const rejected: Record<number, MediaCandidate[]> = {};
@@ -106,7 +115,9 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
           );
         }
 
-        const asset = await fetchFirstUsable(providers, ctx, entry.sceneIndex, assetsDir, ordered);
+        const asset = await fetchFirstUsable(
+          providers, ctx, entry.sceneIndex, assetsDir, ordered, entry.brief,
+        );
         rejected[entry.sceneIndex] = entry.candidates
           .filter((c) => c.id !== asset.candidate.id)
           .slice(0, 6);
@@ -179,10 +190,19 @@ async function assignByMeaning(
   const chosen = new Map<number, MediaCandidate>();
   const byId = new Map(shortlists.flatMap((s) => s.candidates.map((c) => [c.id, c] as const)));
 
-  const decidable = shortlists.filter((s) => s.candidates.length > 1);
+  // A frame painted from the scene's own brief is the intended picture by
+  // construction; offering it to the model alongside archive art only invites
+  // it to trade the specific moment for a generic portrait.
+  for (const s of shortlists) {
+    if (s.candidates[0]?.madeToOrder) chosen.set(s.sceneIndex, s.candidates[0]);
+  }
+
+  const decidable = shortlists.filter((s) => !chosen.has(s.sceneIndex) && s.candidates.length > 1);
 
   if (!decidable.length) {
-    for (const s of shortlists) if (s.candidates[0]) chosen.set(s.sceneIndex, s.candidates[0]);
+    for (const s of shortlists) {
+      if (!chosen.has(s.sceneIndex) && s.candidates[0]) chosen.set(s.sceneIndex, s.candidates[0]);
+    }
     return chosen;
   }
 
@@ -225,6 +245,7 @@ Return JSON: {"assignments":[{"sceneIndex":0,"candidateId":"...","reason":"..."}
     });
 
     for (const a of [...payload.assignments].sort((x, y) => x.sceneIndex - y.sceneIndex)) {
+      if (chosen.get(a.sceneIndex)?.madeToOrder) continue;
       const candidate = byId.get(a.candidateId);
       const scene = shortlists.find((s) => s.sceneIndex === a.sceneIndex);
       // Only honour a pick that was actually offered for that scene.
@@ -273,6 +294,7 @@ async function fetchFirstUsable(
   sceneIndex: number,
   assetsDir: string,
   ordered: MediaCandidate[],
+  brief: string,
 ): Promise<SceneAsset> {
   const failures: string[] = [];
 
@@ -283,6 +305,17 @@ async function fetchFirstUsable(
     try {
       if (!(await exists(cached))) {
         await providers.media.download(candidate, cached);
+      }
+
+      // A generated frame was never seen by a human. Check it before it can
+      // reach a devotional video: the small local model once painted a nude
+      // figure for "a palm-leaf manuscript of the Gita".
+      if (candidate.madeToOrder) {
+        const verdict = await screenGenerated(providers, cached, brief);
+        if (!verdict.ok) {
+          await rm(cached, { force: true });
+          throw new Error(`generated frame rejected: ${verdict.reason}`);
+        }
       }
       // Copy into the run so a run directory is self-contained and the review
       // page can serve it without reaching outside.
@@ -310,6 +343,42 @@ async function fetchFirstUsable(
   throw new Error(
     `scene ${sceneIndex}: every candidate failed to download\n  ${failures.join("\n  ")}`,
   );
+}
+
+/**
+ * Accept a generated frame only if it is decent and shows the asked-for
+ * subject. Without a vision-capable model nothing can be checked, so generated
+ * frames are refused outright rather than trusted.
+ */
+export async function screenGenerated(
+  providers: Providers,
+  file: string,
+  brief: string,
+): Promise<{ ok: boolean; reason: string }> {
+  const vision = providers.llm.vision?.bind(providers.llm);
+  if (!vision) return { ok: false, reason: "no vision model to check generated images" };
+
+  const answer = await vision({
+    imagePath: file,
+    label: "generated-screen",
+    prompt: [
+      "This AI-generated image is for a Hindu devotional video. It was asked to show:",
+      `"${brief}"`,
+      "",
+      "Answer REJECT if ANY of these is true:",
+      "- any nudity, exposed breasts, sexualised or suggestive depiction",
+      "- gore or anything disrespectful",
+      "- visible letters, writing, signatures or watermarks",
+      "- the main subject is not what was asked (e.g. a woman instead of a warrior, a person instead of an object)",
+      "- distorted faces or bodies",
+      "Otherwise answer ACCEPT.",
+      "",
+      "First line: ACCEPT or REJECT. Then one short reason.",
+    ].join("\n"),
+  }).catch((err: unknown) => `REJECT check failed: ${describe(err)}`);
+
+  const ok = /^\s*accept/i.test(answer.trim());
+  return { ok, reason: answer.trim().replace(/\s+/g, " ").slice(0, 160) };
 }
 
 /**

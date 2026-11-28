@@ -102,6 +102,7 @@ export function aiMedia(opts: AiMediaOptions = {}): MediaProvider {
           height: REQUEST_HEIGHT - WATERMARK_STRIP_PX,
           // Generated to order, so it matches the brief by construction.
           score: 0.95,
+          madeToOrder: true,
         },
       ];
     },
