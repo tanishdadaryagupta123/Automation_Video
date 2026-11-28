@@ -379,6 +379,47 @@ async function stepModels({ verify, force }) {
   return all;
 }
 
+/**
+ * AI animation needs an NVIDIA GPU. Only on such a machine are CUDA torch and
+ * diffusers installed (~3 GB); the video models themselves (~20 GB) download
+ * from Hugging Face on the first animated run.
+ */
+async function stepAnimation({ verify, force }) {
+  step("AI scene animation (NVIDIA GPU only)");
+
+  const smi = await sh("nvidia-smi", ["--query-gpu=name,memory.total", "--format=csv,noheader"], {
+    quiet: true,
+    allowFail: true,
+  }).catch(() => ({ out: "" }));
+  const gpu = (smi.out ?? "").trim().split("\n")[0];
+  if (!gpu || /not found|not recognized|failed/i.test(gpu)) {
+    ok("no NVIDIA GPU - scenes use camera moves (this is fine)");
+    return true;
+  }
+  ok(`GPU: ${gpu}`);
+
+  const check = ["-c", "import torch, diffusers; assert torch.cuda.is_available(); print('anim-ok')"];
+  const probe = await sh(P.venvPython, check, { quiet: true, allowFail: true });
+  if (!force && probe.out?.includes("anim-ok")) {
+    ok("torch (CUDA) and diffusers ready");
+    return true;
+  }
+  if (verify) {
+    warn("GPU present but animation packages missing - run `npm run setup`");
+    return true;
+  }
+
+  await sh("uv", ["pip", "install", "--python", P.venvPython, "torch", "torchvision",
+    "--index-url", "https://download.pytorch.org/whl/cu124"]);
+  await sh("uv", ["pip", "install", "--python", P.venvPython,
+    "diffusers>=0.35", "transformers", "accelerate", "sentencepiece", "ftfy", "imageio", "imageio-ffmpeg"]);
+
+  const after = await sh(P.venvPython, check, { quiet: true, allowFail: true });
+  if (after.out?.includes("anim-ok")) ok("installed; models download on the first animated run (~20 GB)");
+  else warn("animation packages installed but CUDA check failed; scenes will use camera moves");
+  return true;
+}
+
 async function stepMusic({ verify }) {
   step("music bed (optional)");
 
@@ -438,6 +479,7 @@ const STEPS = {
   venv: stepVenv,
   deps: stepPythonDeps,
   models: stepModels,
+  animation: stepAnimation,
   music: stepMusic,
   db: stepDb,
 };

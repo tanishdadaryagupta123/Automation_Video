@@ -5,6 +5,7 @@ import { CONTENT_MODES, paths } from "../config.js";
 import { makeRunId } from "../pipeline/runner.js";
 import { STAGE_NAMES } from "../pipeline/stages/index.js";
 import { exists } from "../util/fs.js";
+import { gpuStatus } from "../video/animate.js";
 
 /**
  * Pipeline jobs started from the dashboard.
@@ -213,6 +214,16 @@ export async function systemStatus(): Promise<SystemCheck[]> {
     { id: "voice", label: "Voice (Kokoro)", ok: kokoro, detail: kokoro ? "Hindi + English voices" : "missing" },
     { id: "library", label: "Painting library", ok: libraryCount > 0, detail: `${libraryCount} images (Wikimedia Commons)` },
     { id: "music", label: "Background music", ok: music > 0, detail: `${music} track(s)` },
+    await (async (): Promise<SystemCheck> => {
+      const gpu = await gpuStatus();
+      return {
+        id: "gpu",
+        label: "AI animation (GPU)",
+        ok: gpu.cuda,
+        optional: true,
+        detail: gpu.cuda ? `${gpu.gpu}, ${gpu.vramGb} GB - every scene is animated` : "no NVIDIA GPU - scenes use camera moves",
+      };
+    })(),
     {
       id: "painter",
       label: "Laptop painter",

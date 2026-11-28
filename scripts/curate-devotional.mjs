@@ -14,7 +14,7 @@
  * Nothing here is automatic-by-keyword: the SUBJECTS table below is the
  * curation, and it is meant to be edited by a human who knows the material.
  */
-import { mkdir, writeFile, stat } from "node:fs/promises";
+import { mkdir, readFile, writeFile, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { Readable } from "node:stream";
@@ -541,6 +541,15 @@ async function main() {
     }
 
     catalogue.push(...candidates);
+  }
+
+  // Keep descriptions written by describe-library.ts for pictures that are
+  // still in the catalogue; re-describing 100 images takes a long time.
+  const previous = JSON.parse(await readFile(CATALOGUE, "utf8").catch(() => '{"entries":[]}'));
+  const known = new Map(previous.entries.map((e) => [e.id, e]));
+  for (const c of catalogue) {
+    const old = known.get(c.id);
+    if (old?.description) Object.assign(c, { description: old.description, hasText: old.hasText });
   }
 
   await writeFile(CATALOGUE, JSON.stringify({ generatedAt: new Date().toISOString(), entries: catalogue }, null, 2) + "\n", "utf8");

@@ -8,6 +8,7 @@ data/music/*
 !data/music/.gitkeep
 !data/music/CREDITS.md
 !data/music/README.md
+!data/music/indian-flute-antti-luode.mp3
 .env
 *.log
 .venv/
