@@ -246,6 +246,11 @@ export interface SceneAsset {
   /** Path relative to the run directory. */
   file: string;
   candidate: MediaCandidate;
+  /**
+   * The description the picture was painted from, when it was made to order
+   * for this chunk. The animation step reuses it, so the motion matches.
+   */
+  brief?: string;
 }
 
 export interface VisualsResult {

@@ -18,6 +18,7 @@ import { pdMedia } from "./media/pd.js";
 import { aiMedia } from "./media/ai.js";
 import { libraryMedia } from "./media/library.js";
 import { localGenMedia } from "./media/local.js";
+import { gpuGenMedia } from "./media/gpu.js";
 import { hybridMedia } from "./media/hybrid.js";
 import { mockMedia } from "./media/mock.js";
 
@@ -52,7 +53,7 @@ function buildLlm(cfg: ProviderConfig): LlmProvider {
     case "claude-cli":
       return claudeCliLlm();
     case "ollama":
-      return ollamaLlm({ host: cfg.ollamaHost, model: cfg.ollamaModel });
+      return ollamaLlm({ host: cfg.ollamaHost, model: cfg.ollamaModel, visionModel: cfg.ollamaVisionModel });
     case "mock":
       return mockLlm();
     default:
@@ -99,6 +100,9 @@ function buildMedia(cfg: ProviderConfig): MediaProvider {
       return libraryMedia(
         cfg.imageStyle === "devotional" ? { preferArtForm: "painting" } : {},
       );
+    case "gpu":
+      // Every script chunk painted to order on the NVIDIA GPU (FLUX.1-schnell).
+      return gpuGenMedia({ style: cfg.imageStyle });
     case "local":
       return localGenMedia({ style: cfg.imageStyle });
     case "hybrid":

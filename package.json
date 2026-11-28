@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Fact-to-video engine: verified facts -> short vertical video. Free/open-source stack, CPU-only.",
-  "engines": { "node": ">=22.5.0" },
+  "description": "Fact-to-video engine: verified facts -> short vertical video. Free and open source; open models on your own machine.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "setup:verify": "node scripts/setup.mjs --verify",
@@ -25,5 +27,6 @@
     "tsx": "^4.20.3",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
-  }
+  },
+  "license": "MIT"
 }

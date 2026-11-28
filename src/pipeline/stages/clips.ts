@@ -79,7 +79,7 @@ export function clipsStage(): StageDef<ClipsResult> {
             .map((s) => ({
               sceneIndex: s.index,
               imageFile: join(ctx.runDir, assetBySceneIndex.get(s.index)!.file),
-              brief: s.visualBrief,
+              brief: assetBySceneIndex.get(s.index)!.brief ?? s.visualBrief,
               seconds: plan.clipDurations[s.index]!,
             }));
           try {

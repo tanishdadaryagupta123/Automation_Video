@@ -8,6 +8,7 @@ import {
   type ProviderConfig,
 } from "./config.js";
 import { buildProviders } from "./providers/index.js";
+import { claudeCliAvailable } from "./providers/llm/claude-cli.js";
 import { buildStages, STAGE_NAMES } from "./pipeline/stages/index.js";
 import { listRuns, runPipeline } from "./pipeline/runner.js";
 import { resolveFfmpeg } from "./video/ffmpeg.js";
@@ -89,12 +90,14 @@ Options:
                         Defaults to the language's own voice.
 
   --providers mock      Run entirely offline and free with stub providers.
-  --llm <name>          claude-cli | ollama | mock
+  --llm <name>          claude-cli | ollama | mock. Default: claude-cli when
+                        installed, otherwise ollama (free, local).
   --tts <name>          kokoro | mock
   --align <name>        whisper | estimate
   --media <name>        library (curated paintings, script written around
                         them; default for devotional modes) | hybrid (also
                         tries AI-made scenes) | local (all painted locally)
+                        | gpu (every chunk painted to order on an NVIDIA GPU)
                         | pd (open archives) | ai (web generator) | mock
   --imageStyle <name>   cinematic | devotional. Default: cinematic.
 
@@ -149,6 +152,12 @@ async function commandMake(args: Args): Promise<void> {
   for (const key of ["llm", "tts", "align", "media", "voice", "language", "imageStyle"] as const) {
     const value = one(args, key);
     if (value) (overrides as Record<string, string>)[key] = value;
+  }
+
+  // Free by default: the Claude CLI is used when it is installed (it needs a
+  // Claude plan), and the open models in Ollama otherwise.
+  if (!overrides.llm && !process.env.LLM_PROVIDER) {
+    overrides.llm = (await claudeCliAvailable()) ? "claude-cli" : "ollama";
   }
 
   const providers = providerConfig(overrides);

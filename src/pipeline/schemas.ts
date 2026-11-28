@@ -114,6 +114,22 @@ export const visualAssignmentSchema = z.object({
 
 export type VisualAssignmentPayload = z.infer<typeof visualAssignmentSchema>;
 
+/** One made-to-order picture description per chunk of narration. */
+export const chunkPromptSchema = z.object({
+  cast: z
+    .array(z.object({ name: z.string(), look: z.string().max(300) }))
+    .max(8)
+    .optional(),
+  chunks: z.array(
+    z.object({
+      sceneIndex: z.number().int().min(0),
+      prompt: z.string().min(10).max(700),
+    }),
+  ),
+});
+
+export type ChunkPromptPayload = z.infer<typeof chunkPromptSchema>;
+
 /**
  * Camera moves and transitions are planned deterministically in the scenes
  * stage rather than asked of a model: alternating them by rule costs nothing,

@@ -22,8 +22,8 @@ export function scenesStage(): StageDef<SceneResult> {
     name: "scenes",
     file: "07-scenes.json",
     deps: ["script", "voice", "align"],
-    configKeys: [],
-    version: 1,
+    configKeys: ["media"],
+    version: 2,
 
     async run(ctx: StageContext, bag: Bag): Promise<SceneResult> {
       const script = bag["script"] as ScriptResult;
@@ -41,8 +41,9 @@ export function scenesStage(): StageDef<SceneResult> {
         end: i === arr.length - 1 ? total : arr[i + 1]!.start,
       }));
 
-      const merged = mergeShort(drafts);
-      const split = splitLong(merged, align.words);
+      const limits = sceneLimits(ctx.providers.media);
+      const merged = mergeShort(drafts, limits.min);
+      const split = splitLong(merged, align.words, limits.max);
 
       const cameras = planCameraMoves(split.length);
 
@@ -80,17 +81,32 @@ interface Draft {
 }
 
 /**
+ * How long one picture may stay on screen.
+ *
+ * When every chunk is painted to order (media "gpu"), chunks are short: one
+ * phrase each, so the picture follows the narration closely, and never longer
+ * than one AI video clip (Wan makes at most ~5s), so no clip has to be
+ * stretched or frozen. Library paintings keep the longer scenes, since there
+ * are only so many matching paintings to cut between.
+ */
+export function sceneLimits(media: string): { min: number; max: number } {
+  return media === "gpu"
+    ? { min: 2.0, max: 4.5 }
+    : { min: timing.minSceneSeconds, max: timing.maxSceneSeconds };
+}
+
+/**
  * Fold scenes below the minimum length into a neighbour. A one-second shot reads
  * as a glitch rather than an edit.
  */
-function mergeShort(drafts: Draft[]): Draft[] {
+function mergeShort(drafts: Draft[], minSeconds: number): Draft[] {
   if (drafts.length <= 1) return drafts;
 
   const out: Draft[] = [];
 
   for (const draft of drafts) {
     const prev = out.at(-1);
-    if (prev && draft.end - draft.start < timing.minSceneSeconds) {
+    if (prev && draft.end - draft.start < minSeconds) {
       // Absorb into the previous scene, keeping the timeline contiguous.
       prev.end = draft.end;
       prev.lineIds.push(...draft.lineIds);
@@ -101,7 +117,7 @@ function mergeShort(drafts: Draft[]): Draft[] {
 
   // If the first scene was the short one it has nothing before it, so fold it
   // forward instead.
-  if (out.length > 1 && out[0]!.end - out[0]!.start < timing.minSceneSeconds) {
+  if (out.length > 1 && out[0]!.end - out[0]!.start < minSeconds) {
     const [first, second, ...rest] = out;
     return [{ lineIds: [...first!.lineIds, ...second!.lineIds], start: first!.start, end: second!.end }, ...rest];
   }
@@ -113,17 +129,17 @@ function mergeShort(drafts: Draft[]): Draft[] {
  * Break scenes above the maximum length at the nearest word gap to the midpoint,
  * so a long line still gets fresh imagery partway through.
  */
-function splitLong(drafts: Draft[], words: Word[]): Draft[] {
+function splitLong(drafts: Draft[], words: Word[], maxSeconds: number): Draft[] {
   const out: Draft[] = [];
 
   for (const draft of drafts) {
     const span = draft.end - draft.start;
-    if (span <= timing.maxSceneSeconds) {
+    if (span <= maxSeconds) {
       out.push(draft);
       continue;
     }
 
-    const pieces = Math.ceil(span / timing.maxSceneSeconds);
+    const pieces = Math.ceil(span / maxSeconds);
     let cursor = draft.start;
 
     for (let p = 1; p <= pieces; p++) {

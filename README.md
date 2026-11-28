@@ -3,8 +3,10 @@
 Turns a verified fact into a finished 1080×1920 short video: researched, narrated,
 captioned, scored for quality, and queued for your approval.
 
-Everything in the stack is free and open source, and runs on a CPU. There are no
-API keys to buy and nothing is billed per video.
+Free and open source (MIT). Every model in the default stack is open and runs on
+your own machine: there are no API keys to buy and nothing is billed per video.
+It runs on a CPU; with an NVIDIA GPU it also paints a picture for every chunk of
+the script and animates it.
 
 ```
 npm install
@@ -41,10 +43,12 @@ npm run make -- --run <run-id> --from visuals
 
 | Stage | Tool | Licence |
 |---|---|---|
-| Script, fact-check | Claude Code CLI (default) or Ollama | subscription / Apache-2.0 weights |
+| Script, fact-check, picture checks | Ollama with qwen3.5:9b (free, default), or the Claude Code CLI when installed | Apache-2.0 weights / needs a Claude plan |
 | Research | Wikipedia + Wikidata | keyless |
 | Images (`--media pd`) | Wikimedia Commons, Openverse, NASA | keyless, CC0/PD |
 | Images (`--media ai`) | Pollinations | keyless, CC0 output |
+| Images (`--media gpu`) | FLUX.1-schnell, 4-bit, NVIDIA GPU | Apache-2.0 |
+| Scene animation (NVIDIA GPU) | Wan 2.2 TI2V 5B, or LTX-Video | Apache-2.0 / LTX open weights |
 | Voice | Kokoro-82M ONNX, CPU | Apache-2.0 (code *and* weights) |
 | Word timings | faster-whisper | MIT |
 | Motion, assembly | ffmpeg (libass, libx264) | LGPL/GPL |
@@ -53,6 +57,33 @@ npm run make -- --run <run-id> --from visuals
 `npm run setup` vendors everything into `vendor/` and `.venv/` inside the project.
 It needs no admin rights and installs nothing globally. `npm run setup:verify`
 reports what is present without changing anything.
+
+## Free by default
+
+The Claude Code CLI is used when it is installed, because it writes the best
+scripts. Without it, the script writer, fact-checker and picture checks run on
+[Ollama](https://ollama.com) with one open model, `qwen3.5:9b` (6.6 GB, text and
+vision). `npm run setup` pulls it when Ollama is installed. Force either with
+`--llm ollama` or `--llm claude-cli`.
+
+## One picture per chunk (NVIDIA GPU)
+
+`--media gpu`, or "AI scene per chunk (GPU)" in the dashboard:
+
+1. The narration is cut into 2-4.5 s chunks at word boundaries.
+2. For each chunk the model writes a picture description from exactly the words
+   spoken in it. It first fixes one look per character (Krishna: blue skin,
+   peacock-feather crown, yellow dhoti) and repeats it in every description, so
+   the same figure looks the same throughout.
+3. FLUX.1-schnell paints it on the GPU, two takes per chunk; the vision check
+   rejects nudity, text, distorted faces and the wrong subject.
+4. Wan 2.2 animates each picture from the same description, fitted exactly to
+   the chunk's voice timing, and the clips are joined with voice, captions and
+   music.
+
+FLUX.1-schnell is free, but Hugging Face asks you to accept its terms once:
+sign in at huggingface.co, click Agree on the model page, then run
+`.venv/Scripts/hf auth login` (Windows) or `.venv/bin/hf auth login`.
 
 ## Two decisions worth knowing
 
@@ -265,7 +296,7 @@ npm run make -- --topic "Aryabhata placed Lanka on the equator" \
 ## Testing
 
 ```bash
-npm test          # 85 unit tests
+npm test          # unit tests
 npm run typecheck
 ```
 
@@ -302,3 +333,19 @@ it is ducked under the narration automatically and credited.
 **A scene finds no image** — the visual brief is too abstract or too specific.
 The search already falls back to progressively broader keywords; rewrite the
 brief around a concrete, photographable subject.
+
+## Licence and credits
+
+The code is released under the [MIT licence](LICENSE).
+
+Models and media are not stored in this repository; `npm run setup` and
+`scripts/fetch-library.mjs` download them, and each keeps its own licence:
+
+- **Models:** Kokoro-82M (Apache-2.0), faster-whisper (MIT), FLUX.1-schnell
+  (Apache-2.0), Wan 2.2 (Apache-2.0), qwen3.5 (Apache-2.0), ffmpeg (GPL build).
+- **Painting library:** 102 Wikimedia Commons images, listed with creator and
+  licence in `data/devotional/catalogue.json`. 63 are public domain or CC0; the
+  rest are CC BY or CC BY-SA, which require a credit wherever you publish a
+  video that uses them. Each run lists what it used in `runs/<id>/credits.json`.
+- **Music:** see `data/music/CREDITS.md` (CC BY 3.0, credit required).
+- **Texts:** the Hanuman Chalisa (Tulsidas, 16th century) is public domain.

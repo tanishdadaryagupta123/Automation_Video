@@ -1,11 +1,24 @@
+import { readFile } from "node:fs/promises";
 import { logger } from "../../util/log.js";
-import { extractJson, type JsonRequest, type LlmProvider, type TextRequest } from "./types.js";
+import {
+  extractJson,
+  type JsonRequest,
+  type LlmProvider,
+  type TextRequest,
+  type VisionRequest,
+} from "./types.js";
 
 const log = logger("llm:ollama");
 
 export interface OllamaOptions {
   host: string;
   model: string;
+  /**
+   * Open vision model for the picture checks (generated-frame screen and the
+   * QC visual match). Empty disables vision, which makes those checks refuse
+   * generated frames and downgrade the visual match to a warning.
+   */
+  visionModel?: string;
   timeoutMs?: number;
 }
 
@@ -24,16 +37,28 @@ interface GenerateResponse {
 export function ollamaLlm(opts: OllamaOptions): LlmProvider {
   const timeoutMs = opts.timeoutMs ?? 600_000;
 
-  async function generate(prompt: string, system: string | undefined, json: boolean): Promise<string> {
+  async function generate(
+    prompt: string,
+    system: string | undefined,
+    json: boolean,
+    vision?: { model: string; imageBase64: string },
+  ): Promise<string> {
     const res = await fetch(`${opts.host.replace(/\/$/, "")}/api/generate`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({
-        model: opts.model,
+        model: vision?.model ?? opts.model,
         prompt,
         system,
+        ...(vision ? { images: [vision.imageBase64] } : {}),
         stream: false,
+        // Free the GPU at once: the image and video models that run next in
+        // the pipeline need all of a 16 GB card.
+        keep_alive: 0,
+        // Reasoning models (qwen3, qwen3.5) otherwise think for a minute per
+        // call; these tasks are short and well specified.
+        think: false,
         // Ollama's structured-output mode constrains decoding to valid JSON,
         // which small models otherwise struggle to honour.
         ...(json ? { format: "json" } : {}),
@@ -91,6 +116,13 @@ export function ollamaLlm(opts: OllamaOptions): LlmProvider {
       return generate(req.prompt, req.system, false);
     },
 
-    // No vision: the QC visual-match check degrades to a warning instead.
+    ...(opts.visionModel
+      ? {
+          async vision(req: VisionRequest): Promise<string> {
+            const imageBase64 = (await readFile(req.imagePath)).toString("base64");
+            return generate(req.prompt, req.system, false, { model: opts.visionModel!, imageBase64 });
+          },
+        }
+      : {}),
   };
 }

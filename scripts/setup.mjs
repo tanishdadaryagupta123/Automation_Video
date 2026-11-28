@@ -398,7 +398,7 @@ async function stepAnimation({ verify, force }) {
   }
   ok(`GPU: ${gpu}`);
 
-  const check = ["-c", "import torch, diffusers; assert torch.cuda.is_available(); print('anim-ok')"];
+  const check = ["-c", "import torch, diffusers, bitsandbytes; assert torch.cuda.is_available(); print('anim-ok')"];
   const probe = await sh(P.venvPython, check, { quiet: true, allowFail: true });
   if (!force && probe.out?.includes("anim-ok")) {
     ok("torch (CUDA) and diffusers ready");
@@ -412,11 +412,41 @@ async function stepAnimation({ verify, force }) {
   await sh("uv", ["pip", "install", "--python", P.venvPython, "torch", "torchvision",
     "--index-url", "https://download.pytorch.org/whl/cu124"]);
   await sh("uv", ["pip", "install", "--python", P.venvPython,
-    "diffusers>=0.35", "transformers", "accelerate", "sentencepiece", "ftfy", "imageio", "imageio-ffmpeg"]);
+    "diffusers>=0.35", "transformers", "accelerate", "sentencepiece", "ftfy", "imageio", "imageio-ffmpeg",
+    "bitsandbytes", "protobuf"]);
 
   const after = await sh(P.venvPython, check, { quiet: true, allowFail: true });
   if (after.out?.includes("anim-ok")) ok("installed; models download on the first animated run (~20 GB)");
   else warn("animation packages installed but CUDA check failed; scenes will use camera moves");
+  return true;
+}
+
+/**
+ * The free script writer and picture checker. Used whenever the Claude CLI is
+ * not installed, so the whole pipeline runs without any paid account.
+ */
+async function stepOllama({ verify }) {
+  step("free AI writer + picture checker (Ollama, open models)");
+
+  const model = process.env.OLLAMA_MODEL || "qwen3.5:9b";
+  const version = await sh("ollama", ["--version"], { quiet: true, allowFail: true }).catch(() => null);
+  if (!version || version.code !== 0) {
+    warn("ollama not installed - get it free from https://ollama.com (or use the Claude CLI if you have a plan)");
+    return true;
+  }
+
+  const list = await sh("ollama", ["list"], { quiet: true, allowFail: true });
+  if (list.out?.split("\n").some((l) => l.startsWith(model))) {
+    ok(`${model} ready`);
+    return true;
+  }
+  if (verify) {
+    warn(`${model} not pulled - run \`npm run setup\` or \`ollama pull ${model}\``);
+    return true;
+  }
+
+  await sh("ollama", ["pull", model]);
+  ok(`${model} pulled`);
   return true;
 }
 
@@ -480,6 +510,7 @@ const STEPS = {
   deps: stepPythonDeps,
   models: stepModels,
   animation: stepAnimation,
+  ollama: stepOllama,
   music: stepMusic,
   db: stepDb,
 };

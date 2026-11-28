@@ -53,7 +53,7 @@ export interface NewVideoRequest {
   media?: string;
 }
 
-const MEDIA = ["hybrid", "library", "local", "pd", "ai"];
+const MEDIA = ["gpu", "hybrid", "library", "local", "pd", "ai"];
 
 /** Validate and normalise a request from the browser. Throws a readable message. */
 export function parseNewVideo(body: unknown): NewVideoRequest {

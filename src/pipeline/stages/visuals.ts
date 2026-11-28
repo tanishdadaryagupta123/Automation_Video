@@ -1,6 +1,7 @@
 import { join, relative, extname } from "node:path";
 import { copyFile, rm } from "node:fs/promises";
 import type {
+  AlignResult,
   MediaCandidate,
   SceneAsset,
   SceneResult,
@@ -13,7 +14,7 @@ import { matchSubjects } from "../../providers/media/library.js";
 import { paths } from "../../config.js";
 import { ensureDir, exists } from "../../util/fs.js";
 import { shortId } from "../../util/hash.js";
-import { visualAssignmentSchema } from "../schemas.js";
+import { chunkPromptSchema, visualAssignmentSchema } from "../schemas.js";
 import type { Bag, StageContext, StageDef } from "../runner.js";
 
 /**
@@ -50,13 +51,23 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
   return {
     name: "visuals",
     file: "08-visuals.json",
-    deps: ["scenes", "script"],
+    deps: ["scenes", "script", "align"],
     configKeys: ["media", "imageStyle", "llm"],
-    version: 5,
+    version: 6,
 
     async run(ctx: StageContext, bag: Bag): Promise<VisualsResult> {
-      const { scenes } = bag["scenes"] as SceneResult;
+      const { scenes: plannedScenes } = bag["scenes"] as SceneResult;
       const script = bag["script"] as ScriptResult;
+
+      // Pictures painted to order get a description written for each chunk's
+      // own words, rather than one brief shared by every chunk of a line.
+      const chunkBriefs =
+        providers.media.name === "gpu"
+          ? await writeChunkPrompts(providers, ctx, plannedScenes, script, bag["align"] as AlignResult)
+          : new Map<number, string>();
+      const scenes = plannedScenes.map((s) =>
+        chunkBriefs.has(s.index) ? { ...s, visualBrief: chunkBriefs.get(s.index)! } : s,
+      );
 
       const assetsDir = ctx.path("08-assets");
       // Clear first: a re-run may pick a file with a different extension, which
@@ -128,7 +139,7 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
         rejected[entry.sceneIndex] = entry.candidates
           .filter((c) => c.id !== asset.candidate.id)
           .slice(0, 6);
-        assets.push(asset);
+        assets.push(chunkBriefs.has(entry.sceneIndex) ? { ...asset, brief: entry.brief } : asset);
       }
 
       const bySource = new Map<string, number>();
@@ -143,6 +154,87 @@ export function visualsStage(providers: Providers): StageDef<VisualsResult> {
       return { provider: providers.media.name, assets, rejected };
     },
   };
+}
+
+/**
+ * Write one picture description per chunk, from exactly the words spoken
+ * during that chunk.
+ *
+ * Every character is described in full in every prompt (the image model has
+ * no memory between frames), using one fixed look per character so Krishna
+ * looks like the same Krishna from the first chunk to the last.
+ *
+ * Falls back to the line's own brief when there is no model or the call fails.
+ */
+async function writeChunkPrompts(
+  providers: Providers,
+  ctx: StageContext,
+  scenes: SceneResult["scenes"],
+  script: ScriptResult,
+  align: AlignResult,
+): Promise<Map<number, string>> {
+  const lineById = new Map(script.lines.map((l) => [l.id, l]));
+
+  const block = scenes
+    .map((s) => {
+      const spoken = align.words
+        .filter((w) => w.start >= s.start - 0.05 && w.start < s.end)
+        .map((w) => w.text)
+        .join(" ")
+        .trim();
+      const line = lineById.get(s.lineIds[0] ?? "");
+      return (
+        `CHUNK ${s.index} (${s.duration.toFixed(1)}s)\n` +
+        `  spoken now: "${spoken || line?.text || ""}"\n` +
+        `  full line: "${line?.text ?? ""}"\n` +
+        `  writer's idea: ${s.visualBrief}`
+      );
+    })
+    .join("\n\n");
+
+  const prompt = `This narrated short video is titled "${script.title}".
+Its narration is split into chunks; each chunk gets its own painted picture.
+
+${block}
+
+Write one English picture description per chunk for an image model.
+
+Rules:
+- Show what is being said IN THAT CHUNK, as one concrete visible moment:
+  who is there, what they are doing, where, the light and mood. The
+  narration may be in Hindi; describe the picture in English.
+- First define a "cast": one fixed look for every recurring figure (skin
+  colour, clothing, crown, ornaments, age, weapon). Then, in every chunk
+  prompt where that figure appears, copy their look in full, word for word,
+  so every picture shows the same person.
+- Follow traditional iconography exactly (for example Krishna: blue skin,
+  peacock-feather crown, yellow silk dhoti; Hanuman: monkey face, mace).
+- Fully clothed, reverent and dignified. No gore, no nudity.
+- Vary the framing between neighbouring chunks (wide shot, medium shot,
+  close-up on hands or face, landscape) so the edit does not feel static.
+- Describe a single image, not a sequence. No text, letters or captions in it.
+- 40 to 90 words per prompt.
+
+Return JSON: {"cast":[{"name":"...","look":"..."}],"chunks":[{"sceneIndex":0,"prompt":"..."}]}`;
+
+  const out = new Map<number, string>();
+  try {
+    const payload = await providers.llm.json({
+      system:
+        "You are the art director of a devotional short video. You turn each chunk of " +
+        "narration into a precise, consistent picture description for an image model.",
+      prompt,
+      schema: chunkPromptSchema,
+      label: "chunk-prompts",
+    });
+    const known = new Set(scenes.map((s) => s.index));
+    for (const c of payload.chunks) if (known.has(c.sceneIndex)) out.set(c.sceneIndex, c.prompt.trim());
+    if (payload.cast?.length) ctx.note("cast", payload.cast);
+    ctx.log.info(`wrote ${out.size}/${scenes.length} chunk picture descriptions`);
+  } catch (err) {
+    ctx.log.warn(`could not write chunk pictures, using each line's brief: ${describe(err)}`);
+  }
+  return out;
 }
 
 /** Collect candidates for one scene, broadening the query until something fits. */

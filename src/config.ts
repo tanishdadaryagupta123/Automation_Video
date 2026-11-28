@@ -215,7 +215,7 @@ export function imageStyle(name: string): ImageStyle {
 export type LlmProviderName = "claude-cli" | "ollama" | "mock";
 export type TtsProviderName = "kokoro" | "edge" | "piper" | "mock";
 export type AlignProviderName = "whisper" | "estimate";
-export type MediaProviderName = "pd" | "ai" | "library" | "local" | "hybrid" | "mock";
+export type MediaProviderName = "pd" | "ai" | "library" | "local" | "hybrid" | "gpu" | "mock";
 
 export interface ProviderConfig {
   llm: LlmProviderName;
@@ -230,6 +230,8 @@ export interface ProviderConfig {
   voice: string;
   ollamaHost: string;
   ollamaModel: string;
+  /** Ollama vision model for picture checks; empty disables them. */
+  ollamaVisionModel: string;
   whisperModel: string;
 }
 
@@ -252,7 +254,10 @@ export function providerConfig(overrides: Partial<ProviderConfig> = {}): Provide
     // rather than selecting a nameless voice.
     voice: env.TTS_VOICE || profile.defaultVoice,
     ollamaHost: env.OLLAMA_HOST ?? "http://127.0.0.1:11434",
-    ollamaModel: env.OLLAMA_MODEL ?? "qwen3:4b",
+    // One open model for writing and for the picture checks, so a free setup
+    // downloads a single 6.6 GB model.
+    ollamaModel: env.OLLAMA_MODEL || "qwen3.5:9b",
+    ollamaVisionModel: env.OLLAMA_VISION_MODEL ?? "qwen3.5:9b",
     whisperModel: env.WHISPER_MODEL || profile.whisperModel,
   };
   return { ...base, ...stripUndefined(overrides) };
