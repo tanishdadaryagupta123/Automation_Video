@@ -26,7 +26,7 @@ export function captionsStage(): StageDef<CaptionResult> {
     file: "09-captions.json",
     deps: ["align", "scenes"],
     configKeys: ["language"],
-    version: 4,
+    version: 5,
 
     async run(ctx: StageContext, bag: Bag): Promise<CaptionResult> {
       const align = bag["align"] as AlignResult;
@@ -38,9 +38,16 @@ export function captionsStage(): StageDef<CaptionResult> {
 
       // One emphasis line per scene, held at the top of the frame. Scenes with
       // no phrase are skipped rather than flashing an empty banner.
-      const headlines: Headline[] = scenes
-        .filter((s) => s.onScreenText.trim().length > 0)
-        .map((s) => ({ start: s.start, end: s.end, text: s.onScreenText }));
+      // A line split across two scenes shares its phrase: hold it across both
+      // rather than flashing the same words twice.
+      const headlines: Headline[] = [];
+      for (const s of scenes) {
+        const text = s.onScreenText.trim();
+        if (!text) continue;
+        const prev = headlines.at(-1);
+        if (prev && prev.text === text && Math.abs(prev.end - s.start) < 0.05) prev.end = s.end;
+        else headlines.push({ start: s.start, end: s.end, text });
+      }
 
       const assFile = ctx.path("captions.ass");
       const ass = renderAss(chunks, defaultAssOptions(profile), headlines);

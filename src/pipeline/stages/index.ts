@@ -40,7 +40,7 @@ export function buildStages(providers: Providers, opts: BuildStagesOptions): Sta
     scenesStage(),
     visualsStage(providers),
     captionsStage(),
-    clipsStage(),
+    clipsStage(providers),
     renderStage(),
     qcStage(providers),
   ] as StageDef[];

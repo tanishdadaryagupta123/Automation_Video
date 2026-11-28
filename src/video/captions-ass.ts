@@ -32,19 +32,56 @@ export function chunkWords(
   for (const word of words) {
     const sameLine = current.length === 0 || current[0]!.lineId === word.lineId;
     const candidateChars = [...current.map((w) => w.text), word.text].join(" ").length;
+    const full = current.length >= maxWords || (current.length > 0 && candidateChars > maxChars);
 
-    if (!sameLine || current.length >= maxWords || (current.length > 0 && candidateChars > maxChars)) {
+    // A particle or postposition ("जी", "है।", "में") belongs to the word before
+    // it; starting a caption with one reads as a broken phrase. Let it overrun
+    // the limit by one word instead.
+    if (!sameLine || (full && !(isClitic(word.text) && current.length <= maxWords))) {
       flush();
     }
 
     current.push(word);
 
     // A full stop inside a chunk reads badly; end the chunk on the punctuation.
-    if (/[.!?]$/.test(word.text)) flush();
+    if (/[.!?।॥]$/.test(word.text)) flush();
   }
   flush();
 
-  return chunks;
+  return absorbOrphans(chunks, maxChars);
+}
+
+/**
+ * Hindi particles, postpositions and auxiliaries that never stand alone, and
+ * the English words that read badly at the start of a caption.
+ */
+const CLITICS = new Set([
+  "जी", "है", "हैं", "था", "थी", "थे", "हो", "ही", "भी", "ने", "को", "का", "की", "के",
+  "में", "से", "पर", "तक", "गया", "गई", "गए", "दिया", "लिया",
+]);
+
+export function isClitic(text: string): boolean {
+  return CLITICS.has(text.replace(/[।॥.,!?;:"'“”‘’…]+$/u, ""));
+}
+
+/**
+ * A one-word chunk at the end of a line ("है।" alone on screen) folds back into
+ * the chunk before it when they share a line and the result still fits.
+ */
+function absorbOrphans(chunks: CaptionChunk[], maxChars: number): CaptionChunk[] {
+  const out: CaptionChunk[] = [];
+  for (const chunk of chunks) {
+    const prev = out.at(-1);
+    const orphan = chunk.words.length === 1 && chunk.text.length <= 6;
+    if (prev && orphan && prev.words[0]!.lineId === chunk.words[0]!.lineId && prev.text.length + 1 + chunk.text.length <= maxChars + 6) {
+      prev.words = [...prev.words, ...chunk.words];
+      prev.text = `${prev.text} ${chunk.text}`;
+      prev.end = chunk.end;
+      continue;
+    }
+    out.push({ ...chunk, index: out.length });
+  }
+  return out;
 }
 
 /** A pause longer than this clears the captions instead of holding them. */

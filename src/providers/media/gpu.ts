@@ -5,6 +5,7 @@ import { shortId } from "../../util/hash.js";
 import { logger } from "../../util/log.js";
 import { runPythonWorker } from "../../util/python.js";
 import { ffmpeg } from "../../video/ffmpeg.js";
+import { withGpu } from "../../video/animate.js";
 import type { MediaCandidate } from "../../types.js";
 import type { MediaProvider, MediaSearchRequest } from "./types.js";
 
@@ -63,7 +64,7 @@ export function gpuGenMedia(opts: { style?: string } = {}): MediaProvider {
     log.info(`painting ${todo.length} frame(s) on the GPU with FLUX.1-schnell`);
     await ensureDir(dirname(todo[0]!.raw));
     const started = Date.now();
-    const result = await runPythonWorker<{ failed: Array<{ out: string; error: string }> }>(
+    const result = await withGpu(() => runPythonWorker<{ failed: Array<{ out: string; error: string }> }>(
       "gpu_gen.py",
       {
         model: GPU_IMAGE_MODEL,
@@ -72,9 +73,7 @@ export function gpuGenMedia(opts: { style?: string } = {}): MediaProvider {
         steps: 4,
         images: todo.map((t) => ({ prompt: t.prompt, seed: t.seed, out: t.raw })),
       },
-      // The first run downloads the model; later frames take seconds each.
-      { timeoutMs: 3 * 60 * 60 * 1000 },
-    );
+    ));
     for (const f of result.failed) log.warn(`frame failed: ${f.error.slice(0, 160)}`);
     log.info(`painted ${todo.length - result.failed.length} frame(s) in ${((Date.now() - started) / 60000).toFixed(1)} min`);
   }

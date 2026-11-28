@@ -100,8 +100,13 @@ export function qcStage(providers: Providers): StageDef<QcResult> {
 /** Vision calls are independent, so a few run at once to keep QC bearable. */
 const VISION_CONCURRENCY = 3;
 
-/** Below this share of scenes matching their narration, the video fails QC. */
-const MIN_VISUAL_MATCH = 0.5;
+/**
+ * Below this share of scenes matching their narration, the video fails QC.
+ * At 0.5 a video with a third of its pictures wrong (6/9) still passed as
+ * READY_TO_PUBLISH; viewers notice long before that. 0.8 allows about one
+ * odd shot in a short video.
+ */
+const MIN_VISUAL_MATCH = 0.8;
 
 /**
  * Ask the model whether each scene's image actually illustrates what is being

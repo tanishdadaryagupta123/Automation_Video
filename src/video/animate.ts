@@ -5,10 +5,14 @@ import { paths, video } from "../config.js";
 import { ensureDir, exists } from "../util/fs.js";
 import { logger } from "../util/log.js";
 import { runPythonWorker } from "../util/python.js";
+import { withLock } from "../util/lock.js";
 import { ffmpeg } from "./ffmpeg.js";
 import { probe } from "./probe.js";
 
 const log = logger("animate");
+
+/** Fresh workers to try when one dies, e.g. on a CUDA out-of-memory. */
+const WORKER_ATTEMPTS = 3;
 
 export type MotionMode = "auto" | "ai" | "kenburns";
 export type AnimateModel = "wan" | "ltx";
@@ -54,23 +58,39 @@ export async function gpuStatus(): Promise<GpuProbe> {
  * motion is where these models invent extra limbs and melt faces, and on a
  * devotional image that is far worse than too little movement.
  */
-export function motionPrompt(brief: string): string {
+export function motionPrompt(brief: string, action?: string): string {
+  const scene = brief.replace(/\s+/g, " ").trim().replace(/[.\s]+$/, "");
+  if (!action) {
+    // Unchanged wording: clips are cached by prompt text.
+    return [
+      scene,
+      "the painting comes gently to life: slow cinematic camera push-in, softly flowing garments and hair, " +
+        "flickering lamp light, drifting clouds and mist, subtle natural movement",
+      "faces, figures and colours stay exactly as painted, steady and serene",
+    ].join(". ");
+  }
   return [
-    brief.replace(/\s+/g, " ").trim().replace(/[.\s]+$/, ""),
-    "the painting comes gently to life: slow cinematic camera push-in, softly flowing garments and hair, " +
-      "flickering lamp light, drifting clouds and mist, subtle natural movement",
-    "faces, figures and colours stay exactly as painted, steady and serene",
+    scene,
+    `${action.trim().replace(/[.\s]+$/, "")}, smooth and graceful movement; softly flowing garments and hair, ` +
+      "flickering lamp light, drifting clouds and mist, slow cinematic camera",
+    "faces, figures and colours stay exactly as painted, the same people throughout, steady and serene",
   ].join(". ");
 }
 
 export const NEGATIVE_PROMPT =
   "distorted face, morphing, melting, extra limbs, extra fingers, deformed hands, flicker, " +
-  "text, letters, watermark, subtitles, blurry, low quality, nudity, violence, fast motion, camera shake";
+  "text, letters, watermark, subtitles, blurry, low quality, nudity, violence, fast motion, camera shake, " +
+  // Seen in the first runs: a real hand reached in to point at a museum photo
+  // of a painting, and a silver object grew into an empty corner.
+  "real human hand, person entering the frame, pointing finger, museum visitor, picture frame, " +
+  "new objects appearing";
 
 export interface AnimateJob {
   sceneIndex: number;
   imageFile: string;
   brief: string;
+  /** What the figures do in this chunk, acting out the narration. */
+  action?: string;
   seconds: number;
 }
 
@@ -88,7 +108,7 @@ export async function animateScenes(jobs: AnimateJob[], cfg: MotionConfig): Prom
 
   const planned = await Promise.all(
     jobs.map(async (j) => {
-      const prompt = motionPrompt(j.brief);
+      const prompt = motionPrompt(j.brief, j.action);
       const imageHash = createHash("sha1").update(await readFile(j.imageFile)).digest("hex");
       const key = createHash("sha1")
         .update([imageHash, prompt, cfg.model, cfg.steps, j.seconds.toFixed(1)].join("|"))
@@ -98,27 +118,46 @@ export async function animateScenes(jobs: AnimateJob[], cfg: MotionConfig): Prom
     }),
   );
 
-  const missing = [];
+  const missing: typeof planned = [];
   for (const p of planned) if (!(await exists(p.out))) missing.push(p);
 
   if (missing.length) {
     log.info(`animating ${missing.length} scene(s) with ${cfg.model} on the GPU (${cfg.steps} steps)`);
     const started = Date.now();
-    const result = await runPythonWorker<{ failed: Array<{ out: string; error: string }> }>("animate.py", {
-      model: cfg.model,
-      steps: cfg.steps,
-      width: 480,
-      height: 832,
-      jobs: missing.map((p) => ({
-        image: p.imageFile,
-        prompt: p.prompt,
-        negative: NEGATIVE_PROMPT,
-        seconds: p.seconds,
-        seed: parseInt(p.key.slice(0, 8), 16) % 2_000_000_000,
-        out: p.out,
-      })),
-    });
-    for (const f of result.failed) log.warn(`animation failed, keeping still motion: ${f.error.slice(0, 160)}`);
+
+    // Wan peaks at ~15.9 GB on a 16 GB card, so a CUDA out-of-memory can kill
+    // the worker part-way. Every finished clip is already on disk; a fresh
+    // worker (clean GPU) picks up only what is still missing.
+    for (let attempt = 1; attempt <= WORKER_ATTEMPTS; attempt++) {
+      const todo: typeof missing = [];
+      for (const p of missing) if (!(await exists(p.out))) todo.push(p);
+      if (!todo.length) break;
+      try {
+        const result = await withGpu(() =>
+          runPythonWorker<{ failed: Array<{ out: string; error: string }> }>("animate.py", {
+            model: cfg.model,
+            steps: cfg.steps,
+            width: 480,
+            height: 832,
+            jobs: todo.map((p) => ({
+              image: p.imageFile,
+              prompt: p.prompt,
+              negative: NEGATIVE_PROMPT,
+              seconds: p.seconds,
+              seed: parseInt(p.key.slice(0, 8), 16) % 2_000_000_000,
+              out: p.out,
+            })),
+          }),
+        );
+        for (const f of result.failed) log.warn(`clip failed: ${f.error.slice(0, 160)}`);
+        if (!result.failed.some((f) => /out of memory|CUDA/i.test(f.error))) break;
+      } catch (err) {
+        log.warn(
+          `animation worker stopped (attempt ${attempt}/${WORKER_ATTEMPTS}): ` +
+            `${(err instanceof Error ? err.message : String(err)).split(String.fromCharCode(10))[0]!.slice(0, 160)}`,
+        );
+      }
+    }
     log.info(`animation took ${((Date.now() - started) / 60000).toFixed(1)} min`);
   }
 
@@ -168,4 +207,15 @@ export function fitFilter(stretch: number, durationSeconds: number): string {
     `tpad=stop_mode=clone:stop_duration=${Math.ceil(durationSeconds + 1)}`,
     "format=yuv420p",
   ].join(",");
+}
+
+/**
+ * Run a GPU model holding the machine-wide GPU lock. A second job waits rather
+ * than loading another model beside the first: together they overflow 16 GB,
+ * Windows spills into system RAM, and both crawl (seen: 45 min, zero clips).
+ */
+export function withGpu<T>(fn: () => Promise<T>): Promise<T> {
+  return withLock(join(paths.cache, "gpu.lock"), fn, (pid) =>
+    log.info(`GPU busy with process ${pid}; waiting for it to finish`),
+  );
 }

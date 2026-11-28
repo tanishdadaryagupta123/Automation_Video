@@ -47,6 +47,12 @@ export const audio = {
 export const timing = {
   /** Silence inserted between narration lines. Gives the edit room to breathe. */
   lineGapSeconds: 0.22,
+  /** Pause after a question or a trailing "...": lets the hook hang. */
+  beatGapSeconds: 0.6,
+  /** Pause before the final line, so the payoff or call to action lands. */
+  finalGapSeconds: 0.5,
+  /** Music-only hold after the last word, instead of an abrupt cut. */
+  tailSeconds: 1.2,
   /** Default crossfade length between scenes. */
   transitionSeconds: 0.4,
   /** A scene shorter than this is merged into its neighbour. */
@@ -80,6 +86,8 @@ export interface LanguageProfile {
   whisperLanguage: string;
   /** Must contain glyphs for the script; Arial has no Devanagari. */
   fontName: string;
+  /** Kokoro speaking rate for this language; 1.0 is the model's own pace. */
+  ttsSpeed?: number;
   fontSize: number;
   maxWordsPerChunk: number;
   maxCharsPerChunk: number;
@@ -121,6 +129,9 @@ export const languages: Record<string, LanguageProfile> = {
     whisperLanguage: "hi",
     // Nirmala UI ships with Windows and covers Devanagari; Arial does not.
     fontName: "Nirmala UI",
+    // Kokoro's Hindi at 1.0 measured 2.5 words/s: slow and even for Reels,
+    // where Hindi storytelling runs nearer 2.8-3.2.
+    ttsSpeed: 1.08,
     fontSize: 72,
     maxWordsPerChunk: 4,
     // Devanagari packs more meaning per character and stacks matras, so fewer
@@ -149,7 +160,13 @@ export function languageProfile(code: string): LanguageProfile {
  * duration and moves no downstream timing.
  */
 export const montage = {
-  enabled: true,
+  /**
+   * Off: a review found the flash of six paintings made the first two seconds
+   * unreadable (its first frame was a busy, low-contrast miniature) and
+   * spoiled pictures shown later anyway. The hook line now opens on one bold
+   * picture of its own dramatic moment instead.
+   */
+  enabled: false,
   /** How many images to flash. More than this and none of them registers. */
   shots: 6,
   /** Skip it when the opening scene is too short for the flashes to read. */
@@ -158,11 +175,15 @@ export const montage = {
 
 export const captions = {
   outlineWidth: 6,
-  /** Distance from the bottom edge, clear of platform UI overlays. */
-  marginBottom: 420,
+  /**
+   * Distance from the bottom edge. Reels overlays the username, caption and
+   * audio line up to about 500 px from the bottom on a 1920 px frame.
+   */
+  marginBottom: 520,
   /** Distance from the top edge for the per-scene emphasis line. */
   headlineMarginTop: 300,
-  marginSide: 90,
+  /** Keeps captions clear of the like / comment / share column on the right. */
+  marginSide: 130,
   primaryColour: "&H00FFFFFF",
   highlightColour: "&H0000E5FF",
   outlineColour: "&H00000000",

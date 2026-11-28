@@ -32,7 +32,7 @@ export function alignStage(providers: Providers): StageDef<AlignResult> {
       const lines: AlignLine[] = [];
       let cursor = 0;
 
-      for (const clip of voice.clips) {
+      for (const [i, clip] of voice.clips.entries()) {
         const start = cursor;
         const end = start + clip.seconds;
         lines.push({
@@ -42,7 +42,7 @@ export function alignStage(providers: Providers): StageDef<AlignResult> {
           end,
           file: join(ctx.runDir, clip.file),
         });
-        cursor = end + voice.gapSeconds;
+        cursor = end + (voice.gaps?.[i] ?? voice.gapSeconds);
       }
 
       const profile = languageProfile(ctx.providers.language);

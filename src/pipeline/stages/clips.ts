@@ -1,5 +1,7 @@
 import { join, relative } from "node:path";
-import type { SceneResult, VisualsResult } from "../../types.js";
+import type { AlignResult, SceneResult, ScriptResult, VisualsResult } from "../../types.js";
+import type { Providers } from "../../providers/index.js";
+import { sceneActionSchema } from "../schemas.js";
 import { ensureDir } from "../../util/fs.js";
 import { montage, paths } from "../../config.js";
 import { renderMontageClip, renderSceneClip } from "../../video/assemble.js";
@@ -32,13 +34,13 @@ export interface ClipsResult {
  * Separate from the final mux on purpose: this is the slow part, so re-rendering
  * only the mux after a caption or audio change saves minutes per iteration.
  */
-export function clipsStage(): StageDef<ClipsResult> {
+export function clipsStage(providers?: Providers): StageDef<ClipsResult> {
   return {
     name: "clips",
     file: "10-clips.json",
-    deps: ["scenes", "visuals"],
+    deps: ["scenes", "visuals", "script", "align"],
     configKeys: [],
-    version: 4,
+    version: 5,
 
     async run(ctx: StageContext, bag: Bag): Promise<ClipsResult> {
       const { scenes } = bag["scenes"] as SceneResult;
@@ -74,14 +76,17 @@ export function clipsStage(): StageDef<ClipsResult> {
         const gpu = await gpuStatus();
         if (gpu.cuda) {
           ctx.log.info(`GPU found: ${gpu.gpu} (${gpu.vramGb} GB) - animating scenes with ${motion.model}`);
-          const jobs = scenes
-            .filter((s) => !(montage.enabled && s.index === 0 && allImages.length >= 3))
-            .map((s) => ({
-              sceneIndex: s.index,
-              imageFile: join(ctx.runDir, assetBySceneIndex.get(s.index)!.file),
-              brief: assetBySceneIndex.get(s.index)!.brief ?? s.visualBrief,
-              seconds: plan.clipDurations[s.index]!,
-            }));
+          const animatable = scenes.filter((s) => !(montage.enabled && s.index === 0 && allImages.length >= 3));
+          const actions = providers
+            ? await writeSceneActions(providers, ctx, animatable, bag)
+            : new Map<number, string>();
+          const jobs = animatable.map((s) => ({
+            sceneIndex: s.index,
+            imageFile: join(ctx.runDir, assetBySceneIndex.get(s.index)!.file),
+            brief: assetBySceneIndex.get(s.index)!.brief ?? s.visualBrief,
+            action: actions.get(s.index),
+            seconds: plan.clipDurations[s.index]!,
+          }));
           try {
             for (const [k, v] of await animateScenes(jobs, motion)) animated.set(k, v);
           } catch (err) {
@@ -155,4 +160,76 @@ export function clipsStage(): StageDef<ClipsResult> {
       return { files, frames, durations: plan.clipDurations, recipes };
     },
   };
+}
+
+/**
+ * One physical action per scene, so the figures act out what is being said
+ * ("Parvati turns her face away") instead of every clip getting the same
+ * generic drift. Only figures already in the picture may move: the model
+ * invents limbs and changes faces when asked for anything not there.
+ *
+ * Calm lines stay calm; the climax may move more. Falls back to no action
+ * (the generic gentle motion) when the model is unavailable.
+ */
+async function writeSceneActions(
+  providers: Providers,
+  ctx: StageContext,
+  scenes: SceneResult["scenes"],
+  bag: Bag,
+): Promise<Map<number, string>> {
+  const out = new Map<number, string>();
+  const script = bag["script"] as ScriptResult | undefined;
+  const align = bag["align"] as AlignResult | undefined;
+  const visuals = bag["visuals"] as VisualsResult;
+  if (!script || !align) return out;
+
+  const assetBy = new Map(visuals.assets.map((a) => [a.sceneIndex, a]));
+  const block = scenes
+    .map((s) => {
+      const spoken = align.words
+        .filter((w) => w.start >= s.start - 0.05 && w.start < s.end)
+        .map((w) => w.text)
+        .join(" ");
+      const asset = assetBy.get(s.index);
+      return (
+        `SCENE ${s.index} (${s.duration.toFixed(1)}s)\n` +
+        `  narration: "${spoken}"\n` +
+        `  the picture shows: ${asset?.brief ?? s.visualBrief}` +
+        (asset && !asset.brief ? ` (artwork: ${asset.candidate.title})` : "")
+      );
+    })
+    .join("\n\n");
+
+  const prompt = `Each scene below is a still picture that an image-to-video model will animate
+for a few seconds while the narration plays.
+
+${block}
+
+For each scene write ONE short physical action (8-20 words, English) for the
+figures ALREADY VISIBLE in that picture, acting out the narration:
+- e.g. "Parvati slowly turns her face away and raises her palm in refusal".
+- Only figures and objects that are in the picture. Never add a person, animal
+  or object. Never change who someone is or what they wear.
+- Small, natural movements: turning the head, raising a hand, bowing, eyes
+  opening, a trident lifting, cloth and hair moving, light growing.
+- Calm or reflective lines: very gentle. The climax: a clearer gesture.
+- If no figure fits the line, describe environmental motion instead (light,
+  mist, flames, petals falling).
+
+Return JSON: {"actions":[{"sceneIndex":0,"action":"..."}]}`;
+
+  try {
+    const payload = await providers.llm.json({
+      system: "You direct gentle animation of devotional paintings. Reverent, restrained, precise.",
+      prompt,
+      schema: sceneActionSchema,
+      label: "scene-actions",
+    });
+    const known = new Set(scenes.map((s) => s.index));
+    for (const a of payload.actions) if (known.has(a.sceneIndex)) out.set(a.sceneIndex, a.action.trim());
+    ctx.log.info(`wrote ${out.size}/${scenes.length} scene actions for the animation`);
+  } catch (err) {
+    ctx.log.warn(`no scene actions, using gentle motion: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  return out;
 }

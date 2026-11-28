@@ -63,7 +63,51 @@ Hard rules:
   deities or devotion.
 - Short sentences. One idea per line.
 - No greetings, no "in this video", no sign-off chatter.
-${RETENTION_RULE}`;
+${RETENTION_RULE}
+
+Tell ONE story, not a list. A video that names five symbols one after another
+is a lecture; pick one episode from the tradition and tell it with a character
+who wants something, stakes, a turning point and a resolution. If the topic is
+broad ("Shiv ji"), choose its single most dramatic, well-known episode.
+
+Write the way a grandparent tells a katha aloud: warm, simple, spoken Hindi
+(Hindustani) that a child and an elder both follow at first hearing. Prefer
+everyday words over formal Sanskritised ones: "माथे पर" not "मस्तक पर",
+"हाथ में रखते हैं" not "धारण करते हैं", "आधा चाँद" not "अर्धचंद्र",
+"पहरेदार" not "द्वारपाल". Keep names and mantras as they are.`;
+
+/**
+ * Story beats and the ending block. Measured against a reel in this niche that
+ * reached 81K likes: a shocking or provocative opening, one narrative with a
+ * twist, the source named, and an ending that asks a question people answer in
+ * the comments.
+ */
+const STORY_STRUCTURE = `Write the script as 7 to 9 narration lines following this beat structure:
+  hook -> setup -> rising stakes -> turning point -> climax -> resolution -> meaning -> ending
+
+- HOOK (line 1): 5-9 words, under 2 seconds. Drop the viewer into the most
+  shocking moment or ask the most provocative concrete question of the story
+  (e.g. "यमराज का फंदा, एक बच्चे के गले में..."). Never open with a vague promise:
+  BANNED openers include "एक गहरा रहस्य", "छिपा संदेश", "क्या आप जानते हैं",
+  "आज हम जानेंगे". End it with "?" or "..." so it hangs.
+- SETUP and STAKES: who, what they want, what could be lost. Name the source
+  once, naturally ("शिव पुराण में कथा आती है...").
+- TURNING POINT and CLIMAX: the moment the divine acts. This is the line the
+  whole video builds to.
+- RESOLUTION: close every loop the hook opened, with a real answer.
+- MEANING: one short line on what devotees take from it. Warm, not preachy.
+- ENDING (final line, spoken): a question the viewer can answer in the comments,
+  then the call to action, e.g. "आप होते तो क्या करते? कमेंट में लिखिए, हर हर महादेव।"
+  Its "onScreenText" is the call to action itself (e.g. "लिखिए: हर हर महादेव").
+
+"onScreenText" for every other line is a curiosity phrase that makes the viewer
+want the next line ("मौत आ गई?", "शिवलिंग फटा!"), not a label for what is
+shown. Never repeat the same onScreenText twice.
+
+"caption" (in the narration language): two short lines retelling the hook, the
+same comment question, and a source line such as "स्रोत: शिव पुराण की कथा".
+"hashtags": 8-12 tags, mixing Devanagari and romanised Hindi
+(e.g. #महादेव #mahadev #harharmahadev #shivpuran #bholenath).`;
 
 const SYSTEM_RECITE = `You prepare the artwork and explanation for a verse-by-verse devotional recitation video.
 
@@ -87,7 +131,7 @@ export function scriptStage(providers: Providers): StageDef<ScriptResult> {
     file: "03-script.json",
     deps: ["topic", "research"],
     configKeys: ["llm", "language", "media", "imageStyle"],
-    version: 4,
+    version: 5,
 
     async run(ctx: StageContext, bag: Bag): Promise<ScriptResult> {
       const topic = bag["topic"] as TopicInput;
@@ -191,12 +235,16 @@ SOURCES AVAILABLE:
 
 ${sourceBlock}
 ${pictures.length ? `\nPICTURES:\n\n${pictureBlock(pictures)}\n${PICTURE_RULE}\n` : ""}
-Write the script as 6 to 9 narration lines following this beat structure:
-  hook -> curiosity -> context -> discovery -> emotion -> surprise -> payoff
+${
+    topic.mode === "story"
+      ? STORY_STRUCTURE
+      : `Write the script as 6 to 9 narration lines following this beat structure:
+  hook -> curiosity -> context -> discovery -> emotion -> surprise -> payoff`
+  }
 
 Requirements per line:
 - "text": the spoken words, in ${profile.name}. Aim for 6-18 words. The FIRST line
-  has under 2 seconds: about 10 words, opening a loop rather than summarising.
+  has under 2 seconds: 5-9 words, opening a loop rather than summarising.
 - "onScreenText": 1-3 words in ${profile.name}, max 20 characters.
 ${VISUAL_RULE}
 - "sourceIds": ids (e.g. ["S1","U2"]) supporting this line. Required and non-empty
@@ -216,7 +264,7 @@ Line ids must be "L01", "L02", ... in spoken order. Return ONLY the JSON object.
     label: "script",
   });
 
-  const lines = normalizeLines(payload.lines, research);
+  const lines = normalizeLines(payload.lines as ScriptPayload["lines"], research);
   if (!lines.length) throw new Error("script contained no usable lines");
 
   return {

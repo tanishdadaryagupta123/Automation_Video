@@ -24,7 +24,7 @@ export function voiceStage(providers: Providers): StageDef<VoiceResult> {
     file: "05-voice.json",
     deps: ["script"],
     configKeys: ["tts", "voice", "language"],
-    version: 2,
+    version: 3,
 
     async run(ctx: StageContext, bag: Bag): Promise<VoiceResult> {
       const script = bag["script"] as ScriptResult;
@@ -43,7 +43,7 @@ export function voiceStage(providers: Providers): StageDef<VoiceResult> {
       if (providers.tts.synthesizeBatch) {
         await providers.tts.synthesizeBatch(items, {
           voice: ctx.providers.voice,
-          speed: 1.0,
+          speed: profile.ttsSpeed ?? 1.0,
           lang: profile.kokoroLang,
         });
       } else {
@@ -73,14 +73,15 @@ export function voiceStage(providers: Providers): StageDef<VoiceResult> {
       }
 
       const gap = timing.lineGapSeconds;
+      const gaps = items.slice(0, -1).map((item, i) => beatAfter(item.text, i, items.length));
       const narrationFile = join(dir, "narration.wav");
-      await concatWithGaps(dir, items.map((i) => `${i.id}.wav`), gap, narrationFile);
+      await concatWithGaps(dir, items.map((i) => `${i.id}.wav`), gaps, timing.tailSeconds, narrationFile);
 
       const totalSeconds = await duration(narrationFile);
 
       ctx.log.info(
         `${clips.length} lines, ${totalSeconds.toFixed(1)}s total ` +
-          `(voice ${ctx.providers.voice}, ${gap}s gaps)`,
+          `(voice ${ctx.providers.voice}, pauses ${Math.min(...gaps).toFixed(2)}-${Math.max(...gaps).toFixed(2)}s)`,
       );
 
       return {
@@ -90,13 +91,28 @@ export function voiceStage(providers: Providers): StageDef<VoiceResult> {
         file: relative(ctx.runDir, narrationFile).split("\\").join("/"),
         totalSeconds,
         gapSeconds: gap,
+        gaps,
+        tailSeconds: timing.tailSeconds,
       };
     },
   };
 }
 
 /**
- * Join line wavs with a silent gap between them.
+ * How long to pause after a line. A uniform gap reads as a list being recited;
+ * a story needs beats: a held breath after a question or a trailing "...",
+ * and a moment before the final line so the payoff lands.
+ */
+export function beatAfter(text: string, index: number, lineCount: number): number {
+  const t = text.trim();
+  if (/[?？]$/.test(t) || /(\.\.\.|…|—)$/.test(t)) return timing.beatGapSeconds;
+  if (index === lineCount - 2) return timing.finalGapSeconds;
+  return timing.lineGapSeconds;
+}
+
+/**
+ * Join line wavs with the given silences between them, plus a tail after the
+ * last line.
  *
  * Uses the concat demuxer with stream copy: every input is already the same
  * PCM format, so this is a byte-level join with no re-encode and no quality
@@ -106,36 +122,37 @@ export function voiceStage(providers: Providers): StageDef<VoiceResult> {
 async function concatWithGaps(
   dir: string,
   fileNames: string[],
-  gapSeconds: number,
+  gaps: number[],
+  tailSeconds: number,
   outFile: string,
 ): Promise<void> {
-  const gapName = "gap.wav";
-
-  await ffmpeg(
-    [
-      "-f",
-      "lavfi",
-      "-i",
-      `anullsrc=r=${SAMPLE_RATE}:cl=mono`,
-      "-t",
-      gapSeconds.toFixed(3),
-      "-c:a",
-      "pcm_s16le",
-      join(dir, gapName),
-    ],
-    { label: "silence" },
-  );
+  const silenceNames = new Map<number, string>();
+  for (const seconds of [...gaps, tailSeconds]) {
+    const key = Math.round(seconds * 1000);
+    if (silenceNames.has(key) || key <= 0) continue;
+    const name = `gap-${key}.wav`;
+    silenceNames.set(key, name);
+    await ffmpeg(
+      ["-y", "-f", "lavfi", "-i", `anullsrc=r=${SAMPLE_RATE}:cl=mono`, "-t", (key / 1000).toFixed(3),
+        "-c:a", "pcm_s16le", join(dir, name)],
+      { label: "silence" },
+    );
+  }
+  const silence = (seconds: number) => silenceNames.get(Math.round(seconds * 1000));
 
   const entries: string[] = [];
   fileNames.forEach((name, i) => {
-    if (i > 0) entries.push(`file '${gapName}'`);
+    const before = i > 0 ? silence(gaps[i - 1] ?? 0) : undefined;
+    if (before) entries.push(`file '${before}'`);
     entries.push(`file '${name}'`);
   });
+  const tail = silence(tailSeconds);
+  if (tail) entries.push(`file '${tail}'`);
 
   const listFile = join(dir, "concat.txt");
   await writeText(listFile, entries.join("\n") + "\n");
 
-  await ffmpeg(["-f", "concat", "-safe", "0", "-i", listFile, "-c", "copy", outFile], {
+  await ffmpeg(["-y", "-f", "concat", "-safe", "0", "-i", listFile, "-c", "copy", outFile], {
     label: "concat narration",
   });
 }

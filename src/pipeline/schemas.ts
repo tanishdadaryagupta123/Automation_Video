@@ -19,10 +19,29 @@ export const lineRoleSchema = z.enum([
   "ending",
 ]);
 
+const ROLE_ALIASES: Record<string, string> = {
+  setup: "context",
+  stakes: "curiosity",
+  "rising stakes": "curiosity",
+  "turning point": "surprise",
+  twist: "surprise",
+  climax: "surprise",
+  resolution: "payoff",
+  meaning: "emotion",
+  reflection: "emotion",
+  cta: "ending",
+};
+
 export const narrationLineSchema = z.object({
   /** Two-digit ids keep lexical and numeric order identical. */
   id: z.string().regex(/^L\d{2}$/, "must look like L01"),
-  role: lineRoleSchema,
+  // Roles only steer scene variety, so a missing or story-beat name ("climax",
+  // "setup") is mapped rather than failing a whole script on it.
+  role: z.any().transform((v): z.infer<typeof lineRoleSchema> => {
+    const raw = String(v ?? "").toLowerCase().trim();
+    const parsed = lineRoleSchema.safeParse(ROLE_ALIASES[raw] ?? raw);
+    return parsed.success ? parsed.data : "context";
+  }),
   // Long sentences are the main cause of captions that cannot keep up.
   text: z.string().min(1).max(280),
   onScreenText: z.string().max(40),
@@ -129,6 +148,16 @@ export const chunkPromptSchema = z.object({
 });
 
 export type ChunkPromptPayload = z.infer<typeof chunkPromptSchema>;
+
+/** One on-screen action per scene, for the image-to-video model. */
+export const sceneActionSchema = z.object({
+  actions: z.array(
+    z.object({
+      sceneIndex: z.number().int().min(0),
+      action: z.string().min(5).max(220),
+    }),
+  ),
+});
 
 /**
  * Camera moves and transitions are planned deterministically in the scenes

@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { lockOwner, tryLock } from "../util/lock.js";
 import { readdir } from "node:fs/promises";
 import { paths, type ProviderConfig } from "../config.js";
 import { ensureDir, exists, readJson, writeJson } from "../util/fs.js";
@@ -131,6 +132,29 @@ export async function runPipeline(
   const runDir = join(paths.runs, runId);
   await ensureDir(runDir);
 
+  // One process per run: two makes of the same run (a dashboard redo while the
+  // CLI is still going) overwrite each other's files and fight for the GPU.
+  const lockFile = join(runDir, ".lock");
+  const release = await tryLock(lockFile);
+  if (!release) {
+    throw new Error(
+      `run ${runId} is already being made by process ${await lockOwner(lockFile)}; ` +
+        "wait for it to finish or stop it first",
+    );
+  }
+  try {
+    return await runLocked(stages, opts, runId, runDir);
+  } finally {
+    await release();
+  }
+}
+
+async function runLocked(
+  stages: readonly StageDef[],
+  opts: RunOptions,
+  runId: string,
+  runDir: string,
+): Promise<RunResult> {
   const manifestFile = join(runDir, "manifest.json");
   const manifest: Manifest = (await exists(manifestFile))
     ? await readJson<Manifest>(manifestFile)

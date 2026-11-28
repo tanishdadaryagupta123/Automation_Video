@@ -157,6 +157,14 @@ export interface VoiceResult {
   totalSeconds: number;
   /** Silence inserted between lines, in seconds. */
   gapSeconds: number;
+  /**
+   * Silence after each line but the last (length = lines - 1). Longer after a
+   * question or before the payoff, so the story has beats. Older runs lack it
+   * and use gapSeconds throughout.
+   */
+  gaps?: number[];
+  /** Silence after the last line, so the ending lands instead of cutting off. */
+  tailSeconds?: number;
 }
 
 // ---------------------------------------------------------------- alignment

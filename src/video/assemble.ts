@@ -1,5 +1,5 @@
 import { join, relative, isAbsolute } from "node:path";
-import { readdir } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { audio, paths, video } from "../config.js";
 import type { Scene } from "../types.js";
 import { ensureDir, exists } from "../util/fs.js";
@@ -271,6 +271,60 @@ export async function pickMusic(runId: string): Promise<string | null> {
   const n = parseInt(shortId(runId).slice(0, 8), 16);
   const chosen = tracks[n % tracks.length]!;
   return join(paths.music, chosen);
+}
+
+/**
+ * A designed cover: the hook scene's picture, slightly darkened, with the title
+ * in large type across the upper third. A frame grabbed from the video caught
+ * a half-sentence caption and a busy montage instead.
+ *
+ * Drawn with libass, like the captions, because it shapes Devanagari
+ * correctly; ffmpeg's drawtext does not on every build.
+ */
+export async function renderCover(opts: {
+  runDir: string;
+  imageFile: string;
+  title: string;
+  fontName: string;
+  outFile: string;
+}): Promise<void> {
+  const assName = "cover.ass";
+  // Wrap long titles at a word boundary near the middle.
+  const words = opts.title.trim().split(/\s+/);
+  const title =
+    opts.title.length > 16 && words.length > 2
+      ? `${words.slice(0, Math.ceil(words.length / 2)).join(" ")}\\N${words.slice(Math.ceil(words.length / 2)).join(" ")}`
+      : opts.title.trim();
+  const ass = [
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    `PlayResX: ${video.width}`,
+    `PlayResY: ${video.height}`,
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    `Style: Cover,${opts.fontName},118,&H0000E5FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,8,80,80,360,1`,
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    `Dialogue: 0,0:00:00.00,0:00:05.00,Cover,,0,0,0,,${title}`,
+    "",
+  ].join("\n");
+  await writeFile(join(opts.runDir, assName), ass, "utf8");
+  await ffmpeg(
+    [
+      "-loop", "1", "-i", opts.imageFile,
+      "-vf",
+      `scale=${video.width}:${video.height}:force_original_aspect_ratio=increase:flags=lanczos,` +
+        `crop=${video.width}:${video.height},eq=brightness=-0.06:saturation=1.15,` +
+        `ass=filename=${assName}`,
+      "-frames:v", "1", "-q:v", "2",
+      opts.outFile,
+    ],
+    { label: "cover", cwd: opts.runDir },
+  );
 }
 
 /** Render a still thumbnail for the review page. */
